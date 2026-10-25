@@ -1,0 +1,14 @@
+{
+  "client_id": "ironpulse_fitness",
+  "business_name": "IronPulse Boutique Studios",
+  "industry": "fitness_studios_gyms",
+  "domain": "ironpulse.fit",
+  "contact_email": "manager@ironpulse.fit",
+  "notification_channel": {
+    "type": "whatsapp",
+    "target": "+14155550133"
+  },
+  "custom_variables": {
+    "webhook_secret": "sec_ironpulse_fit_33"
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "name": "[Test Corp finance_legal] Finance - Automated Invoice Dunning & Cashflow Reconciliation",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "days",
+              "daysInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "node-daily-invoice-audit",
+      "name": "Daily Receivables Audit (9 AM)",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.stripe.com/v1/invoices?status=open&limit=50",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.STRIPE_SECRET_KEY}}"
+            }
+          ]
+        },
+        "jsonBody": ""
+      },
+      "id": "node-fetch-unpaid-invoices",
+      "name": "Fetch Open Invoices",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        460,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const invoices = $input.first().json.data || [];\nconst now = Math.floor(Date.now() / 1000);\nconst results = [];\n\nfor (const inv of invoices) {\n  const dueDate = inv.due_date || inv.created + (14 * 86400);\n  const daysOverdue = Math.floor((now - dueDate) / 86400);\n  \n  let severity = 'UPCOMING';\n  if (daysOverdue > 14) {\n    severity = 'CRITICAL';\n  } else if (daysOverdue > 3) {\n    severity = 'OVERDUE';\n  } else if (daysOverdue >= 0) {\n    severity = 'DUE_TODAY';\n  }\n\n  results.push({\n    invoice_id: inv.id,\n    invoice_number: inv.number || inv.id,\n    customer_name: inv.customer_name || 'Accounts Payable',\n    customer_email: inv.customer_email || 'finance@client.com',\n    amount_due: (inv.amount_remaining / 100).toFixed(2),\n    currency: (inv.currency || 'USD').toUpperCase(),\n    payment_url: inv.hosted_invoice_url,\n    days_overdue: daysOverdue,\n    severity: severity\n  });\n}\n\nreturn results.map(r => ({ json: r }));"
+      },
+      "id": "node-categorize-dunning-tiers",
+      "name": "Categorize Dunning Tiers",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.RESEND_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"from\": \"billing@test-finance_legal.com\",\n  \"to\": [\"{{$json.customer_email}}\"],\n  \"subject\": \"Invoice {{$json.invoice_number}} ({{$json.currency}} {{$json.amount_due}}) - Status: {{$json.severity}}\",\n  \"html\": \"<p>Dear {{$json.customer_name}},</p><p>This is a reminder regarding Invoice <b>{{$json.invoice_number}}</b> for <b>{{$json.currency}} {{$json.amount_due}}</b>.</p><p><a href='{{$json.payment_url}}' style='display:inline-block;padding:10px 20px;background:#0066cc;color:#ffffff;text-decoration:none;border-radius:4px;'>Pay Invoice Now</a></p>\"\n}"
+      },
+      "id": "node-dispatch-dunning-email",
+      "name": "Dispatch Friendly Reminder Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"-1001928374\",\n  \"text\": \"\ud83d\udcb0 [INVOICE REMINDER] Dispatched {{$json.severity}} notice for {{$json.invoice_number}} ({{$json.currency}} {{$json.amount_due}}) to {{$json.customer_name}} ({{$json.customer_email}})\"\n}"
+      },
+      "id": "node-finance-log-telegram",
+      "name": "Log to Finance Telegram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Daily Receivables Audit (9 AM)": {
+      "main": [
+        [
+          {
+            "node": "Fetch Open Invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Open Invoices": {
+      "main": [
+        [
+          {
+            "node": "Categorize Dunning Tiers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Categorize Dunning Tiers": {
+      "main": [
+        [
+          {
+            "node": "Dispatch Friendly Reminder Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch Friendly Reminder Email": {
+      "main": [
+        [
+          {
+            "node": "Log to Finance Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "finance_legal",
+    "mrr_tier": "starter_299",
+    "setup_time_mins": 10,
+    "roi_multiplier": "14 Days Faster DSO (Cashflow)",
+    "core_pain_point": "Manual accounts receivable chasing wastes 25 hours monthly per accountant; automated multi-tiered dunning collects 68% of outstanding invoices within 48 hours without awkward human confrontation.",
+    "compiled_for_client": "test_finance_legal",
+    "compiled_at": "2026-10-18T08:58:09.498352Z"
+  }
+}

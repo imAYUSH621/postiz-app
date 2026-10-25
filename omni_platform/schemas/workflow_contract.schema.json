@@ -1,0 +1,93 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OmniWorkflowContract",
+  "description": "Standardized contract for production-grade n8n automation workflows with metadata and pinData validation",
+  "type": "object",
+  "required": ["name", "nodes", "connections", "meta"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 5
+    },
+    "nodes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "type", "typeVersion", "position"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^(n8n-nodes-base\\.|@n8n/)"
+          },
+          "typeVersion": {
+            "type": "number"
+          },
+          "position": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "parameters": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "connections": {
+      "type": "object"
+    },
+    "settings": {
+      "type": "object"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["industry", "mrr_tier", "setup_time_mins", "roi_multiplier", "core_pain_point"],
+      "properties": {
+        "industry": {
+          "type": "string",
+          "enum": [
+            "ecommerce_d2c",
+            "real_estate_leads",
+            "healthcare_clinics",
+            "finance_legal",
+            "content_marketing_postiz",
+            "support_ai_triage",
+            "hr_recruitment",
+            "hospitality_restaurants",
+            "agentic_ai_swarms",
+            "legaltech_contracts",
+            "logistics_supply_chain",
+            "cybersecurity_compliance",
+            "chartered_accountancy_cpa",
+            "automotive_dealerships",
+            "edtech_coaching_academies",
+            "insurance_brokerage_claims",
+            "fitness_studios_gyms"
+          ]
+        },
+        "mrr_tier": {
+          "type": "string",
+          "enum": ["starter_299", "growth_999", "enterprise_2499"]
+        },
+        "setup_time_mins": {
+          "type": "integer",
+          "maximum": 30
+        },
+        "roi_multiplier": {
+          "type": "string"
+        },
+        "core_pain_point": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

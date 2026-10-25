@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blackwood & Sterling LLP Practice OS — AI Contract Scrutiny & Redline Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tab-active { border-bottom: 2px solid #4f46e5; color: #4338ca; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP APP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+          <i data-lucide="scale" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg">Blackwood & Sterling LLP Practice OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">Corporate & Litigation</span>
+          </div>
+          <p class="text-xs text-slate-500">Autonomous Contract Risk Scrutiny • Instant Redlining • Retainer Ledger</p>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+        <button onclick="switchTab('matter-pipeline')" id="tab-matter-pipeline" class="tab-active pb-4 pt-4 transition">Matter & Review Pipeline</button>
+        <button onclick="switchTab('redline-studio')" id="tab-redline-studio" class="pb-4 pt-4 hover:text-slate-900 transition">Clause Risk & Redline Studio</button>
+        <button onclick="switchTab('clause-library')" id="tab-clause-library" class="pb-4 pt-4 hover:text-slate-900 transition">Approved Clause Library</button>
+        <button onclick="switchTab('retainer-vault')" id="tab-retainer-vault" class="pb-4 pt-4 hover:text-slate-900 transition">Retainer & Billing Vault</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+          <span>Zero-Data Retention Confidential</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI STATS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Contract Review Turnaround</span>
+          <i data-lucide="zap" class="w-4 h-4 text-indigo-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">45 Seconds</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
+          <span>Down from 4.5 partner hours</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Active Client Matters</span>
+          <i data-lucide="briefcase" class="w-4 h-4 text-indigo-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">64 Matters</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>100% On-Track Milestones</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Risk Liabilities Flagged</span>
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-600"></i>
+        </div>
+        <div class="text-3xl font-black text-amber-600">142 Clauses</div>
+        <p class="text-xs text-slate-500 font-medium flex items-center space-x-1">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>Carve-Outs Inserted</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Monthly Retainer Run-Rate</span>
+          <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">$185,000 / mo</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+          <span>+24% Capacity Expansion</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 1: MATTER PIPELINE -->
+    <div id="content-matter-pipeline" class="space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Active Matter & Contract Review Pipeline</h2>
+          <p class="text-xs text-slate-500">End-to-end legal document intake, clause audit, redline delivery, and execution</p>
+        </div>
+        <button class="px-3 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-semibold hover:bg-indigo-700 transition flex items-center space-x-1.5 shadow-sm">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>New Matter Intake</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <!-- Stage 1 -->
+        <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between font-bold text-xs text-slate-700 uppercase tracking-wider pb-1 border-b border-slate-200">
+            <span class="flex items-center space-x-1.5">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span>1. Draft Ingested</span>
+            </span>
+            <span class="bg-blue-100 text-blue-800 text-[10px] px-2 py-0.5 rounded-full font-bold">2 Documents</span>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Vortex Enterprise MSA</h4>
+                <p class="text-[11px] text-slate-500">Client: CloudScale SaaS Inc.</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">High Stakes</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 space-y-1">
+              <div class="font-medium text-slate-800">Value: $480,000 / yr ACV</div>
+              <div class="text-[11px] text-slate-500">Counterparty: Fortune 500 Enterprise</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-indigo-600 font-semibold">OCR Processed</span>
+              <button onclick="launchRedlineStudio('Vortex Enterprise MSA', 'CloudScale SaaS Inc.')" class="text-indigo-600 font-bold hover:text-indigo-700">Audit Clauses &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between font-bold text-xs text-slate-700 uppercase tracking-wider pb-1 border-b border-slate-200">
+            <span class="flex items-center space-x-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span>2. Clause Scrutiny Active</span>
+            </span>
+            <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-bold">3 In Review</span>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Series A Term Sheet</h4>
+                <p class="text-[11px] text-slate-500">Client: BioGen Diagnostics</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-800">Equity Financing</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 space-y-1">
+              <div class="font-medium text-slate-800">Round: $6,000,000 Preferred</div>
+              <div class="text-[11px] text-amber-700 font-medium">Flag: 2x Participating Liquidation Pref</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-amber-600 font-bold">1 Non-Market Term</span>
+              <button onclick="switchTab('redline-studio')" class="text-indigo-600 font-bold hover:text-indigo-700">View Carve-Out &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between font-bold text-xs text-slate-700 uppercase tracking-wider pb-1 border-b border-slate-200">
+            <span class="flex items-center space-x-1.5">
+              <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+              <span>3. Redline Generated</span>
+            </span>
+            <span class="bg-purple-100 text-purple-800 text-[10px] px-2 py-0.5 rounded-full font-bold">4 Dispatched</span>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Bilateral Tech NDA</h4>
+                <p class="text-[11px] text-slate-500">Client: Apex Robotics</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800">DOCX Redline</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 space-y-1">
+              <div class="font-medium text-slate-800">Capped Term to 2 Years</div>
+              <div class="text-[11px] text-slate-500">Carve-out for Residual IP Added</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-emerald-600 font-semibold">Sent to Opposing Counsel</span>
+              <span class="text-slate-500">Waiting Sign-Off</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between font-bold text-xs text-slate-700 uppercase tracking-wider pb-1 border-b border-slate-200">
+            <span class="flex items-center space-x-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>4. Partner Executed</span>
+            </span>
+            <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-bold">12 Signed</span>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Fintech Vendor SLA</h4>
+                <p class="text-[11px] text-emerald-600 font-semibold">Fully Executed (DocuSign)</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Closed</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 space-y-1">
+              <div class="font-medium text-slate-800">Total Billed: $4,500 Retainer</div>
+              <div class="text-[11px] text-slate-500">Liability Cap Capped at 12 Mo Fees</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-emerald-700 font-bold">Archive & Vaulted</span>
+              <span class="font-mono text-slate-400">SHA-256 Verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CLAUSE RISK & REDLINE STUDIO -->
+    <div id="content-redline-studio" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Clause Risk Flagging -->
+        <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Dangerous Clause Scrutiny Engine</h3>
+              <p class="text-xs text-slate-500">Flags unlimited liability, unilateral indemnification, and IP assignment overreaches</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">High Risk Detected</span>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 bg-rose-50 border border-rose-200 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-rose-900 flex items-center space-x-1.5">
+                  <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i>
+                  <span>Clause 11.2 — Unlimited Direct & Consequential Liability</span>
+                </span>
+                <span class="px-2 py-0.5 rounded bg-rose-200 text-rose-900 font-black text-[10px]">CRITICAL</span>
+              </div>
+              <p class="text-slate-700 font-mono text-[11px] bg-white p-2.5 rounded border border-rose-100 leading-relaxed">
+                "Provider shall indemnify, defend, and hold harmless Customer without limitation against any and all claims, including consequential, indirect, and lost profit damages..."
+              </p>
+              <div class="text-rose-800 text-[11px] font-semibold">
+                ⚠️ Legal Risk: Uncapped liability destroys company valuation in acquisition and exposes corporate veil.
+              </div>
+            </div>
+
+            <div class="p-3.5 bg-amber-50 border border-amber-200 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amber-900 flex items-center space-x-1.5">
+                  <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600"></i>
+                  <span>Clause 8.4 — Non-Mutual IP Assignment</span>
+                </span>
+                <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-900 font-black text-[10px]">MEDIUM</span>
+              </div>
+              <p class="text-slate-700 font-mono text-[11px] bg-white p-2.5 rounded border border-amber-100 leading-relaxed">
+                "All developments, code, know-how, and works created during the Term shall become the sole and exclusive property of Customer."
+              </p>
+              <div class="text-amber-800 text-[11px] font-semibold">
+                ⚠️ Risk: Captures Provider's pre-existing background code and reusable architecture.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1-Click Standard Redline Counter -->
+        <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Standard Redline Counter-Addendum</h3>
+              <p class="text-xs text-slate-500">Automated insertion of market-standard protective carve-outs</p>
+            </div>
+            <button onclick="alert('Redline DOCX & clean PDF dispatched to client for signature!')" class="px-3 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-bold hover:bg-indigo-700 shadow-sm">
+              Generate & Dispatch Redline
+            </button>
+          </div>
+
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-900">Proposed Redline: Clause 11.2 (Liability Cap)</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-bold text-[10px]">APPROVED STANDARD</span>
+              </div>
+              <p class="text-slate-800 font-mono text-[11px] bg-white p-2.5 rounded border border-emerald-100 leading-relaxed">
+                "Notwithstanding anything to the contrary, Provider's aggregate liability under this Agreement shall be strictly capped at the total fees actually paid by Customer in the preceding twelve (12) months. Neither party shall be liable for indirect, incidental, or consequential damages."
+              </p>
+            </div>
+
+            <div class="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-900">Proposed Redline: Clause 8.4 (Background IP Carve-Out)</span>
+                <span class="px-2 py-0.5 rounded bg-emerald-200 text-emerald-900 font-bold text-[10px]">APPROVED STANDARD</span>
+              </div>
+              <p class="text-slate-800 font-mono text-[11px] bg-white p-2.5 rounded border border-emerald-100 leading-relaxed">
+                "Customer shall own specific deliverable configurations; provided, however, Provider retains all right, title, and interest in its pre-existing tools, software libraries, algorithms, and generalized know-how."
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: APPROVED CLAUSE LIBRARY -->
+    <div id="content-clause-library" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Master Approved Clause Library</h3>
+            <p class="text-xs text-slate-500">Firm-wide pre-negotiated boilerplate clauses (Delaware / NY standard)</p>
+          </div>
+          <button class="px-3 py-1.5 bg-indigo-600 text-white rounded-lg text-xs font-semibold hover:bg-indigo-700">Add Clause</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex justify-between font-bold text-slate-800">
+              <span>Mutual Confidentiality & NDA Standard (2-Year Expiration)</span>
+              <span class="text-indigo-600 font-mono">LIB-NDA-01</span>
+            </div>
+            <p class="text-slate-600 text-[11px]">Includes standard exclusions for public domain, prior knowledge, and legal subpoena notice periods.</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
+            <div class="flex justify-between font-bold text-slate-800">
+              <span>Arbitration & Delaware Choice of Law Clause</span>
+              <span class="text-indigo-600 font-mono">LIB-GOV-03</span>
+            </div>
+            <p class="text-slate-600 text-[11px]">AAA commercial arbitration rules in Wilmington, DE; waiver of class action rights.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: RETAINER VAULT -->
+    <div id="content-retainer-vault" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Client Retainer & Trust Accounting Vault</h3>
+            <p class="text-xs text-slate-500">IOLTA compliant automated trust balance tracking and billable slip logging</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full">
+            Active Trust Balance: $485,000 (IOLTA Safe)
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-semibold">
+                <th class="py-3 px-4">Client Name</th>
+                <th class="py-3 px-4">Matter #</th>
+                <th class="py-3 px-4">Retainer Type</th>
+                <th class="py-3 px-4">Trust Balance</th>
+                <th class="py-3 px-4">Hours Billed (Month)</th>
+                <th class="py-3 px-4 text-right">Auto-Replenish Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-bold text-slate-900">CloudScale SaaS Inc.</td>
+                <td class="py-3.5 px-4 font-mono text-slate-500">MAT-2026-091</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 font-medium">Monthly General Counsel</span></td>
+                <td class="py-3.5 px-4 font-bold text-emerald-600">$15,000</td>
+                <td class="py-3.5 px-4 text-slate-700">14.2 hrs ($7,100)</td>
+                <td class="py-3.5 px-4 text-right"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Healthy (>50%)</span></td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-bold text-slate-900">Apex Robotics LLC</td>
+                <td class="py-3.5 px-4 font-mono text-slate-500">MAT-2026-084</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 font-medium">IP & Patent Prosecution</span></td>
+                <td class="py-3.5 px-4 font-bold text-amber-600">$3,200</td>
+                <td class="py-3.5 px-4 text-slate-700">18.5 hrs ($9,250)</td>
+                <td class="py-3.5 px-4 text-right"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold">Auto-Invoice Dispatched</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['matter-pipeline', 'redline-studio', 'clause-library', 'retainer-vault'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`content-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          content.classList.remove('hidden');
+          btn.classList.add('tab-active');
+        } else {
+          content.classList.add('hidden');
+          btn.classList.remove('tab-active');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function launchRedlineStudio(docTitle, client) {
+      switchTab('redline-studio');
+      alert(`AI Scrutiny loaded for ${docTitle} (${client}). 2 High-Risk Clauses flagged!`);
+    }
+  </script>
+</body>
+</html>

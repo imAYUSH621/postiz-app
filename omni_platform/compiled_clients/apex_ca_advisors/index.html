@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Tax & Practice OS — Enterprise CA Management Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .badge-glow { box-shadow: 0 0 12px rgba(16, 185, 129, 0.35); }
+    .tab-active { border-bottom: 2px solid #059669; color: #065f46; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP APP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+          <i data-lucide="scale" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg" id="firm-name">Apex CA & Tax Partners LLP Practice OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Unlimited Firm Seats</span>
+          </div>
+          <p class="text-xs text-slate-500">Autonomous Statutory Intake, Audit OCR & Notice Defense</p>
+        </div>
+      </div>
+
+      <!-- PRODUCT MODULE NAVIGATION TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+        <button onclick="switchTab('filing-pipeline')" id="tab-filing-pipeline" class="tab-active pb-4 pt-4 transition">Filing Pipeline</button>
+        <button onclick="switchTab('client-vault')" id="tab-client-vault" class="pb-4 pt-4 hover:text-slate-900 transition">Client Document Vault</button>
+        <button onclick="switchTab('scrutiny-studio')" id="tab-scrutiny-studio" class="pb-4 pt-4 hover:text-slate-900 transition">Notice Scrutiny Studio</button>
+        <button onclick="switchTab('billing-ledger')" id="tab-billing-ledger" class="pb-4 pt-4 hover:text-slate-900 transition">Billing & Retainers</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Zero-Password Mobile Ingestion Live</span>
+        </div>
+        <button onclick="openClientShareModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white hover:bg-slate-800 transition flex items-center space-x-1.5 shadow-sm">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          <span>Share WhatsApp Intake Link</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APPLICATION CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- EXECUTIVE KPI STRIP (FIRM PRODUCT METRICS) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Active Client Tax Returns</span>
+          <i data-lucide="file-check" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">342 Returns</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>100% GSTR-1 & 3B Reconciled</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Manual Labor Saved / Mo</span>
+          <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">142 Hours</div>
+        <p class="text-xs text-blue-600 font-medium flex items-center space-x-1">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          <span>Replaces 2 Full-Time Bookkeepers</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>ITC Tax Credits Saved</span>
+          <i data-lucide="shield-check" class="w-4 h-4 text-indigo-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">₹42,80,000</div>
+        <p class="text-xs text-indigo-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+          <span>Zero Mismatch Disallowances</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>SaaS Software Cost Savings</span>
+          <i data-lucide="coins" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">$18,000 / yr</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Zero TaxDome / Karbon Seat Taxes</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- MODULE 1: FILING & STATUTORY PIPELINE (KANBAN + WHATSAPP EXPERIENCE) -->
+    <div id="view-filing-pipeline" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- STAFF KANBAN BOARD -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                <i data-lucide="kanban" class="w-5 h-5 text-emerald-600"></i>
+                <span>Statutory Tax & Audit Filing Pipeline</span>
+              </h2>
+              <p class="text-xs text-slate-500">Real-time status updated automatically as clients upload slips on WhatsApp</p>
+            </div>
+            <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">October 2026 Filing Cycle</span>
+          </div>
+
+          <!-- KANBAN COLUMNS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
+            
+            <!-- Lane 1: Ingestion & WhatsApp OCR -->
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>1. Camera Intake</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[11px]">8</span>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5 cursor-pointer hover:border-emerald-500 transition">
+                  <div class="flex justify-between items-start">
+                    <span class="font-bold text-xs text-slate-900">Apollo Textiles Ltd</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">GSTR-3B</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">Purchase Invoices (₹14.2L ITC)</p>
+                  <div class="text-[10px] text-slate-400 flex items-center justify-between pt-1">
+                    <span>Uploaded via WhatsApp</span>
+                    <span class="text-emerald-600 font-bold">OCR Done</span>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5 cursor-pointer hover:border-emerald-500 transition">
+                  <div class="flex justify-between items-start">
+                    <span class="font-bold text-xs text-slate-900">Vanguard Biotech</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-semibold">TDS 26Q</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">Challan 281 & Vendor PANs</p>
+                  <div class="text-[10px] text-slate-400 flex items-center justify-between pt-1">
+                    <span>Uploaded 12m ago</span>
+                    <span class="text-blue-600 font-bold">Verifying</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lane 2: Reconciliation & Validation -->
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>2. GSTR-2B Match</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[11px]">14</span>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5 cursor-pointer hover:border-emerald-500 transition">
+                  <div class="flex justify-between items-start">
+                    <span class="font-bold text-xs text-slate-900">Zephyr Cloud Inc</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-semibold">GSTR-1</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">Export Invoices with FIRC</p>
+                  <div class="text-[10px] text-emerald-600 font-bold pt-1">100% Reconciliation</div>
+                </div>
+
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5 cursor-pointer hover:border-emerald-500 transition">
+                  <div class="flex justify-between items-start">
+                    <span class="font-bold text-xs text-slate-900">Sterling Realty</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">GSTR-3B</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">18% RCM Reverse Charge</p>
+                  <div class="text-[10px] text-amber-600 font-bold pt-1">₹12,400 Pending Pay</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lane 3: Partner Audit Review -->
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>3. Partner Sign-Off</span>
+                <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 text-[11px]">5</span>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-white p-3 rounded-lg border border-emerald-300 shadow-sm space-y-1.5 cursor-pointer hover:border-emerald-500 transition">
+                  <div class="flex justify-between items-start">
+                    <span class="font-bold text-xs text-slate-900">Omega Logistics LLP</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Audit 3CD</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">Turnover ₹18.4 Cr Statutory Audit</p>
+                  <div class="text-[10px] text-emerald-700 font-bold pt-1">Ready for Partner DSC</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lane 4: Filed & Acknowledged -->
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>4. Filed & Docketed</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px]">315</span>
+              </div>
+              <div class="space-y-2">
+                <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5">
+                  <div class="flex justify-between items-start">
+                    <span class="font-bold text-xs text-slate-900">Metro Tech Labs</span>
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold">Filed</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500">Ack: 272619082716301</p>
+                  <div class="text-[10px] text-slate-400 pt-1">Receipt Sent to WhatsApp</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: CLIENT ZERO-PASSWORD WHATSAPP INTAKE SIMULATOR -->
+        <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div class="flex items-center space-x-2">
+              <div class="w-3 h-3 rounded-full bg-emerald-500"></div>
+              <span class="font-bold text-slate-900 text-sm">Client Mobile WhatsApp View</span>
+            </div>
+            <span class="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">0 Logins Needed</span>
+          </div>
+
+          <!-- PHONE FRAME -->
+          <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-xl border-4 border-slate-800 space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-[10px]">CA</div>
+                <div>
+                  <p class="font-bold text-[11px]">Apex CA & Tax Partners LLP Concierge</p>
+                  <p class="text-[9px] text-emerald-400">Official Firm Line</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-400">10:42 AM</span>
+            </div>
+
+            <!-- CHAT BUBBLES -->
+            <div class="space-y-2.5 pt-1">
+              <div class="bg-slate-800 p-3 rounded-xl rounded-tl-none space-y-1.5 border border-slate-700/60">
+                <p class="font-semibold text-emerald-300">⚠️ GSTR-3B Statutory Deadline in 48h</p>
+                <p class="text-slate-300 text-[11px] leading-relaxed">
+                  Hi Rajesh, we have finalized your outward sales return. To claim your <b>₹1,42,000 in ITC tax credit</b>, please send your remaining purchase bills.
+                </p>
+                <p class="text-[10px] text-slate-400">Snap a quick photo right here or tap below:</p>
+              </div>
+
+              <!-- ACTION BUTTONS -->
+              <div class="space-y-2 pt-1">
+                <button onclick="simulateUploadAction()" class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-white text-xs flex items-center justify-center space-x-2 shadow transition">
+                  <i data-lucide="camera" class="w-4 h-4"></i>
+                  <span>📸 Snap / Upload Tax Slip (Instant OCR)</span>
+                </button>
+                <button onclick="simulateReplyAction()" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs text-center border border-slate-700 transition">
+                  <span>💬 "Accountant will upload by 3 PM"</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="sim-feedback" class="p-3 bg-slate-100 rounded-xl text-xs text-slate-600 border border-slate-200 text-center">
+            Tap the button above to simulate zero-login document ingestion.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODULE 2: CLIENT DOCUMENT VAULT (INTERACTIVE SEARCH & RECORDS) -->
+    <div id="view-client-vault" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="folder-lock" class="w-5 h-5 text-emerald-600"></i>
+              <span>Client Statutory Document Vault</span>
+            </h2>
+            <p class="text-xs text-slate-500">Every invoice, bank statement, and tax notice indexed with SHA256 and verified metadata</p>
+          </div>
+          <div class="flex items-center space-x-2">
+            <input type="text" placeholder="Search by Client, GSTIN, or PAN..." class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none w-64">
+            <button class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">Filter</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-600">
+            <thead class="bg-slate-100 text-slate-700 uppercase font-semibold text-[10px] tracking-wider">
+              <tr>
+                <th class="py-3 px-4">Client Name</th>
+                <th class="py-3 px-4">GSTIN / PAN</th>
+                <th class="py-3 px-4">Document Type</th>
+                <th class="py-3 px-4">AI OCR Extracted Value</th>
+                <th class="py-3 px-4">Ingestion Channel</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-slate-900">Apollo Textiles Ltd</td>
+                <td class="py-3 px-4 font-mono">27AABCA1234A1Z5</td>
+                <td class="py-3 px-4">Oct Purchase Register</td>
+                <td class="py-3 px-4 text-emerald-700 font-semibold">₹14,20,500 ITC Verified</td>
+                <td class="py-3 px-4">WhatsApp Camera</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-[10px]">Verified</span></td>
+                <td class="py-3 px-4"><button class="text-emerald-600 hover:text-emerald-800 font-bold">Download Docket</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-slate-900">Vanguard Biotech LLP</td>
+                <td class="py-3 px-4 font-mono">29AAFCV8891B1Z3</td>
+                <td class="py-3 px-4">Q2 Form 26Q Challans</td>
+                <td class="py-3 px-4 text-slate-700 font-semibold">₹3,45,000 TDS Deducted</td>
+                <td class="py-3 px-4">Portal Magic Link</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold text-[10px]">Reconciling</span></td>
+                <td class="py-3 px-4"><button class="text-blue-600 hover:text-blue-800 font-bold">Inspect Trace</button></td>
+              </tr>
+              <tr class="hover:bg-slate-50">
+                <td class="py-3 px-4 font-bold text-slate-900">Sterling Realty Ventures</td>
+                <td class="py-3 px-4 font-mono">06AABCS9912K1Z9</td>
+                <td class="py-3 px-4">Bank Statement (HDFC)</td>
+                <td class="py-3 px-4 text-slate-700 font-semibold">412 Transactions Categorized</td>
+                <td class="py-3 px-4">Direct Bank Feed</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold text-[10px]">Verified</span></td>
+                <td class="py-3 px-4"><button class="text-emerald-600 hover:text-emerald-800 font-bold">Download Excel</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3: NOTICE SCRUTINY & APPEAL STUDIO -->
+    <div id="view-scrutiny-studio" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <i data-lucide="gavel" class="w-5 h-5 text-emerald-600"></i>
+            <span>Autonomous Notice Scrutiny & Appeal Drafting Studio</span>
+          </h2>
+          <p class="text-xs text-slate-500">Parses CBDT / CBIC tax department notices and drafts formal legal rectification dockets with statutory circular citations in 45s</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs font-semibold text-slate-700">Notice Type & Section</label>
+              <select id="notice-type" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <option value="gst_drc01">GST DRC-01 (Input Tax Credit 2A vs 3B Mismatch)</option>
+                <option value="it_143_1">Income Tax Sec 143(1) (Intimation of Tax Demand)</option>
+                <option value="it_148">Income Tax Sec 148 (Reopening of Escaped Assessment)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-700">Client / Assessee Name</label>
+              <input type="text" id="notice-client" value="Sterling Infrastructure Ltd" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-700">Disputed Tax Amount</label>
+              <input type="text" id="notice-amount" value="₹18,45,200" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+            </div>
+            <button onclick="generateAppealDocket()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition flex items-center justify-center space-x-2">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Draft Formal Rectification Docket (AI Legal Agent)</span>
+            </button>
+          </div>
+
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4 font-mono text-[11px] space-y-2 overflow-y-auto max-h-[320px] border border-slate-800">
+            <div class="flex justify-between items-center text-slate-400 border-b border-slate-800 pb-2">
+              <span>LEGAL DOCKET PREVIEW</span>
+              <span id="docket-status" class="text-emerald-400 font-bold">READY TO GENERATE</span>
+            </div>
+            <div id="docket-output" class="text-slate-300 leading-relaxed whitespace-pre-line">
+              Select notice details and tap "Draft Formal Rectification Docket" to generate an authoritative legal appeal citing CBDT/CBIC precedent circulars.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 4: BILLING & PROFESSIONAL RETAINERS -->
+    <div id="view-billing-ledger" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="credit-card" class="w-5 h-5 text-emerald-600"></i>
+              <span>Statutory Billing & Retainer Reconciliation</span>
+            </h2>
+            <p class="text-xs text-slate-500">Tiered professional fees based on client turnover brackets with instant 1-click UPI links</p>
+          </div>
+          <button class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 transition">Generate Month Invoices</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+          <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 space-y-1">
+            <p class="text-xs text-emerald-800 font-semibold">Total Monthly Retainers</p>
+            <p class="text-2xl font-black text-emerald-900">₹8,45,000</p>
+            <p class="text-[11px] text-emerald-700 font-medium">42 Retained Corporate Clients</p>
+          </div>
+          <div class="p-4 bg-blue-50 rounded-xl border border-blue-200 space-y-1">
+            <p class="text-xs text-blue-800 font-semibold">Collected via Instant UPI / Auto-Debit</p>
+            <p class="text-2xl font-black text-blue-900">₹7,20,000</p>
+            <p class="text-[11px] text-blue-700 font-medium">85.2% Same-Day Collection Rate</p>
+          </div>
+          <div class="p-4 bg-amber-50 rounded-xl border border-amber-200 space-y-1">
+            <p class="text-xs text-amber-800 font-semibold">Pending Automated Dunning</p>
+            <p class="text-2xl font-black text-amber-900">₹1,25,000</p>
+            <p class="text-[11px] text-amber-700 font-medium">WhatsApp reminders queued</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['filing-pipeline', 'client-vault', 'scrutiny-studio', 'billing-ledger'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          view.classList.remove('hidden');
+          btn.className = "tab-active pb-4 pt-4 transition";
+        } else {
+          view.classList.add('hidden');
+          btn.className = "pb-4 pt-4 hover:text-slate-900 transition";
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function simulateUploadAction() {
+      const out = document.getElementById('sim-feedback');
+      out.className = "p-3 bg-emerald-50 rounded-xl text-xs text-emerald-800 border border-emerald-200 space-y-1";
+      out.innerHTML = `
+        <span class="font-bold flex items-center justify-center space-x-1">
+          <i data-lucide="check-circle" class="w-4 h-4 text-emerald-600"></i>
+          <span>Purchase Invoice OCR Processed</span>
+        </span>
+        <span class="text-[11px] text-emerald-700">GSTIN <code>27AABCA1234A1Z5</code> validated. Invoice value ₹14,20,500. Automatically matched against GSTR-2B.</span>
+      `;
+      lucide.createIcons();
+    }
+
+    function simulateReplyAction() {
+      const out = document.getElementById('sim-feedback');
+      out.className = "p-3 bg-blue-50 rounded-xl text-xs text-blue-800 border border-blue-200 space-y-1";
+      out.innerHTML = `
+        <span class="font-bold">💬 WhatsApp SLA Timer Reset</span>
+        <span class="text-[11px] text-blue-700">Client acknowledged filing timeline. Next automated deadline reminder rescheduled for 3:30 PM.</span>
+      `;
+    }
+
+    function generateAppealDocket() {
+      const client = document.getElementById('notice-client').value;
+      const amt = document.getElementById('notice-amount').value;
+      const status = document.getElementById('docket-status');
+      const out = document.getElementById('docket-output');
+      
+      status.innerText = "DRAFTING IN 1.2s...";
+      status.className = "text-amber-400 font-bold";
+
+      setTimeout(() => {
+        status.innerText = "DOCKET COMPILED (READY FOR SUBMISSION)";
+        status.className = "text-emerald-400 font-bold";
+        out.innerText = `BEFORE THE LEARNED PROPER OFFICER / ASSESSING AUTHORITY
+IN RE: ${client}
+SUBJECT: Formal Rectification & Written Submission Against DRC-01 Notice
+DEMAND CONTESTED: ${amt}
+
+1. PRELIMINARY OBJECTION & CITATION:
+The assessee respectfully submits that the proposed disallowance of Input Tax Credit under Section 16(2)(c) solely due to GSTR-2A/2B reflection timing is bad in law and contrary to binding statutory circulars.
+
+2. STATUTORY RELIANCE ON CBIC CIRCULAR NO. 183/15/2022-GST:
+Under Clause 4 of Circular 183/15/2022, where the supplier has reported supplies under B2C or filed return belatedly, ITC shall not be denied to the recipient upon production of supplier certification and proof of physical payment via banking channels.
+
+3. RECONCILIATION TABLE:
+• Total ITC Claimed in 3B: ${amt}
+• Verified Bank UTRs & Invoices Attached: Annexure A (100% matched)
+
+PRAYER:
+In view of the above settled jurisprudence and verified dockets, it is prayed that the proposed demand of ${amt} be dropped in entirety.`;
+      }, 400);
+    }
+
+    function openClientShareModal() {
+      alert("WhatsApp Magic Intake Link copied to clipboard! Send to any client to test zero-password intake.");
+    }
+  </script>
+</body>
+</html>

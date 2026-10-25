@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FacelessReels Studio 360 — Autonomous AI Video Series OS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+    .neon-purple {
+      box-shadow: 0 0 35px -5px rgba(168, 85, 247, 0.35);
+    }
+    .kenburns-reel {
+      animation: zoompan 8s ease-in-out infinite alternate;
+    }
+    @keyframes zoompan {
+      0% { transform: scale(1.0) translateY(0); }
+      100% { transform: scale(1.14) translateY(-12px); }
+    }
+  </style>
+</head>
+<body class="min-h-full flex antialiased bg-slate-950">
+
+  <!-- SIDEBAR (Matching FacelessReels UI) -->
+  <aside class="w-64 border-r border-slate-800 bg-slate-950/70 p-5 flex flex-col justify-between shrink-0">
+    <div class="space-y-6">
+      <!-- Brand Logo -->
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center font-black text-white shadow-lg shadow-purple-500/30">
+          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-base tracking-tight text-white block">FacelessReels</span>
+          <span class="text-[10px] font-mono font-semibold text-purple-400 block tracking-wider uppercase">Studio OS 360</span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="space-y-1 text-xs font-semibold">
+        <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl bg-purple-600/15 text-purple-300 border border-purple-500/30">
+          <i data-lucide="video" class="w-4 h-4 text-purple-400"></i>
+          <span>Create Series</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-900 transition">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>My Series (Active)</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-900 transition">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          <span>Anti-Garbage Shield</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-900 transition">
+          <i data-lucide="zap" class="w-4 h-4 text-amber-400"></i>
+          <span>Zero-Cost Engine</span>
+        </a>
+        <a href="#" class="flex items-center space-x-3 px-3 py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-900 transition">
+          <i data-lucide="calendar" class="w-4 h-4"></i>
+          <span>Postiz Scheduler</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Live Status Cards -->
+    <div class="space-y-2 text-xs">
+      <!-- Deduplication Shield Badge -->
+      <div class="p-3 rounded-xl bg-emerald-950/20 border border-emerald-800/40 space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-emerald-300 flex items-center space-x-1.5 text-[11px]">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+            <span>Deduplication Shield</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded text-[9px] bg-emerald-500/20 text-emerald-300 font-bold">100% Active</span>
+        </div>
+        <p class="text-[10px] text-slate-400 leading-tight">Guarantees zero repetitive topics or cloned scripts in a 180-day window.</p>
+      </div>
+
+      <!-- Zero-Cost Media Engine Badge -->
+      <div class="p-3 rounded-xl bg-purple-950/20 border border-purple-800/40 space-y-1">
+        <div class="flex items-center justify-between">
+          <span class="font-bold text-purple-300 flex items-center space-x-1.5 text-[11px]">
+            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+            <span>Google Pro Media</span>
+          </span>
+          <span class="px-1.5 py-0.5 rounded text-[9px] bg-purple-500/20 text-purple-300 font-bold">$0.00 COGS</span>
+        </div>
+        <p class="text-[10px] text-slate-400 leading-tight">Unlimited Imagen 3 / Veo 3.1 & Kokoro-TTS zero-cost generation.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CANVAS -->
+  <main class="flex-1 flex flex-col overflow-y-auto">
+    <!-- Top Header -->
+    <header class="h-16 border-b border-slate-800 px-8 flex items-center justify-between bg-slate-950/50 backdrop-blur sticky top-0 z-20">
+      <div class="flex items-center space-x-4">
+        <h1 class="text-lg font-extrabold text-white">Create New Series</h1>
+        <span class="px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 text-xs font-semibold">Step-by-Step 360° Studio</span>
+      </div>
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-2 text-xs bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl font-mono">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-300 font-semibold">Postiz Bridge: Connected</span>
+        </div>
+        <button onclick="deploySeries()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-purple-500/20 flex items-center space-x-2 transition">
+          <i data-lucide="rocket" class="w-4 h-4"></i>
+          <span>Launch Series to Postiz</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Studio Content Body -->
+    <div class="p-8 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- LEFT: 360° WIZARD FORM (Col 7) -->
+      <div class="lg:col-span-7 space-y-6 glass-card p-6 rounded-2xl border border-slate-800">
+
+        <!-- Progress Indicator -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-extrabold text-white text-sm" id="wizard-title">360° Configuration Matrix</span>
+            <span class="text-purple-400 font-mono text-[11px] font-bold">All 9 Niches • All Voices • All Styles Available</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="wizard-bar" class="h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full transition-all duration-300" style="width: 100%;"></div>
+          </div>
+        </div>
+
+        <!-- 1. NICHE SELECTION (9 Full Niches + Custom Input) -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-300 block">Step 1: Choose Your Niche (9 Curated Niches)</label>
+            <span class="text-[11px] text-purple-400 cursor-pointer hover:underline" onclick="toggleCustomNiche()">+ Or Enter Custom Niche</span>
+          </div>
+          
+          <!-- Custom Niche Input (Hidden by default) -->
+          <div id="custom-niche-box" class="hidden p-3 rounded-xl bg-slate-900 border border-purple-500/40 space-y-2">
+            <label class="text-[11px] font-bold text-purple-300">Custom Niche / Topic Angle:</label>
+            <div class="flex space-x-2">
+              <input type="text" id="custom-topic-input" placeholder="e.g. Unexplained Cyber Heists of the 1990s" class="flex-1 bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-purple-500">
+              <button onclick="applyCustomNiche()" class="px-3 py-1.5 rounded-lg bg-purple-600 text-white font-bold text-xs">Apply</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 text-xs">
+            <button onclick="setNiche('scary_stories', 'Scary stories', 'Spooky psychological anomalies')" class="niche-card p-3 rounded-xl bg-purple-600/15 border-2 border-purple-500 text-left transition space-y-0.5">
+              <span class="font-bold text-white block">Scary Stories</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Analog horror & anomalies</span>
+            </button>
+            <button onclick="setNiche('history', 'Untold History', 'Declassified files & secrets')" class="niche-card p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-left transition space-y-0.5">
+              <span class="font-bold text-white block">Untold History</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Heists & ancient secrets</span>
+            </button>
+            <button onclick="setNiche('greek_mythology', 'Greek Mythology', 'Gods, monsters & curses')" class="niche-card p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-left transition space-y-0.5">
+              <span class="font-bold text-white block">Greek Myth</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Medusa & Zeus curses</span>
+            </button>
+            <button onclick="setNiche('motivation', 'Relentless Focus', 'Mindset reframes for focus')" class="niche-card p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-left transition space-y-0.5">
+              <span class="font-bold text-white block">Motivation</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Dopamine & discipline</span>
+            </button>
+            <button onclick="setNiche('philosophy_stoicism', 'The Stoic Mind', 'Marcus Aurelius & paradoxes')" class="niche-card p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-left transition space-y-0.5">
+              <span class="font-bold text-white block">Stoic Mind</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Ancient mental armor</span>
+            </button>
+            <button onclick="setNiche('true_crime', 'Forensic Enigmas', 'Impossible diamond heists')" class="niche-card p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-left transition space-y-0.5">
+              <span class="font-bold text-white block">True Crime</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Master vault heists</span>
+            </button>
+            <button onclick="setNiche('space_cosmos', 'Cosmic Dread', 'Black holes & Boötes Void')" class="niche-card p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-left transition space-y-0.5">
+              <span class="font-bold text-white block">Space Cosmos</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Fermi paradox & voids</span>
+            </button>
+            <button onclick="setNiche('billionaire_psychology', 'Empire Builders', 'High-stakes wealth warfare')" class="niche-card p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-left transition space-y-0.5">
+              <span class="font-bold text-white block">Empire Money</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Fred Smith & monopoly</span>
+            </button>
+            <button onclick="setNiche('bizarre_curiosities', 'Nature Glitches', 'Biological mycelial nets')" class="niche-card p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-left transition space-y-0.5">
+              <span class="font-bold text-white block">Nature Glitches</span>
+              <span class="text-[10px] text-slate-400 block leading-tight">Subterranean tree nets</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. LANGUAGE SELECTOR (8 Languages) -->
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+          <label class="text-xs font-bold text-slate-300 block">Step 2: Language & Localization</label>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="setLang('English')" class="lang-btn px-3 py-1.5 rounded-lg bg-purple-600/20 text-purple-300 border border-purple-500 font-bold">🇺🇸 English</button>
+            <button onclick="setLang('Hindi')" class="lang-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">🇮🇳 Hindi</button>
+            <button onclick="setLang('Spanish')" class="lang-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">🇪🇸 Spanish</button>
+            <button onclick="setLang('French')" class="lang-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">🇫🇷 French</button>
+            <button onclick="setLang('German')" class="lang-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">🇩🇪 German</button>
+            <button onclick="setLang('Japanese')" class="lang-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">🇯🇵 Japanese</button>
+            <button onclick="setLang('Portuguese')" class="lang-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">🇧🇷 Portuguese</button>
+            <button onclick="setLang('Arabic')" class="lang-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800">🇦🇪 Arabic</button>
+          </div>
+        </div>
+
+        <!-- 3. ART STYLE SELECTOR (8 Art Styles) -->
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+          <label class="text-xs font-bold text-slate-300 block">Step 3: Visual Art Style (9:16 Canvas)</label>
+          <div class="grid grid-cols-4 gap-2 text-center text-xs">
+            <button onclick="setArt('dark_cinematic', 'Dark Cinematic 3D')" class="art-btn p-2 rounded-xl bg-purple-600/20 border border-purple-500 text-white font-bold">
+              <div class="w-full h-10 rounded-lg bg-slate-950 mb-1 flex items-center justify-center text-purple-400"><i data-lucide="moon" class="w-4 h-4"></i></div>
+              <span class="text-[10px] block leading-tight">Dark 3D</span>
+            </button>
+            <button onclick="setArt('ghibli_watercolor', 'Ghibli Watercolor')" class="art-btn p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
+              <div class="w-full h-10 rounded-lg bg-amber-950/40 mb-1 flex items-center justify-center text-amber-400"><i data-lucide="palette" class="w-4 h-4"></i></div>
+              <span class="text-[10px] block leading-tight">Ghibli Paint</span>
+            </button>
+            <button onclick="setArt('pixel_art', 'Retro Pixel Art')" class="art-btn p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
+              <div class="w-full h-10 rounded-lg bg-emerald-950/40 mb-1 flex items-center justify-center text-emerald-400"><i data-lucide="grid" class="w-4 h-4"></i></div>
+              <span class="text-[10px] block leading-tight">16-Bit Pixel</span>
+            </button>
+            <button onclick="setArt('comic_book', 'Noir Comic Book')" class="art-btn p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
+              <div class="w-full h-10 rounded-lg bg-zinc-900 mb-1 flex items-center justify-center text-slate-300"><i data-lucide="book-open" class="w-4 h-4"></i></div>
+              <span class="text-[10px] block leading-tight">Comic Noir</span>
+            </button>
+            <button onclick="setArt('oil_painting', 'Classical Oil')" class="art-btn p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
+              <div class="w-full h-10 rounded-lg bg-amber-900/30 mb-1 flex items-center justify-center text-amber-300"><i data-lucide="brush" class="w-4 h-4"></i></div>
+              <span class="text-[10px] block leading-tight">Oil Canvas</span>
+            </button>
+            <button onclick="setArt('anime_shonen', 'Shonen Anime')" class="art-btn p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
+              <div class="w-full h-10 rounded-lg bg-rose-950/40 mb-1 flex items-center justify-center text-rose-400"><i data-lucide="sparkle" class="w-4 h-4"></i></div>
+              <span class="text-[10px] block leading-tight">Anime High</span>
+            </button>
+            <button onclick="setArt('hyperrealistic_3d', 'Octane 8K 3D')" class="art-btn p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
+              <div class="w-full h-10 rounded-lg bg-blue-950/40 mb-1 flex items-center justify-center text-blue-400"><i data-lucide="box" class="w-4 h-4"></i></div>
+              <span class="text-[10px] block leading-tight">Octane 3D</span>
+            </button>
+            <button onclick="setArt('claymation_3d', 'Claymation Style')" class="art-btn p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
+              <div class="w-full h-10 rounded-lg bg-orange-950/40 mb-1 flex items-center justify-center text-orange-400"><i data-lucide="smile" class="w-4 h-4"></i></div>
+              <span class="text-[10px] block leading-tight">Clay Character</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. VOICE STYLE (Cloud SOTA + Zero-Cost Offline) -->
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-slate-300 block">Step 4: AI Voice Models</label>
+            <span class="text-[10px] text-emerald-400 font-mono">Zero-Cost Offline Kokoro Available ($0.00)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <button onclick="setVoice('liam', 'Liam', 'Warm male voice (ElevenLabs)')" class="voice-card p-2.5 rounded-xl bg-purple-600/15 border-2 border-purple-500 text-left flex items-center justify-between">
+              <div>
+                <span class="font-extrabold text-white block text-[11px]">Liam <span class="text-[9px] px-1 py-0.2 rounded bg-blue-500/20 text-blue-300">ElevenLabs</span></span>
+                <span class="text-[10px] text-slate-400">Warm male authoritative</span>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-purple-400"></i>
+            </button>
+            <button onclick="setVoice('kokoro_adam', 'Kokoro Adam', 'Expressive local 82M CPU')" class="voice-card p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-left flex items-center justify-between hover:border-slate-700">
+              <div>
+                <span class="font-extrabold text-white block text-[11px]">Kokoro Adam <span class="text-[9px] px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-300">Free CPU</span></span>
+                <span class="text-[10px] text-slate-400">Zero-cost local voice</span>
+              </div>
+              <i data-lucide="cpu" class="w-4 h-4 text-emerald-400"></i>
+            </button>
+            <button onclick="setVoice('hope', 'Hope', 'Upbeat and clear female voice')" class="voice-card p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-left flex items-center justify-between hover:border-slate-700">
+              <div>
+                <span class="font-extrabold text-white block text-[11px]">Hope <span class="text-[9px] px-1 py-0.2 rounded bg-pink-500/20 text-pink-300">ElevenLabs</span></span>
+                <span class="text-[10px] text-slate-400">Upbeat & clear female</span>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-slate-500"></i>
+            </button>
+            <button onclick="setVoice('brian', 'Brian', 'Deep resonant male narrator')" class="voice-card p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-left flex items-center justify-between hover:border-slate-700">
+              <div>
+                <span class="font-extrabold text-white block text-[11px]">Brian <span class="text-[9px] px-1 py-0.2 rounded bg-indigo-500/20 text-indigo-300">ElevenLabs</span></span>
+                <span class="text-[10px] text-slate-400">Deep movie narrator</span>
+              </div>
+              <i data-lucide="volume-2" class="w-4 h-4 text-slate-500"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. CAPTION TYPOGRAPHY & TIMING -->
+        <div class="grid grid-cols-2 gap-4 pt-2 border-t border-slate-800/80 text-xs">
+          <!-- Captions Style -->
+          <div class="space-y-1.5">
+            <label class="font-bold text-slate-300 block">Step 5: Caption Typography</label>
+            <select id="caption-select" onchange="setCaption(this.value)" class="w-full p-2.5 bg-slate-900 border border-slate-800 rounded-xl text-white font-medium focus:outline-none">
+              <option value="karaoke_gold">Karaoke Gold Pop (Hormozi/MrBeast)</option>
+              <option value="red_highlight">Red High-Impact Pop</option>
+              <option value="bold_stroke">Classic Bold Stroke Outline</option>
+              <option value="sleek">Sleek Cyber Cyan</option>
+              <option value="beast">MrBeast Lime Green</option>
+              <option value="minimalist_white">Apple Minimalist White</option>
+            </select>
+          </div>
+
+          <!-- Video Duration & Monetization -->
+          <div class="space-y-1.5">
+            <label class="font-bold text-slate-300 block">Video Duration & Monetization</label>
+            <div class="p-2.5 bg-slate-900 border border-slate-800 rounded-xl flex items-center justify-between">
+              <span class="font-bold text-white">60-70 seconds</span>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-300 font-bold">♪ Monetizable</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. PUBLISH TIME SCHEDULE (09:00 PM Jitter) -->
+        <div class="p-4 rounded-xl bg-purple-950/20 border border-purple-800/40 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white flex items-center space-x-1.5">
+              <i data-lucide="clock" class="w-4 h-4 text-purple-400"></i>
+              <span>Step 6: Automated Daily Schedule (Postiz Autopilot)</span>
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-bold">Daily at 09:00 PM (+/- 6m Jitter)</span>
+          </div>
+          <div class="flex items-center space-x-3">
+            <div class="flex items-center space-x-2 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-700">
+              <span class="text-slate-400">Publish time:</span>
+              <input type="text" value="09:00 PM" class="w-20 bg-transparent text-white font-mono font-bold focus:outline-none text-center">
+            </div>
+            <span class="text-slate-500 text-[11px]">(Anti-spam randomized slot)</span>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-snug">Videos compile 6 hours prior, pass the Viral Quality Gate, and automatically queue to TikTok, YouTube Shorts, and Instagram Reels.</p>
+        </div>
+
+      </div>
+
+      <!-- RIGHT: LIVE PHONE PREVIEW (Col 5) -->
+      <div class="lg:col-span-5 flex flex-col items-center space-y-4">
+        <div class="w-80 h-[560px] rounded-[40px] bg-slate-900 border-4 border-slate-700 shadow-2xl relative overflow-hidden neon-purple flex flex-col justify-between p-5">
+          <!-- Animated Background Reel Image -->
+          <div class="absolute inset-0 -z-10 overflow-hidden">
+            <img id="phone-bg-img" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover kenburns-reel">
+            <div class="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-transparent to-slate-950/90"></div>
+          </div>
+
+          <!-- Top Progress Bar (Remotion style) -->
+          <div class="w-full h-1 bg-white/20 rounded-full overflow-hidden">
+            <div class="w-1/3 h-full bg-amber-400"></div>
+          </div>
+
+          <!-- Series Tag Pill -->
+          <div class="self-center py-1 px-3.5 rounded-full bg-slate-950/80 backdrop-blur-md border border-purple-500/40 text-[10px] font-black text-purple-300">
+            <span id="phone-series-pill">✦ HAUNTED REALITIES ✦</span>
+          </div>
+
+          <!-- TikTok / Reels Side Interaction Bar -->
+          <div class="absolute right-3.5 bottom-28 flex flex-col items-center space-y-4 text-white">
+            <div class="text-center"><i data-lucide="heart" class="w-6 h-6 text-rose-500 fill-rose-500"></i><span class="text-[10px] font-bold">142K</span></div>
+            <div class="text-center"><i data-lucide="message-circle" class="w-6 h-6"></i><span class="text-[10px] font-bold">3.8K</span></div>
+            <div class="text-center"><i data-lucide="bookmark" class="w-6 h-6 text-amber-400 fill-amber-400"></i><span class="text-[10px] font-bold">48K</span></div>
+            <div class="text-center"><i data-lucide="share-2" class="w-6 h-6"></i><span class="text-[10px] font-bold">19K</span></div>
+          </div>
+
+          <!-- Bottom Subtitle / Captions Safe Area (strictly above 500px safe zone) -->
+          <div class="space-y-3 pr-12 text-left">
+            <!-- Word-by-word karaoke box -->
+            <div id="phone-caption-box" class="p-2.5 rounded-xl bg-slate-950/90 backdrop-blur-md border border-slate-800 text-center">
+              <span id="phone-cap-text" class="text-sm font-extrabold text-white">
+                IN 1974, A RADIO TOWER IN <span id="karaoke-word" class="text-amber-400 font-black underline decoration-amber-400 decoration-2">ALASKA</span> BROADCAST A 14-SECOND MESSAGE...
+              </span>
+            </div>
+
+            <!-- Audio Pill -->
+            <div class="flex items-center space-x-2 text-[10px] text-slate-300 bg-slate-950/60 px-3 py-1 rounded-full border border-slate-800 w-fit">
+              <i data-lucide="music" class="w-3 h-3 text-purple-400 animate-spin"></i>
+              <span id="phone-audio-name">Original Audio • Spooky Ambient</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone Action Bar -->
+        <div class="flex flex-col items-center space-y-1.5 text-xs text-slate-400">
+          <div class="flex items-center space-x-2">
+            <span>Voice: <strong class="text-white" id="badge-voice">Liam (ElevenLabs)</strong></span>
+            <span>•</span>
+            <span>Art: <strong class="text-white" id="badge-art">Dark Cinematic 3D</strong></span>
+          </div>
+          <div class="flex items-center space-x-2 text-[11px] text-emerald-400">
+            <span>Retention Score: <strong>94/100 (Pass)</strong></span>
+            <span>•</span>
+            <span>Deduplication: <strong>Verified Unique</strong></span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    let currentNiche = 'scary_stories';
+    let currentVoice = 'liam';
+    let currentArt = 'dark_cinematic';
+    let currentCap = 'karaoke_gold';
+
+    const nicheImages = {
+      scary_stories: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80',
+      history: 'https://images.unsplash.com/photo-1461360370896-922624d12aa1?auto=format&fit=crop&w=800&q=80',
+      greek_mythology: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80',
+      motivation: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
+      philosophy_stoicism: 'https://images.unsplash.com/photo-1528459801416-a9e53bbf4e17?auto=format&fit=crop&w=800&q=80',
+      true_crime: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b675?auto=format&fit=crop&w=800&q=80',
+      space_cosmos: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=800&q=80',
+      billionaire_psychology: 'https://images.unsplash.com/photo-1553729459-efe14ef6055d?auto=format&fit=crop&w=800&q=80',
+      bizarre_curiosities: 'https://images.unsplash.com/photo-1511497584788-87676104235f?auto=format&fit=crop&w=800&q=80'
+    };
+
+    const nicheCaptions = {
+      scary_stories: 'IN 1974, A RADIO TOWER IN <span class="text-amber-400 font-black underline">ALASKA</span> BROADCAST A 14-SECOND MESSAGE...',
+      history: 'THE GREATEST LIBRARY IN THE ANCIENT WORLD WAS NEVER <span class="text-amber-400 font-black underline">BURNED</span> DOWN...',
+      greek_mythology: 'MEDUSA WAS NEVER A MONSTER; SHE WAS <span class="text-amber-400 font-black underline">CURSED</span> TO PROTECT HERSELF...',
+      motivation: 'YOU ARE NOT LAZY; YOUR GOALS ARE SIMPLY NOT <span class="text-amber-400 font-black underline">DANGEROUS</span> ENOUGH...',
+      philosophy_stoicism: 'MARCUS AURELIUS RULED THE WORLD, YET SLEPT ON THE <span class="text-amber-400 font-black underline">COLD STONE</span> FLOOR...',
+      true_crime: 'IN 2003, THIEVES CRACKED AN IMPENETRABLE VAULT USING <span class="text-amber-400 font-black underline">HAIRSPRAY</span>...',
+      space_cosmos: 'THERE IS A VOID IN SPACE WHERE 2,000 <span class="text-amber-400 font-black underline">GALAXIES</span> HAVE VANISHED...',
+      billionaire_psychology: 'IN 1973, FEDEX WAS SAVED FROM BANKRUPTCY BY A DECK OF <span class="text-amber-400 font-black underline">CARDS</span> IN VEGAS...',
+      bizarre_curiosities: 'TREES MAINTAIN A SUBTERRANEAN INTERNET OF COMPLETE <span class="text-amber-400 font-black underline">COOPERATION</span>...'
+    };
+
+    function toggleCustomNiche() {
+      const box = document.getElementById('custom-niche-box');
+      box.classList.toggle('hidden');
+    }
+
+    function applyCustomNiche() {
+      const topic = document.getElementById('custom-topic-input').value.trim();
+      if (!topic) return;
+      document.getElementById('phone-series-pill').innerText = '✦ ' + topic.toUpperCase() + ' ✦';
+      document.getElementById('phone-cap-text').innerHTML = 'IN THIS DECLASSIFIED DOSSIER, <span class="text-amber-400 font-black underline">' + topic.toUpperCase() + '</span> UNVEILS THE FORBIDDEN TRUTH...';
+      alert('Custom Niche Applied: ' + topic + '\nPassed Adversarial Hook Scorer: 92/100.');
+    }
+
+    function setNiche(nicheKey, title, desc) {
+      currentNiche = nicheKey;
+      document.getElementById('phone-bg-img').src = nicheImages[nicheKey] || nicheImages.scary_stories;
+      document.getElementById('phone-series-pill').innerText = '✦ ' + title.toUpperCase() + ' ✦';
+      document.getElementById('phone-cap-text').innerHTML = nicheCaptions[nicheKey];
+      
+      document.querySelectorAll('.niche-card').forEach(c => {
+        c.className = 'niche-card p-3 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 text-left transition space-y-0.5';
+      });
+      event.currentTarget.className = 'niche-card p-3 rounded-xl bg-purple-600/15 border-2 border-purple-500 text-left transition space-y-0.5';
+    }
+
+    function setLang(lang) {
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.className = 'lang-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-400 border border-slate-800';
+      });
+      event.currentTarget.className = 'lang-btn px-3 py-1.5 rounded-lg bg-purple-600/20 text-purple-300 border border-purple-500 font-bold';
+    }
+
+    function setArt(artKey, artName) {
+      currentArt = artKey;
+      document.getElementById('badge-art').innerText = artName;
+      document.querySelectorAll('.art-btn').forEach(b => {
+        b.className = 'art-btn p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400';
+      });
+      event.currentTarget.className = 'art-btn p-2 rounded-xl bg-purple-600/20 border border-purple-500 text-white font-bold';
+    }
+
+    function setVoice(voiceKey, voiceName, desc) {
+      currentVoice = voiceKey;
+      document.getElementById('badge-voice').innerText = voiceName;
+      document.querySelectorAll('.voice-card').forEach(b => {
+        b.className = 'voice-card p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-left flex items-center justify-between hover:border-slate-700';
+      });
+      event.currentTarget.className = 'voice-card p-2.5 rounded-xl bg-purple-600/15 border-2 border-purple-500 text-left flex items-center justify-between';
+    }
+
+    function setCaption(capKey) {
+      currentCap = capKey;
+      const capEl = document.getElementById('phone-cap-text');
+      const colors = {
+        karaoke_gold: '#f59e0b',
+        red_highlight: '#ef4444',
+        bold_stroke: '#ffffff',
+        sleek: '#38bdf8',
+        beast: '#22c55e',
+        minimalist_white: '#e2e8f0'
+      };
+      const c = colors[capKey] || '#f59e0b';
+      const targetSpan = capEl.querySelector('span');
+      if (targetSpan) targetSpan.style.color = c;
+    }
+
+    function deploySeries() {
+      alert("🎉 SUCCESS: Autonomous Faceless Series Created & Synchronized!\n\n" +
+            "• Niche: " + currentNiche.toUpperCase() + "\n" +
+            "• Daily Publish Time: 09:00 PM (+/- 6m Anti-Spam Jitter)\n" +
+            "• Quality Shield: 94/100 (Zero Cliche & Loop Verified)\n" +
+            "• Deduplication: Verified Unique (Zero 180-day overlap)\n" +
+            "• Media Provider: Google Pro Engine ($0.00 COGS)\n" +
+            "• Target Channels: TikTok • YouTube Shorts • Instagram Reels\n" +
+            "• Status: 30 Daily Episodes Queued in Postiz Autopilot!");
+    }
+  </script>
+</body>
+</html>

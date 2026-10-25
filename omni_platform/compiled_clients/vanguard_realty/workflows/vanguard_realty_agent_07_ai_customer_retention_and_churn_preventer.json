@@ -1,0 +1,165 @@
+{
+  "name": "[Vanguard Luxury Realty Group] Agentic AI - Autonomous Customer Churn Prevention & VIP Retention Swarm",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vanguard_realty-customer-telemetry-event",
+        "responseMode": "onReceived",
+        "options": {},
+        "authentication": "headerAuth",
+        "headerAuth": {
+          "name": "X-Omni-Signature",
+          "value": "Bearer sec_vanguard_realty_99"
+        }
+      },
+      "id": "node-telemetry-webhook",
+      "name": "Customer Activity & Telemetry Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const event = $input.first().json.body || {};\nconst account = event.account_name || 'Horizon Media Group';\nconst mrr = event.mrr_amount || 999;\nconst daysInactive = parseInt(event.days_inactive || 16, 10);\nconst tickets = parseInt(event.unresolved_tickets || 2, 10);\nconst nps = parseInt(event.nps_score || 5, 10);\nconst contactName = event.contact_name || 'Alex Mercer';\nconst contactEmail = event.primary_contact_email || 'alex@horizonmedia.com';\nconst contactPhone = (event.primary_contact_phone || '15558392019').replace(/[^0-9]/g, '');\n\n// Churn Risk Algorithm\nlet churnRiskScore = 10;\nconst riskFactors = [];\n\nif (daysInactive >= 14) {\n  churnRiskScore += 35;\n  riskFactors.push(`Zero platform activity in ${daysInactive} days`);\n}\nif (tickets >= 2) {\n  churnRiskScore += 25;\n  riskFactors.push(`${tickets} unresolved support tickets lingering`);\n}\nif (nps <= 6) {\n  churnRiskScore += 30;\n  riskFactors.push(`Detractor NPS feedback score (${nps}/10)`);\n}\n\nconst isCritical = churnRiskScore >= 60;\nconst retentionCoupon = `LOYALTY20_${account.slice(0, 4).toUpperCase()}`;\n\nreturn [{\n  json: {\n    account_name: account,\n    contact_name: contactName,\n    contact_email: contactEmail,\n    contact_phone: contactPhone,\n    mrr: mrr,\n    churn_risk_score: churnRiskScore,\n    is_critical_risk: isCritical,\n    risk_factors: riskFactors,\n    retention_coupon: retentionCoupon\n  }\n}];"
+      },
+      "id": "node-churn-risk-classifier-agent",
+      "name": "AI Churn Risk Classifier Agent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.is_critical_risk}}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-route-retention-tier",
+      "name": "Check Churn Risk Level",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.RESEND_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"from\": \"founder@vanguardrealty.com\",\n  \"to\": [\"{{$json.contact_email}}\"],\n  \"subject\": \"Checking in personally on your experience with {{$env.COMPANY_NAME || 'OmniStu'}}\",\n  \"html\": \"<p>Hi {{$json.contact_name}},</p><p>I noticed your team hasn't logged in over the past two weeks, and you had a couple of questions open with our support team. I wanted to reach out personally to ensure you are getting maximum value from our platform.</p><p>I would love to hop on a quick 10-minute call with you this week to troubleshoot any bottlenecks directly. In the meantime, I've credited a 20% discount (code: <b>{{$json.retention_coupon}}</b>) to your account for the next 3 months.</p><p>Best regards,<br>Founder & CEO</p>\"\n}"
+      },
+      "id": "node-dispatch-retention-offer-email",
+      "name": "Dispatch VIP Retention Offer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"+15125550199\",\n  \"text\": \"\u26a0\ufe0f [CHURN ALERT: HIGH RISK ACCOUNT INTERCEPTED]\\nAccount: {{$json.account_name}} (${{$json.mrr}}/mo MRR)\\nContact: {{$json.contact_name}} (+{{$json.contact_phone}})\\nRisk Score: {{$json.churn_risk_score}}/100\\n\\nTriggers:\\n{{$json.risk_factors.join('\\n')}}\\n\\nAction Taken: Personalized CEO retention offer dispatched. CSM reachout recommended via WhatsApp: https://wa.me/{{$json.contact_phone}}\"\n}"
+      },
+      "id": "node-urgent-csm-telegram-alert",
+      "name": "Escalate to CSM Head (Telegram)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Customer Activity & Telemetry Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Churn Risk Classifier Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Churn Risk Classifier Agent": {
+      "main": [
+        [
+          {
+            "node": "Check Churn Risk Level",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Churn Risk Level": {
+      "main": [
+        [
+          {
+            "node": "Dispatch VIP Retention Offer",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Escalate to CSM Head (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "agentic_ai_swarms",
+    "mrr_tier": "growth_999",
+    "setup_time_mins": 15,
+    "roi_multiplier": "8x Net Revenue Retention (Saves $8,000 - $25,000 in Annual Churn)",
+    "core_pain_point": "SaaS and service companies discover account churn only after a cancellation email arrives; this swarm tracks usage drops, negative sentiment, and ticket friction to execute automated VIP recovery in real-time.",
+    "compiled_for_client": "vanguard_realty",
+    "compiled_at": "2026-10-17T17:24:50.515963Z"
+  }
+}

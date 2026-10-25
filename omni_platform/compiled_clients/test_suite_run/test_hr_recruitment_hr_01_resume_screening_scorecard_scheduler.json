@@ -1,0 +1,175 @@
+{
+  "name": "[Test Corp hr_recruitment] HR & Talent - Automated Resume Screening Scorecard & Interview Scheduler",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "test_hr_recruitment-job-applicant-intake",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-applicant-webhook",
+      "name": "Applicant Inbound Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const candidate = $input.first().json.body || {};\nconst name = candidate.candidate_name || 'Candidate';\nconst email = candidate.email || 'applicant@example.com';\nconst role = candidate.role_applied || 'Senior Full-Stack Engineer';\nconst experienceYears = Number(candidate.years_experience || 3);\n\nlet rawSkills = candidate.skills || [];\nif (typeof rawSkills === 'string') {\n  rawSkills = rawSkills.split(',').map(s => s.trim());\n} else if (!Array.isArray(rawSkills)) {\n  rawSkills = [];\n}\nconst skills = rawSkills.map(s => String(s).toLowerCase());\n\n// Deterministic rubric scoring\nlet score = 50;\nif (experienceYears >= 5) score += 25;\nelse if (experienceYears >= 3) score += 15;\n\nconst requiredSkills = ['typescript', 'node', 'react', 'python', 'docker'];\nconst matchedSkills = requiredSkills.filter(s => skills.some(cs => cs.includes(s)));\nscore += matchedSkills.length * 5;\n\nconst isShortlisted = score >= 75;\nconst interviewLink = 'https://calendly.com/' + ($env.HR_CALENDLY_HANDLE || 'omnistu-talent') + '/interview-r1?name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email);\n\nreturn [{\n  json: {\n    applicant_id: 'APP-' + Date.now().toString().slice(-5),\n    candidate_name: name,\n    email: email,\n    role: role,\n    score: score,\n    matched_skills: matchedSkills,\n    is_shortlisted: isShortlisted,\n    interview_url: interviewLink\n  }\n}];"
+      },
+      "id": "node-scorecard-evaluator",
+      "name": "Deterministic Rubric Scorecard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.is_shortlisted}}",
+              "value2": true
+            }
+          ]
+        }
+      },
+      "id": "node-shortlist-filter",
+      "name": "Is Candidate Shortlisted?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.RESEND_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"from\": \"careers@test-hr_recruitment.com\",\n  \"to\": [\"{{$json.email}}\"],\n  \"subject\": \"Interview Invitation: {{$json.role}} at OmniStu\",\n  \"html\": \"<p>Hi {{$json.candidate_name}},</p><p>Congratulations! Based on your profile and skills (Match score: {{$json.score}}/100), we would love to invite you for an initial interview.</p><p><a href='{{$json.interview_url}}' style='display:inline-block;padding:10px 20px;background:#059669;color:#ffffff;text-decoration:none;border-radius:4px;'>Select Your Interview Time Slot</a></p>\"\n}"
+      },
+      "id": "node-send-interview-invite",
+      "name": "Send Interview Invitation Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.RESEND_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"from\": \"careers@test-hr_recruitment.com\",\n  \"to\": [\"{{$json.email}}\"],\n  \"subject\": \"Update on your application for {{$json.role}}\",\n  \"html\": \"<p>Dear {{$json.candidate_name}},</p><p>Thank you for your interest in joining OmniStu. While we were impressed with your background, we have chosen to move forward with candidates whose experience more closely aligns with our immediate requirements.</p><p>We wish you the very best in your search.</p>\"\n}"
+      },
+      "id": "node-send-rejection-email",
+      "name": "Send Courteous Rejection Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Applicant Inbound Webhook": {
+      "main": [
+        [
+          {
+            "node": "Deterministic Rubric Scorecard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deterministic Rubric Scorecard": {
+      "main": [
+        [
+          {
+            "node": "Is Candidate Shortlisted?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Candidate Shortlisted?": {
+      "main": [
+        [
+          {
+            "node": "Send Interview Invitation Email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Courteous Rejection Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "hr_recruitment",
+    "mrr_tier": "starter_299",
+    "setup_time_mins": 10,
+    "roi_multiplier": "20 Hours Saved per Job Opening",
+    "core_pain_point": "Recruiters spend 75% of their working hours manually scanning resumes and coordinating interview time slots; this workflow auto-screens applications and schedules top 20% tier talent in real time.",
+    "compiled_for_client": "test_hr_recruitment",
+    "compiled_at": "2026-10-18T08:58:09.502362Z"
+  }
+}

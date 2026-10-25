@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Luxe Apparel D2C Commerce OS — D2C Post-Purchase & Abandoned Cart Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tab-active { border-bottom: 2px solid #2563eb; color: #1d4ed8; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP APP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg">Aura Luxe Apparel D2C Commerce OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">D2C Enterprise</span>
+          </div>
+          <p class="text-xs text-slate-500">Autonomous WISMO Resolution • High-Ticket Cart Recovery • 30s Return Auto-Auth</p>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+        <button onclick="switchTab('wismo-desk')" id="tab-wismo-desk" class="tab-active pb-4 pt-4 transition">Live WISMO Resolution Desk</button>
+        <button onclick="switchTab('cart-recovery')" id="tab-cart-recovery" class="pb-4 pt-4 hover:text-slate-900 transition">High-Value Cart Recovery</button>
+        <button onclick="switchTab('returns-studio')" id="tab-returns-studio" class="pb-4 pt-4 hover:text-slate-900 transition">Instant Returns & Exchanges</button>
+        <button onclick="switchTab('store-ledger')" id="tab-store-ledger" class="pb-4 pt-4 hover:text-slate-900 transition">GMV & Recovery Ledger</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-blue-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+          <span>Shopify / Klaviyo Sync Active</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI STATS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>WISMO Resolution Time</span>
+          <i data-lucide="zap" class="w-4 h-4 text-blue-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">1.4 Minutes</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
+          <span>Down from 6.8 hours (Gorgias)</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Monthly Store GMV</span>
+          <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">$285,000</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+          <span>+18.4% YoY Growth</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Abandoned Carts Recovered</span>
+          <i data-lucide="shopping-cart" class="w-4 h-4 text-blue-600"></i>
+        </div>
+        <div class="text-3xl font-black text-emerald-600">+$22,400 / mo</div>
+        <p class="text-xs text-slate-500 font-medium flex items-center space-x-1">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>28.4% WhatsApp conversion rate</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Return Processing Speed</span>
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-blue-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">30 Seconds</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Zero-Fraud Auto-Approval</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 1: WISMO DESK -->
+    <div id="content-wismo-desk" class="space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Live WISMO (Where Is My Order?) Triage</h3>
+            <p class="text-xs text-slate-500">Auto-matches customer phone numbers to FedEx/UPS tracking and replies instantly</p>
+          </div>
+          <span class="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full text-xs font-bold">
+            99.2% Fully Autonomous Resolution
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-semibold">
+                <th class="py-3 px-4">Order #</th>
+                <th class="py-3 px-4">Customer</th>
+                <th class="py-3 px-4">Carrier & Tracking</th>
+                <th class="py-3 px-4">Live Transit Status</th>
+                <th class="py-3 px-4">Customer Query</th>
+                <th class="py-3 px-4 text-right">Autonomous Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-mono font-bold text-blue-600">#ORD-44910</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Brandon Cole</td>
+                <td class="py-3.5 px-4 font-mono text-slate-600">UPS 1Z9999999999999</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-bold">Out for Delivery (By 4 PM)</span></td>
+                <td class="py-3.5 px-4 text-slate-700">"Where is my package? Need before weekend"</td>
+                <td class="py-3.5 px-4 text-right">
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Replied in 12s via WhatsApp</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-mono font-bold text-blue-600">#ORD-44892</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Hannah Vance</td>
+                <td class="py-3.5 px-4 font-mono text-slate-600">FedEx 784920194820</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Delivered (Front Porch)</span></td>
+                <td class="py-3.5 px-4 text-slate-700">"Check delivery confirmation"</td>
+                <td class="py-3.5 px-4 text-right">
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Photo Proof Dispatched</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CART RECOVERY -->
+    <div id="content-cart-recovery" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">High-Ticket Abandoned Cart Concierge</h3>
+            <p class="text-xs text-slate-500">Automated 15-minute VIP recovery with personalized bundle discounts</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full">
+            Avg Recovered Order: $184.50
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-semibold">
+                <th class="py-3 px-4">Cart ID</th>
+                <th class="py-3 px-4">Shopper</th>
+                <th class="py-3 px-4">Cart Value</th>
+                <th class="py-3 px-4">Items in Cart</th>
+                <th class="py-3 px-4">Time Abandoned</th>
+                <th class="py-3 px-4 text-right">Recovery Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-mono text-blue-600">CART-9921</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Rachel Sterling</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">$240.00</td>
+                <td class="py-3.5 px-4 text-slate-600">Merino Wool Trench (M) + Leather Gloves</td>
+                <td class="py-3.5 px-4 text-slate-500 font-mono">14 mins ago</td>
+                <td class="py-3.5 px-4 text-right">
+                  <button onclick="alert('Personalized 10% WhatsApp voucher dispatched to Rachel Sterling!')" class="px-2.5 py-1 bg-blue-600 text-white rounded font-medium hover:bg-blue-700">Trigger VIP Recovery</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: RETURNS STUDIO -->
+    <div id="content-returns-studio" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Autonomous Returns & Exchange Studio</h3>
+            <p class="text-xs text-slate-500">Auto-approves exchanges and generates return QR codes without human intervention</p>
+          </div>
+          <button onclick="alert('Instant exchange QR code created and sent via Apple Wallet!')" class="px-3 py-1.5 bg-blue-600 text-white rounded-lg text-xs font-bold hover:bg-blue-700">Test Return Auth</button>
+        </div>
+
+        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 text-xs space-y-2">
+          <div class="flex justify-between font-bold text-slate-900">
+            <span>Customer: Liam Cooper (LTV: $840 • Fraud Risk: Low 0.02)</span>
+            <span class="text-emerald-700">Auto-Approved for Instant Size Exchange</span>
+          </div>
+          <p class="text-slate-600">Exchanging Size 10 Sneaker for Size 10.5. Prepaid USPS QR code generated in 18 seconds.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: STORE LEDGER -->
+    <div id="content-store-ledger" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Monthly E-Commerce Operations Ledger</h3>
+        <p class="text-xs text-slate-500">Live breakdown of order volume, automated savings, and support deflection</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-slate-500 font-semibold">Orders Processed</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">3,420 Orders</div>
+            <p class="text-[11px] text-emerald-600 font-medium mt-1">100% automated tracking sync</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-slate-500 font-semibold">Support Tickets Deflected</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">1,840 Tickets</div>
+            <p class="text-[11px] text-emerald-600 font-medium mt-1">Saved 92 human support hours</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-slate-500 font-semibold">Net Retained GMV</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">$44,800</div>
+            <p class="text-[11px] text-emerald-600 font-medium mt-1">From exchanges vs refunds</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['wismo-desk', 'cart-recovery', 'returns-studio', 'store-ledger'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`content-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          content.classList.remove('hidden');
+          btn.classList.add('tab-active');
+        } else {
+          content.classList.add('hidden');
+          btn.classList.remove('tab-active');
+        }
+      });
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

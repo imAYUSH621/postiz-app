@@ -1,0 +1,3 @@
+@echo off
+echo Launching Blackwood & Sterling LLP Staff Operations Suite...
+start index.html

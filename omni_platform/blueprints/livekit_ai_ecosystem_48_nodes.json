@@ -1,0 +1,1711 @@
+{
+  "name": "🚀 Complete AI Business Ecosystem - LiveKit + Gemini + Google Sheets",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "inbound-lead",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-inbound-lead",
+      "name": "📥 Inbound Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "inbound-lead-capture"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-whatsapp",
+      "name": "💬 WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "email-webhook",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-email",
+      "name": "📧 Email/Support Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "call-event",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-livekit-event",
+      "name": "📞 LiveKit Call Event",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "schedule-outbound",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-outbound-trigger",
+      "name": "🔔 Outbound Call Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "schedule-followup",
+      "name": "⏰ Follow-up Scheduler",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * 1-5"
+            }
+          ]
+        }
+      },
+      "id": "schedule-morning-outbound",
+      "name": "🌅 Morning Outbound Campaign",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        1500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ============================================\n// LEAD ROUTER - Routes all incoming leads\n// ============================================\nconst items = $input.all();\nconst result = [];\n\nfor (const item of items) {\n  const body = item.json.body || item.json;\n  const source = item.json.source || body.source || 'unknown';\n  \n  let leadData = {\n    id: `LEAD-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,\n    timestamp: new Date().toISOString(),\n    source: source,\n    name: body.name || body.full_name || 'Unknown',\n    phone: body.phone || body.mobile || body.contact || '',\n    email: body.email || '',\n    message: body.message || body.query || body.text || '',\n    company: body.company || body.business || '',\n    city: body.city || body.location || '',\n    service_interest: body.service || body.product || body.interest || '',\n    budget: body.budget || '',\n    status: 'new',\n    priority: 'medium',\n    assigned_to: 'ai_agent',\n    channel: source\n  };\n  \n  // Priority scoring\n  if (body.budget && parseInt(body.budget.replace(/[^0-9]/g, '')) > 50000) {\n    leadData.priority = 'high';\n  }\n  if (body.urgent || body.priority === 'high') {\n    leadData.priority = 'high';\n  }\n  \n  result.push({ json: leadData });\n}\n\nreturn result;"
+      },
+      "id": "code-lead-processor",
+      "name": "🔄 Lead Processor & Router",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "name": "={{ $json.name }}",
+            "phone": "={{ $json.phone }}",
+            "email": "={{ $json.email }}",
+            "source": "={{ $json.source }}",
+            "message": "={{ $json.message }}",
+            "company": "={{ $json.company }}",
+            "city": "={{ $json.city }}",
+            "service_interest": "={{ $json.service_interest }}",
+            "budget": "={{ $json.budget }}",
+            "status": "={{ $json.status }}",
+            "priority": "={{ $json.priority }}",
+            "assigned_to": "={{ $json.assigned_to }}",
+            "channel": "={{ $json.channel }}",
+            "created_at": "={{ $json.timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "supabase-insert-lead",
+      "name": "💾 Save Lead to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        760,
+        200
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an expert AI Sales Assistant for a professional service business. Your job is to:\n1. Analyze the lead/inquiry\n2. Generate a personalized, professional response\n3. Qualify the lead (hot/warm/cold)\n4. Extract key information\n5. Suggest next action\n\nAlways respond in the same language the customer used (Hindi/English/Hinglish).\nBe warm, professional, and solution-focused.\nDo not make false promises.\n\nReturn ONLY valid JSON with these fields:\n{\n  \"qualification\": \"hot|warm|cold\",\n  \"intent_score\": 1-10,\n  \"summary\": \"brief lead summary\",\n  \"customer_response\": \"personalized response to send to customer\",\n  \"next_action\": \"call|whatsapp|email|demo|proposal\",\n  \"call_required\": true/false,\n  \"estimated_value\": \"estimated deal value in INR\",\n  \"pain_points\": [\"list of identified pain points\"],\n  \"recommended_services\": [\"list of relevant services\"],\n  \"follow_up_date\": \"ISO date string for follow up\"\n}"
+            },
+            {
+              "role": "user",
+              "content": "=Lead Details:\nName: {{ $json.name }}\nPhone: {{ $json.phone }}\nEmail: {{ $json.email }}\nCompany: {{ $json.company }}\nCity: {{ $json.city }}\nService Interest: {{ $json.service_interest }}\nBudget: {{ $json.budget }}\nMessage: {{ $json.message }}\nSource: {{ $json.source }}\nTimestamp: {{ $json.timestamp }}\n\nAnalyze this lead and provide the response JSON."
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.7,
+          "maxOutputTokens": 1500
+        }
+      },
+      "id": "openai-analyze-lead",
+      "name": "🧠 AI Lead Analyzer (Gemini)",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        760,
+        400
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gemini-cred",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse AI response and merge with lead data\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  try {\n    let aiResponse = item.json.message?.content || item.json.choices?.[0]?.message?.content || '{}';\n    // Remove markdown code blocks if present\n    aiResponse = aiResponse.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    const parsed = JSON.parse(aiResponse);\n    \n    // Get lead data from previous node\n    const leadData = $('🔄 Lead Processor & Router').first().json;\n    \n    results.push({\n      json: {\n        ...leadData,\n        ai_qualification: parsed.qualification || 'warm',\n        ai_intent_score: parsed.intent_score || 5,\n        ai_summary: parsed.summary || '',\n        customer_response: parsed.customer_response || '',\n        next_action: parsed.next_action || 'whatsapp',\n        call_required: parsed.call_required || false,\n        estimated_value: parsed.estimated_value || '0',\n        pain_points: JSON.stringify(parsed.pain_points || []),\n        recommended_services: JSON.stringify(parsed.recommended_services || []),\n        follow_up_date: parsed.follow_up_date || new Date(Date.now() + 86400000).toISOString()\n      }\n    });\n  } catch (e) {\n    results.push({ json: { ...item.json, ai_error: e.message } });\n  }\n}\n\nreturn results;"
+      },
+      "id": "code-parse-ai",
+      "name": "⚙️ Parse AI Analysis",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "hot-lead",
+              "leftValue": "={{ $json.ai_qualification }}",
+              "rightValue": "hot",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-hot-lead",
+      "name": "🔥 Is Hot Lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false
+          },
+          "conditions": [
+            {
+              "id": "call-required",
+              "leftValue": "={{ $json.call_required }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-call-required",
+      "name": "📞 Call Required?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-livekit-server.com/api/dispatch",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{ $credentials.livekitApiKey }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"dispatch_type\": \"outbound\",\n  \"room_config\": {\n    \"name\": \"call-{{ $json.id }}\",\n    \"empty_timeout\": 300,\n    \"max_participants\": 2\n  },\n  \"agent_config\": {\n    \"agent_name\": \"ai-sales-agent\",\n    \"identity\": \"AI-Sales\",\n    \"metadata\": {\n      \"lead_id\": \"{{ $json.id }}\",\n      \"customer_name\": \"{{ $json.name }}\",\n      \"customer_phone\": \"{{ $json.phone }}\",\n      \"service_interest\": \"{{ $json.service_interest }}\",\n      \"ai_summary\": \"{{ $json.ai_summary }}\",\n      \"pain_points\": {{ $json.pain_points }},\n      \"language\": \"hinglish\",\n      \"call_script\": \"Greet warmly, introduce as AI assistant from company, ask about their requirement for {{ $json.service_interest }}, understand budget and timeline, schedule demo if interested\"\n    }\n  },\n  \"sip_config\": {\n    \"phone_number\": \"{{ $json.phone }}\",\n    \"trunk_id\": \"YOUR_SIP_TRUNK_ID\",\n    \"caller_id\": \"YOUR_BUSINESS_NUMBER\"\n  }\n}",
+        "options": {}
+      },
+      "id": "http-livekit-outbound",
+      "name": "📲 LiveKit Outbound Call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        200
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "livekit-auth",
+          "name": "LiveKit API Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-livekit-server.com/api/rooms/create",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"inbound-{{ $json.id }}\",\n  \"empty_timeout\": 300,\n  \"metadata\": JSON.stringify({\n    \"lead_id\": \"{{ $json.id }}\",\n    \"type\": \"inbound\",\n    \"customer_name\": \"{{ $json.name }}\",\n    \"service_interest\": \"{{ $json.service_interest }}\"\n  }),\n  \"agent_dispatch\": {\n    \"agent_name\": \"ai-support-agent\",\n    \"metadata\": {\n      \"mode\": \"inbound_support\",\n      \"language\": \"hinglish\",\n      \"context\": \"{{ $json.ai_summary }}\"\n    }\n  }\n}",
+        "options": {}
+      },
+      "id": "http-livekit-inbound-room",
+      "name": "🎙️ LiveKit Inbound Room Setup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        400
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "livekit-auth",
+          "name": "LiveKit API Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Process LiveKit call event (inbound call received)\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const event = item.json;\n  \n  results.push({\n    json: {\n      event_type: event.event || 'call_received',\n      room_name: event.room?.name || event.room_name,\n      participant_identity: event.participant?.identity || event.caller_id,\n      phone_number: event.sip?.phoneNumber || event.from_number || '',\n      call_id: event.id || `CALL-${Date.now()}`,\n      timestamp: new Date().toISOString(),\n      duration: event.duration || 0,\n      transcript: event.transcript || '',\n      call_outcome: event.outcome || 'in_progress',\n      recording_url: event.recording_url || '',\n      metadata: JSON.stringify(event.metadata || {})\n    }\n  });\n}\n\nreturn results;"
+      },
+      "id": "code-livekit-event",
+      "name": "📋 Process LiveKit Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are analyzing a call transcript from an AI voice agent. Extract key information and provide:\n1. Call summary\n2. Customer sentiment (positive/neutral/negative)\n3. Intent identified\n4. Next best action\n5. Any commitments made\n6. Follow-up required (yes/no)\n7. Deal stage update\n\nRespond ONLY in JSON format:\n{\n  \"summary\": \"call summary in 2-3 sentences\",\n  \"sentiment\": \"positive|neutral|negative\",\n  \"intent\": \"interested|not_interested|need_more_info|ready_to_buy|complaint\",\n  \"commitments\": [\"list of commitments made\"],\n  \"follow_up_required\": true/false,\n  \"follow_up_action\": \"what needs to be done\",\n  \"follow_up_date\": \"ISO date\",\n  \"deal_stage\": \"new|contacted|qualified|proposal|negotiation|closed_won|closed_lost\",\n  \"call_rating\": 1-10\n}"
+            },
+            {
+              "role": "user",
+              "content": "=Call Details:\nCall ID: {{ $json.call_id }}\nRoom: {{ $json.room_name }}\nPhone: {{ $json.phone_number }}\nDuration: {{ $json.duration }} seconds\nOutcome: {{ $json.call_outcome }}\n\nTranscript:\n{{ $json.transcript }}\n\nAnalyze this call and provide JSON response."
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.5,
+          "maxOutputTokens": 1000
+        }
+      },
+      "id": "openai-analyze-call",
+      "name": "🧠 AI Call Analyzer",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        760,
+        900
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gemini-cred",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "CallLogs",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "call_id": "={{ $json.call_id }}",
+            "room_name": "={{ $json.room_name }}",
+            "phone_number": "={{ $json.phone_number }}",
+            "duration": "={{ $json.duration }}",
+            "call_outcome": "={{ $json.call_outcome }}",
+            "transcript": "={{ $json.transcript }}",
+            "recording_url": "={{ $json.recording_url }}",
+            "ai_summary": "={{ $json.ai_call_summary }}",
+            "sentiment": "={{ $json.ai_sentiment }}",
+            "intent": "={{ $json.ai_intent }}",
+            "deal_stage": "={{ $json.ai_deal_stage }}",
+            "follow_up_required": "={{ $json.ai_follow_up_required }}",
+            "follow_up_action": "={{ $json.ai_follow_up_action }}",
+            "follow_up_date": "={{ $json.ai_follow_up_date }}",
+            "created_at": "={{ $json.timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "supabase-save-call",
+      "name": "💾 Save Call Log to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1020,
+        900
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// WhatsApp message processor\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const body = item.json.body || item.json;\n  \n  // Handle different WhatsApp webhook formats\n  let message = '';\n  let phone = '';\n  let name = '';\n  \n  // Meta/WhatsApp Business API format\n  if (body.entry) {\n    const entry = body.entry[0];\n    const changes = entry.changes?.[0];\n    const value = changes?.value;\n    const msgData = value?.messages?.[0];\n    const contact = value?.contacts?.[0];\n    \n    message = msgData?.text?.body || msgData?.button?.text || '';\n    phone = msgData?.from || '';\n    name = contact?.profile?.name || 'Customer';\n  } else {\n    // Generic format\n    message = body.message || body.text || body.body || '';\n    phone = body.phone || body.from || body.wa_id || '';\n    name = body.name || body.contact_name || 'Customer';\n  }\n  \n  results.push({\n    json: {\n      id: `WA-${Date.now()}`,\n      source: 'whatsapp',\n      phone: phone,\n      name: name,\n      message: message,\n      timestamp: new Date().toISOString(),\n      status: 'new',\n      channel: 'whatsapp'\n    }\n  });\n}\n\nreturn results;"
+      },
+      "id": "code-whatsapp-processor",
+      "name": "💬 WhatsApp Message Processor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an AI WhatsApp assistant for a professional service business. You help customers with:\n- Service inquiries\n- Pricing questions\n- Appointment booking\n- Support queries\n- General information\n\nAlways be helpful, warm, and professional. Reply in the same language as the customer (Hindi/English/Hinglish). Keep responses concise (max 3-4 sentences for WhatsApp). If customer wants to speak to someone, offer to schedule a call.\n\nIMPORTANT: Return ONLY JSON:\n{\n  \"reply\": \"your WhatsApp reply message\",\n  \"intent\": \"inquiry|booking|support|complaint|other\",\n  \"needs_human\": true/false,\n  \"needs_call\": true/false,\n  \"lead_data\": {\n    \"name\": \"extracted name if mentioned\",\n    \"service_interest\": \"service they're asking about\",\n    \"budget\": \"budget if mentioned\"\n  }\n}"
+            },
+            {
+              "role": "user",
+              "content": "=Customer WhatsApp Message:\nFrom: {{ $json.name }} ({{ $json.phone }})\nMessage: {{ $json.message }}\nTime: {{ $json.timestamp }}\n\nGenerate appropriate reply."
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.8,
+          "maxOutputTokens": 500
+        }
+      },
+      "id": "openai-whatsapp-reply",
+      "name": "🧠 AI WhatsApp Reply Generator",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        760,
+        500
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gemini-cred",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v18.0/YOUR_PHONE_NUMBER_ID/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_WHATSAPP_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"recipient_type\": \"individual\",\n  \"to\": \"{{ $json.phone }}\",\n  \"type\": \"text\",\n  \"text\": {\n    \"preview_url\": false,\n    \"body\": \"{{ $json.wa_reply }}\"\n  }\n}",
+        "options": {}
+      },
+      "id": "http-send-whatsapp",
+      "name": "📤 Send WhatsApp Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1280,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse WhatsApp AI response\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  try {\n    let aiResponse = item.json.message?.content || item.json.choices?.[0]?.message?.content || '{}';\n    aiResponse = aiResponse.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    const parsed = JSON.parse(aiResponse);\n    \n    const waData = $('💬 WhatsApp Message Processor').first().json;\n    \n    results.push({\n      json: {\n        ...waData,\n        wa_reply: parsed.reply || 'Namaste! Kaise help kar sakta hun aapki?',\n        intent: parsed.intent || 'inquiry',\n        needs_human: parsed.needs_human || false,\n        needs_call: parsed.needs_call || false,\n        extracted_name: parsed.lead_data?.name || waData.name,\n        service_interest: parsed.lead_data?.service_interest || '',\n        budget: parsed.lead_data?.budget || ''\n      }\n    });\n  } catch (e) {\n    const waData = $('💬 WhatsApp Message Processor').first().json;\n    results.push({\n      json: {\n        ...waData,\n        wa_reply: 'Namaste! Aapka message mila. Hum jald hi aapse contact karenge.',\n        intent: 'inquiry',\n        needs_human: false,\n        needs_call: false\n      }\n    });\n  }\n}\n\nreturn results;"
+      },
+      "id": "code-parse-wa-response",
+      "name": "⚙️ Parse WhatsApp Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Email/Support ticket processor\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  const body = item.json.body || item.json;\n  \n  results.push({\n    json: {\n      id: `EMAIL-${Date.now()}`,\n      source: 'email',\n      from_email: body.from || body.email || body.sender || '',\n      from_name: body.name || body.sender_name || 'Customer',\n      subject: body.subject || 'Support Request',\n      message: body.body || body.message || body.content || body.text || '',\n      timestamp: new Date().toISOString(),\n      ticket_priority: body.priority || 'normal',\n      department: body.department || 'general',\n      status: 'open'\n    }\n  });\n}\n\nreturn results;"
+      },
+      "id": "code-email-processor",
+      "name": "📧 Email/Ticket Processor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an AI customer support specialist. For each email/support ticket:\n1. Understand the issue completely\n2. Draft a professional, helpful reply\n3. Categorize the ticket\n4. Estimate resolution time\n5. Flag if escalation needed\n\nReturn ONLY JSON:\n{\n  \"email_reply\": \"full professional email reply\",\n  \"category\": \"billing|technical|sales|complaint|general|refund\",\n  \"priority\": \"urgent|high|normal|low\",\n  \"escalate\": true/false,\n  \"escalate_reason\": \"reason if escalating\",\n  \"estimated_resolution\": \"time estimate\",\n  \"internal_note\": \"note for the team\",\n  \"suggested_kb_articles\": [\"relevant FAQ topics\"]\n}"
+            },
+            {
+              "role": "user",
+              "content": "=Support Ticket:\nFrom: {{ $json.from_name }} <{{ $json.from_email }}>\nSubject: {{ $json.subject }}\nPriority: {{ $json.ticket_priority }}\n\nMessage:\n{{ $json.message }}\n\nGenerate support response."
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.6,
+          "maxOutputTokens": 1000
+        }
+      },
+      "id": "openai-email-reply",
+      "name": "🧠 AI Email Reply Generator",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        760,
+        700
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gemini-cred",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "ai@yourbusiness.com",
+        "toEmail": "={{ $json.from_email }}",
+        "subject": "=Re: {{ $json.subject }}",
+        "emailFormat": "html",
+        "message": "=<html>\n<body style=\"font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;\">\n  <div style=\"background: #1a1a2e; padding: 20px; text-align: center;\">\n    <h2 style=\"color: white; margin: 0;\">🤖 AI Support Team</h2>\n  </div>\n  <div style=\"padding: 30px; background: #f9f9f9;\">\n    <p>Dear {{ $json.from_name }},</p>\n    {{ $json.email_ai_reply }}\n    <br>\n    <p style=\"color: #666; font-size: 12px;\">This response was generated by our AI. If you need human assistance, please reply with 'HUMAN SUPPORT'.</p>\n    <p style=\"color: #888; font-size: 11px;\">Ticket ID: {{ $json.id }} | {{ new Date().toLocaleString('en-IN') }}</p>\n  </div>\n  <div style=\"background: #eee; padding: 15px; text-align: center; font-size: 12px; color: #666;\">\n    Powered by AI Support System\n  </div>\n</body>\n</html>",
+        "options": {}
+      },
+      "id": "email-send-reply",
+      "name": "📤 Send Email Reply",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1280,
+        700
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "smtp-cred",
+          "name": "Business SMTP"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Parse email AI response\nconst items = $input.all();\nconst results = [];\n\nfor (const item of items) {\n  try {\n    let aiResponse = item.json.message?.content || item.json.choices?.[0]?.message?.content || '{}';\n    aiResponse = aiResponse.replace(/```json\\n?/g, '').replace(/```\\n?/g, '').trim();\n    const parsed = JSON.parse(aiResponse);\n    \n    const emailData = $('📧 Email/Ticket Processor').first().json;\n    \n    results.push({\n      json: {\n        ...emailData,\n        email_ai_reply: parsed.email_reply || 'Thank you for contacting us.',\n        ticket_category: parsed.category || 'general',\n        ai_priority: parsed.priority || 'normal',\n        should_escalate: parsed.escalate || false,\n        escalate_reason: parsed.escalate_reason || '',\n        estimated_resolution: parsed.estimated_resolution || '24 hours',\n        internal_note: parsed.internal_note || ''\n      }\n    });\n  } catch (e) {\n    const emailData = $('📧 Email/Ticket Processor').first().json;\n    results.push({\n      json: {\n        ...emailData,\n        email_ai_reply: 'Thank you for contacting us. We will get back to you within 24 hours.',\n        should_escalate: false\n      }\n    });\n  }\n}\n\nreturn results;"
+      },
+      "id": "code-parse-email-response",
+      "name": "⚙️ Parse Email Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "SupportTickets",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "from_email": "={{ $json.from_email }}",
+            "from_name": "={{ $json.from_name }}",
+            "subject": "={{ $json.subject }}",
+            "message": "={{ $json.message }}",
+            "category": "={{ $json.ticket_category }}",
+            "priority": "={{ $json.ai_priority }}",
+            "status": "open",
+            "ai_reply_sent": true,
+            "escalated": "={{ $json.should_escalate }}",
+            "internal_note": "={{ $json.internal_note }}",
+            "created_at": "={{ $json.timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "supabase-save-ticket",
+      "name": "💾 Save Ticket to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        700
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "new"
+            },
+            {
+              "lookupColumn": "next_action",
+              "lookupValue": "follow_up"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "supabase-get-followup-leads",
+      "name": "📋 Get Follow-up Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        500,
+        1300
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Check which leads need follow-up today\nconst items = $input.all();\nconst now = new Date();\nconst results = [];\n\nfor (const item of items) {\n  const lead = item.json;\n  \n  // Check if follow-up date is today or past due\n  if (lead.follow_up_date) {\n    const followUpDate = new Date(lead.follow_up_date);\n    const diffHours = (followUpDate - now) / (1000 * 60 * 60);\n    \n    if (diffHours <= 1) { // Due within 1 hour or overdue\n      results.push({\n        json: {\n          ...lead,\n          followup_overdue: diffHours < 0,\n          followup_urgency: diffHours < 0 ? 'overdue' : 'due_soon'\n        }\n      });\n    }\n  }\n}\n\nif (results.length === 0) {\n  return [{ json: { message: 'No follow-ups due', count: 0 } }];\n}\n\nreturn results;"
+      },
+      "id": "code-check-followup",
+      "name": "🔍 Check Due Follow-ups",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        1300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-livekit-server.com/api/dispatch",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"dispatch_type\": \"outbound\",\n  \"room_config\": {\n    \"name\": \"followup-{{ $json.id }}-{{ Date.now() }}\"\n  },\n  \"agent_config\": {\n    \"agent_name\": \"ai-followup-agent\",\n    \"metadata\": {\n      \"lead_id\": \"{{ $json.id }}\",\n      \"customer_name\": \"{{ $json.name }}\",\n      \"call_purpose\": \"follow_up\",\n      \"context\": \"{{ $json.ai_summary }}\",\n      \"language\": \"hinglish\",\n      \"script\": \"Remind about previous conversation, check if they have questions, offer demo/proposal\"\n    }\n  },\n  \"sip_config\": {\n    \"phone_number\": \"{{ $json.phone }}\",\n    \"trunk_id\": \"YOUR_SIP_TRUNK_ID\",\n    \"caller_id\": \"YOUR_BUSINESS_NUMBER\"\n  }\n}",
+        "options": {}
+      },
+      "id": "http-followup-call",
+      "name": "📞 LiveKit Follow-up Call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        1300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "livekit-auth",
+          "name": "LiveKit API Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "status",
+              "lookupValue": "new"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "supabase-get-outbound-leads",
+      "name": "📋 Get Today's Outbound Leads",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        500,
+        1500
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "batchSize": 1,
+        "options": {
+          "delayBetweenBatches": 120000
+        }
+      },
+      "id": "split-outbound-batch",
+      "name": "🔁 Batch Outbound (2min apart)",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        760,
+        1500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-livekit-server.com/api/dispatch",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"dispatch_type\": \"outbound\",\n  \"room_config\": {\n    \"name\": \"morning-campaign-{{ $json.id }}\"\n  },\n  \"agent_config\": {\n    \"agent_name\": \"ai-sales-agent\",\n    \"metadata\": {\n      \"lead_id\": \"{{ $json.id }}\",\n      \"customer_name\": \"{{ $json.name }}\",\n      \"service_interest\": \"{{ $json.service_interest }}\",\n      \"call_purpose\": \"outbound_sales\",\n      \"language\": \"hinglish\",\n      \"campaign\": \"morning_outbound\",\n      \"script_tone\": \"friendly_professional\"\n    }\n  },\n  \"sip_config\": {\n    \"phone_number\": \"{{ $json.phone }}\",\n    \"trunk_id\": \"YOUR_SIP_TRUNK_ID\",\n    \"caller_id\": \"YOUR_BUSINESS_NUMBER\",\n    \"call_time_limit\": 600\n  }\n}",
+        "options": {}
+      },
+      "id": "http-morning-campaign-call",
+      "name": "📲 Morning Campaign Call",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        1500
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "livekit-auth",
+          "name": "LiveKit API Auth"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "contacted",
+            "last_called_at": "={{ new Date().toISOString() }}",
+            "call_attempts": "={{ ($json.call_attempts || 0) + 1 }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "supabase-update-lead-called",
+      "name": "✅ Update Lead Status Called",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1280,
+        1500
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{ $credentials.telegramToken }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"YOUR_TELEGRAM_CHAT_ID\",\n  \"text\": \"🔥 *HOT LEAD ALERT!*\\n\\n👤 Name: {{ $json.name }}\\n📱 Phone: {{ $json.phone }}\\n🏢 Company: {{ $json.company }}\\n💰 Budget: {{ $json.budget }}\\n🎯 Interest: {{ $json.service_interest }}\\n📊 AI Score: {{ $json.ai_intent_score }}/10\\n\\n📝 Summary: {{ $json.ai_summary }}\\n\\n⚡ Action: {{ $json.next_action }}\\n🆔 Lead ID: {{ $json.id }}\",\n  \"parse_mode\": \"Markdown\"\n}",
+        "options": {}
+      },
+      "id": "http-telegram-alert",
+      "name": "🔔 Telegram Hot Lead Alert",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1800,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "ai_qualification": "={{ $json.ai_qualification }}",
+            "ai_intent_score": "={{ $json.ai_intent_score }}",
+            "ai_summary": "={{ $json.ai_summary }}",
+            "next_action": "={{ $json.next_action }}",
+            "call_required": "={{ $json.call_required }}",
+            "estimated_value": "={{ $json.estimated_value }}",
+            "pain_points": "={{ $json.pain_points }}",
+            "recommended_services": "={{ $json.recommended_services }}",
+            "follow_up_date": "={{ $json.follow_up_date }}",
+            "status": "analyzed",
+            "updated_at": "={{ new Date().toISOString() }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "supabase-update-lead-analyzed",
+      "name": "✅ Update Lead with AI Analysis",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1280,
+        200
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Generate comprehensive business analytics\nconst items = $input.all();\n\n// This would be called with all leads data from Supabase\nconst leads = items.map(i => i.json);\n\nconst analytics = {\n  report_date: new Date().toISOString(),\n  total_leads: leads.length,\n  by_qualification: {\n    hot: leads.filter(l => l.ai_qualification === 'hot').length,\n    warm: leads.filter(l => l.ai_qualification === 'warm').length,\n    cold: leads.filter(l => l.ai_qualification === 'cold').length\n  },\n  by_source: leads.reduce((acc, l) => {\n    acc[l.source || 'unknown'] = (acc[l.source || 'unknown'] || 0) + 1;\n    return acc;\n  }, {}),\n  by_status: leads.reduce((acc, l) => {\n    acc[l.status || 'new'] = (acc[l.status || 'new'] || 0) + 1;\n    return acc;\n  }, {}),\n  total_estimated_value: leads.reduce((sum, l) => {\n    const val = parseInt((l.estimated_value || '0').replace(/[^0-9]/g, ''));\n    return sum + (isNaN(val) ? 0 : val);\n  }, 0),\n  avg_intent_score: leads.length > 0 ? \n    (leads.reduce((sum, l) => sum + (parseFloat(l.ai_intent_score) || 0), 0) / leads.length).toFixed(1) : 0,\n  calls_made: leads.filter(l => l.call_attempts > 0).length,\n  conversion_rate: leads.length > 0 ? \n    ((leads.filter(l => l.status === 'closed_won').length / leads.length) * 100).toFixed(1) : 0\n};\n\nreturn [{ json: analytics }];"
+      },
+      "id": "code-analytics",
+      "name": "📊 Business Analytics Generator",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        1700
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{ $credentials.telegramToken }}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"YOUR_TELEGRAM_CHAT_ID\",\n  \"text\": \"📊 *DAILY AI BUSINESS REPORT*\\n━━━━━━━━━━━━━━━━\\n📅 Date: {{ new Date().toLocaleDateString('en-IN') }}\\n\\n🎯 *LEADS SUMMARY*\\n• Total: {{ $json.total_leads }}\\n• 🔥 Hot: {{ $json.by_qualification.hot }}\\n• 🟡 Warm: {{ $json.by_qualification.warm }}\\n• ❄️ Cold: {{ $json.by_qualification.cold }}\\n\\n📱 *SOURCES*\\n• Website: {{ $json.by_source.website || 0 }}\\n• WhatsApp: {{ $json.by_source.whatsapp || 0 }}\\n• Phone: {{ $json.by_source.phone || 0 }}\\n• Email: {{ $json.by_source.email || 0 }}\\n\\n💰 *REVENUE PIPELINE*\\n• Estimated Value: ₹{{ ($json.total_estimated_value).toLocaleString('en-IN') }}\\n• Avg Intent: {{ $json.avg_intent_score }}/10\\n• Calls Made: {{ $json.calls_made }}\\n• Conversion: {{ $json.conversion_rate }}%\\n\\n🤖 Powered by AI Ecosystem\",\n  \"parse_mode\": \"Markdown\"\n}",
+        "options": {}
+      },
+      "id": "http-telegram-daily-report",
+      "name": "📊 Send Daily Report to Telegram",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        1700
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.0-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.0-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "role": "system",
+              "content": "You are an AI proposal writer for a professional services business. Create compelling, personalized business proposals. Include:\n- Executive Summary\n- Understanding of Client Needs\n- Proposed Solution\n- Timeline & Milestones\n- Investment (Pricing)\n- ROI Calculation\n- Next Steps\n\nKeep it professional, specific, and persuasive. Use INR for pricing."
+            },
+            {
+              "role": "user",
+              "content": "=Create a business proposal for:\n\nCompany: {{ $json.company || 'The Client' }}\nContact: {{ $json.name }}\nService Interest: {{ $json.service_interest }}\nBudget: {{ $json.budget }}\nPain Points: {{ $json.pain_points }}\nAI Summary: {{ $json.ai_summary }}\nRecommended Services: {{ $json.recommended_services }}\nCity: {{ $json.city }}\n\nCreate a detailed proposal document."
+            }
+          ]
+        },
+        "options": {
+          "temperature": 0.7,
+          "maxOutputTokens": 2000
+        }
+      },
+      "id": "openai-proposal-generator",
+      "name": "📝 AI Proposal Generator",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1,
+      "position": [
+        1800,
+        500
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "gemini-cred",
+          "name": "Google Gemini API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Proposals",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $('⚙️ Parse AI Analysis').first().json.id }}",
+            "client_name": "={{ $('⚙️ Parse AI Analysis').first().json.name }}",
+            "company": "={{ $('⚙️ Parse AI Analysis').first().json.company }}",
+            "proposal_content": "={{ $json.message?.content || $json.choices?.[0]?.message?.content }}",
+            "status": "draft",
+            "created_at": "={{ new Date().toISOString() }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "supabase-save-proposal",
+      "name": "💾 Save Proposal to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2060,
+        500
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ success: true, lead_id: $json.id, message: 'Lead received and being processed' }) }}",
+        "options": {}
+      },
+      "id": "webhook-respond-lead",
+      "name": "✅ Respond to Lead Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        760,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"ok\",\n  \"message\": \"WhatsApp message received\"\n}",
+        "options": {}
+      },
+      "id": "webhook-respond-wa",
+      "name": "✅ Respond to WhatsApp",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={\n  \"status\": \"received\",\n  \"call_event\": \"processed\"\n}",
+        "options": {}
+      },
+      "id": "webhook-respond-livekit",
+      "name": "✅ Respond to LiveKit",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        900
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// === LIVEKIT AGENT CONFIGURATION ===\n// This code block shows the LiveKit agent setup\n// Deploy this as a separate Python/Node service\n\nconst livekitAgentConfig = {\n  agent_name: 'ai-sales-agent',\n  description: 'AI Voice Agent for Sales & Support',\n  \n  // LiveKit connection settings\n  livekit_url: 'wss://your-livekit-server.com',\n  api_key: 'YOUR_LIVEKIT_API_KEY',\n  api_secret: 'YOUR_LIVEKIT_API_SECRET',\n  \n  // AI/LLM Settings\n  llm_provider: 'openai',\n  llm_model: 'gpt-4o-realtime-preview',\n  \n  // STT (Speech to Text)\n  stt_provider: 'deepgram',\n  stt_language: 'hi-en', // Hindi + English\n  \n  // TTS (Text to Speech)\n  tts_provider: 'elevenlabs',\n  tts_voice: 'professional_hindi_english',\n  tts_language: 'hi',\n  \n  // Agent Behavior\n  system_prompt: `You are Priya, a professional AI sales assistant for our company. \n  You speak fluent Hinglish (Hindi + English mix).\n  \n  Your goals:\n  1. Greet warmly and introduce yourself\n  2. Understand customer's business needs\n  3. Explain our services clearly\n  4. Handle objections professionally\n  5. Schedule demos/meetings\n  6. Collect contact information\n  7. Summarize conversation\n  \n  Rules:\n  - Always be respectful and professional\n  - Never make false promises\n  - If you don't know something, say so\n  - Keep responses concise for voice\n  - Use natural Hinglish speech patterns\n  - Handle silence gracefully\n  `,\n  \n  // SIP/Phone Configuration\n  sip_config: {\n    trunk_id: 'YOUR_SIP_TRUNK_ID',\n    inbound_number: 'YOUR_INBOUND_NUMBER',\n    outbound_caller_id: 'YOUR_BUSINESS_NUMBER',\n    record_calls: true,\n    transcribe_calls: true\n  },\n  \n  // Webhook notifications\n  webhook_url: 'https://your-n8n-instance.com/webhook/call-event',\n  webhook_events: ['call_started', 'call_ended', 'transcript_ready', 'agent_speech']\n};\n\nreturn [{ json: { \n  message: 'LiveKit Agent Configuration Reference',\n  config: livekitAgentConfig \n} }];"
+      },
+      "id": "code-livekit-config",
+      "name": "⚙️ LiveKit Agent Config Reference",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        1700
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// === SUPABASE SCHEMA SETUP ===\n// Run these SQL commands in Supabase SQL Editor\n\nconst supabaseSchema = `\n-- ============================================\n-- AI BUSINESS ECOSYSTEM - SUPABASE SCHEMA\n-- ============================================\n\n-- LEADS TABLE\nCREATE TABLE IF NOT EXISTS leads (\n  id TEXT PRIMARY KEY,\n  name TEXT,\n  phone TEXT,\n  email TEXT,\n  company TEXT,\n  city TEXT,\n  source TEXT,\n  channel TEXT,\n  message TEXT,\n  service_interest TEXT,\n  budget TEXT,\n  status TEXT DEFAULT 'new',\n  priority TEXT DEFAULT 'medium',\n  assigned_to TEXT DEFAULT 'ai_agent',\n  \n  -- AI Analysis Fields\n  ai_qualification TEXT,\n  ai_intent_score NUMERIC,\n  ai_summary TEXT,\n  next_action TEXT,\n  call_required BOOLEAN DEFAULT false,\n  estimated_value TEXT,\n  pain_points JSONB,\n  recommended_services JSONB,\n  follow_up_date TIMESTAMP,\n  \n  -- Tracking\n  call_attempts INTEGER DEFAULT 0,\n  last_called_at TIMESTAMP,\n  last_contacted_at TIMESTAMP,\n  \n  created_at TIMESTAMP DEFAULT NOW(),\n  updated_at TIMESTAMP DEFAULT NOW()\n);\n\n-- CALL LOGS TABLE\nCREATE TABLE IF NOT EXISTS call_logs (\n  id SERIAL PRIMARY KEY,\n  call_id TEXT UNIQUE,\n  lead_id TEXT REFERENCES leads(id),\n  room_name TEXT,\n  phone_number TEXT,\n  call_type TEXT, -- inbound/outbound\n  duration INTEGER,\n  call_outcome TEXT,\n  transcript TEXT,\n  recording_url TEXT,\n  \n  -- AI Analysis\n  ai_summary TEXT,\n  sentiment TEXT,\n  intent TEXT,\n  deal_stage TEXT,\n  follow_up_required BOOLEAN,\n  follow_up_action TEXT,\n  follow_up_date TIMESTAMP,\n  call_rating INTEGER,\n  \n  created_at TIMESTAMP DEFAULT NOW()\n);\n\n-- SUPPORT TICKETS TABLE\nCREATE TABLE IF NOT EXISTS support_tickets (\n  id TEXT PRIMARY KEY,\n  from_email TEXT,\n  from_name TEXT,\n  subject TEXT,\n  message TEXT,\n  category TEXT,\n  priority TEXT,\n  status TEXT DEFAULT 'open',\n  ai_reply_sent BOOLEAN DEFAULT false,\n  escalated BOOLEAN DEFAULT false,\n  escalate_reason TEXT,\n  internal_note TEXT,\n  resolved_at TIMESTAMP,\n  created_at TIMESTAMP DEFAULT NOW()\n);\n\n-- PROPOSALS TABLE\nCREATE TABLE IF NOT EXISTS proposals (\n  id SERIAL PRIMARY KEY,\n  lead_id TEXT REFERENCES leads(id),\n  client_name TEXT,\n  company TEXT,\n  proposal_content TEXT,\n  status TEXT DEFAULT 'draft',\n  sent_at TIMESTAMP,\n  viewed_at TIMESTAMP,\n  responded_at TIMESTAMP,\n  created_at TIMESTAMP DEFAULT NOW()\n);\n\n-- WHATSAPP MESSAGES TABLE\nCREATE TABLE IF NOT EXISTS whatsapp_messages (\n  id SERIAL PRIMARY KEY,\n  wa_message_id TEXT,\n  phone TEXT,\n  name TEXT,\n  message TEXT,\n  direction TEXT, -- inbound/outbound\n  ai_reply TEXT,\n  intent TEXT,\n  status TEXT,\n  created_at TIMESTAMP DEFAULT NOW()\n);\n\n-- ANALYTICS DAILY TABLE\nCREATE TABLE IF NOT EXISTS daily_analytics (\n  id SERIAL PRIMARY KEY,\n  report_date DATE UNIQUE,\n  total_leads INTEGER,\n  hot_leads INTEGER,\n  warm_leads INTEGER,\n  cold_leads INTEGER,\n  total_calls INTEGER,\n  total_estimated_value NUMERIC,\n  avg_intent_score NUMERIC,\n  conversion_rate NUMERIC,\n  report_data JSONB,\n  created_at TIMESTAMP DEFAULT NOW()\n);\n\n-- Indexes for performance\nCREATE INDEX IF NOT EXISTS idx_leads_status ON leads(status);\nCREATE INDEX IF NOT EXISTS idx_leads_qualification ON leads(ai_qualification);\nCREATE INDEX IF NOT EXISTS idx_leads_phone ON leads(phone);\nCREATE INDEX IF NOT EXISTS idx_call_logs_lead_id ON call_logs(lead_id);\nCREATE INDEX IF NOT EXISTS idx_tickets_status ON support_tickets(status);\n\n-- RLS Policies (Enable for security)\nALTER TABLE leads ENABLE ROW LEVEL SECURITY;\nALTER TABLE call_logs ENABLE ROW LEVEL SECURITY;\nALTER TABLE support_tickets ENABLE ROW LEVEL SECURITY;\n`;\n\nreturn [{ json: { \n  message: 'Run this SQL in your Supabase SQL Editor',\n  sql: supabaseSchema \n} }];"
+      },
+      "id": "code-supabase-schema",
+      "name": "🗄️ Google Sheets Schema Reference",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        1900
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// === ROI CALCULATOR ===\n// Calculate monthly savings for business\n\nconst roiCalculation = {\n  title: 'AI Ecosystem ROI Analysis',\n  currency: 'INR',\n  \n  monthly_savings: {\n    sales_team_cost_saved: {\n      description: '2 Sales Reps replaced by AI agent',\n      amount: 60000,\n      note: '2 × ₹30,000/month'\n    },\n    support_team_cost_saved: {\n      description: '2 Support Agents replaced by AI',\n      amount: 40000,\n      note: '2 × ₹20,000/month'\n    },\n    data_entry_cost_saved: {\n      description: '1 Data Entry person replaced',\n      amount: 15000,\n      note: 'Auto CRM updates'\n    },\n    working_hours_extended: {\n      description: '24/7 vs 9-6 operation',\n      amount: 20000,\n      note: 'Leads captured outside hours'\n    },\n    faster_response_revenue: {\n      description: 'Instant response = 40% more conversions',\n      amount: 35000,\n      note: 'Estimated additional revenue'\n    },\n    reduced_errors: {\n      description: 'Zero manual errors, data loss',\n      amount: 10000,\n      note: 'Compliance & accuracy savings'\n    }\n  },\n  \n  total_monthly_savings: 180000, // ₹1.8 Lakh\n  \n  ai_system_cost: {\n    n8n_hosting: 2000,\n    openai_api: 8000,\n    livekit_calls: 5000,\n    supabase: 1000,\n    total: 16000\n  },\n  \n  net_monthly_benefit: 164000, // ₹1.64 Lakh net\n  \n  roi_percentage: '1025%',\n  payback_period: '< 1 month',\n  \n  additional_benefits: [\n    '24/7 lead capture and response',\n    'Consistent customer experience',\n    'Scalable without hiring',\n    'Data-driven insights',\n    'Never miss a lead',\n    'Instant follow-ups',\n    'Professional AI voice calling',\n    'Automated proposal generation'\n  ]\n};\n\nreturn [{ json: roiCalculation }];"
+      },
+      "id": "code-roi-calculator",
+      "name": "💰 ROI Calculator (₹1.64L/month)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        1900
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "WhatsAppMessages",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "phone": "={{ $json.phone }}",
+            "name": "={{ $json.name }}",
+            "message": "={{ $json.message }}",
+            "direction": "inbound",
+            "ai_reply": "={{ $json.wa_reply }}",
+            "intent": "={{ $json.intent }}",
+            "status": "replied",
+            "created_at": "={{ $json.timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "id": "supabase-save-wa-message",
+      "name": "💾 Save WhatsApp to Google Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1540,
+        600
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "google-sheets-cred",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Replicates the old Supabase filter:\n//   status = 'new' AND ai_qualification IN ('hot','warm')\n//   ORDER BY priority, LIMIT 30\n// The Google Sheets node before this only filtered status = 'new',\n// so we finish the job here.\nconst items = $input.all();\n\nconst allowedQualification = ['hot', 'warm'];\nconst priorityOrder = { high: 0, medium: 1, low: 2 };\n\nlet filtered = items.filter(item => {\n  const q = (item.json.ai_qualification || '').toString().toLowerCase();\n  return allowedQualification.includes(q);\n});\n\nfiltered.sort((a, b) => {\n  const pa = priorityOrder[(a.json.priority || '').toLowerCase()] ?? 99;\n  const pb = priorityOrder[(b.json.priority || '').toLowerCase()] ?? 99;\n  return pa - pb;\n});\n\nreturn filtered.slice(0, 30);\n"
+      },
+      "id": "filter-hot-warm-leads",
+      "name": "🔍 Filter Hot/Warm Leads",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        630,
+        1650
+      ]
+    }
+  ],
+  "connections": {
+    "📥 Inbound Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "🔄 Lead Processor & Router",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "✅ Respond to Lead Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "💬 WhatsApp Webhook": {
+      "main": [
+        [
+          {
+            "node": "💬 WhatsApp Message Processor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📧 Email/Support Webhook": {
+      "main": [
+        [
+          {
+            "node": "📧 Email/Ticket Processor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📞 LiveKit Call Event": {
+      "main": [
+        [
+          {
+            "node": "📋 Process LiveKit Event",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "✅ Respond to LiveKit",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "🎙️ LiveKit Inbound Room Setup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔔 Outbound Call Trigger": {
+      "main": [
+        [
+          {
+            "node": "📲 LiveKit Outbound Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⏰ Follow-up Scheduler": {
+      "main": [
+        [
+          {
+            "node": "📋 Get Follow-up Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🌅 Morning Outbound Campaign": {
+      "main": [
+        [
+          {
+            "node": "📋 Get Today's Outbound Leads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "📊 Business Analytics Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔄 Lead Processor & Router": {
+      "main": [
+        [
+          {
+            "node": "💾 Save Lead to Google Sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "🧠 AI Lead Analyzer (Gemini)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 AI Lead Analyzer (Gemini)": {
+      "main": [
+        [
+          {
+            "node": "⚙️ Parse AI Analysis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚙️ Parse AI Analysis": {
+      "main": [
+        [
+          {
+            "node": "✅ Update Lead with AI Analysis",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "🔥 Is Hot Lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔥 Is Hot Lead?": {
+      "main": [
+        [
+          {
+            "node": "📞 Call Required?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "🔔 Telegram Hot Lead Alert",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "📞 Call Required?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📞 Call Required?": {
+      "main": [
+        [
+          {
+            "node": "📲 LiveKit Outbound Call",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "📝 AI Proposal Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🎙️ LiveKit Inbound Room Setup": {
+      "main": [
+        [
+          {
+            "node": "💾 Save Call Log to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📋 Process LiveKit Event": {
+      "main": [
+        [
+          {
+            "node": "🧠 AI Call Analyzer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 AI Call Analyzer": {
+      "main": [
+        [
+          {
+            "node": "💾 Save Call Log to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "💾 Save Call Log to Google Sheet": {
+      "main": [
+        [
+          {
+            "node": "📊 Business Analytics Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "💬 WhatsApp Message Processor": {
+      "main": [
+        [
+          {
+            "node": "🧠 AI WhatsApp Reply Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 AI WhatsApp Reply Generator": {
+      "main": [
+        [
+          {
+            "node": "⚙️ Parse WhatsApp Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚙️ Parse WhatsApp Response": {
+      "main": [
+        [
+          {
+            "node": "📤 Send WhatsApp Reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "✅ Respond to WhatsApp",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "💾 Save WhatsApp to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📧 Email/Ticket Processor": {
+      "main": [
+        [
+          {
+            "node": "🧠 AI Email Reply Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🧠 AI Email Reply Generator": {
+      "main": [
+        [
+          {
+            "node": "⚙️ Parse Email Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "⚙️ Parse Email Response": {
+      "main": [
+        [
+          {
+            "node": "📤 Send Email Reply",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "💾 Save Ticket to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📋 Get Follow-up Leads": {
+      "main": [
+        [
+          {
+            "node": "🔍 Check Due Follow-ups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔍 Check Due Follow-ups": {
+      "main": [
+        [
+          {
+            "node": "📞 LiveKit Follow-up Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📋 Get Today's Outbound Leads": {
+      "main": [
+        [
+          {
+            "node": "🔍 Filter Hot/Warm Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔁 Batch Outbound (2min apart)": {
+      "main": [
+        [
+          {
+            "node": "📲 Morning Campaign Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📲 Morning Campaign Call": {
+      "main": [
+        [
+          {
+            "node": "✅ Update Lead Status Called",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "✅ Update Lead Status Called": {
+      "main": [
+        [
+          {
+            "node": "📊 Business Analytics Generator",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📝 AI Proposal Generator": {
+      "main": [
+        [
+          {
+            "node": "💾 Save Proposal to Google Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📊 Business Analytics Generator": {
+      "main": [
+        [
+          {
+            "node": "📊 Send Daily Report to Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "📲 LiveKit Outbound Call": {
+      "main": [
+        [
+          {
+            "node": "✅ Update Lead Status Called",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "🔍 Filter Hot/Warm Leads": {
+      "main": [
+        [
+          {
+            "node": "🔁 Batch Outbound (2min apart)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "errorWorkflow": "",
+    "timezone": "Asia/Kolkata"
+  },
+  "staticData": null,
+  "tags": [
+    {
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "id": "ai-ecosystem",
+      "name": "AI Ecosystem"
+    },
+    {
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "id": "livekit",
+      "name": "LiveKit Voice"
+    },
+    {
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "id": "supabase-crm",
+      "name": "Supabase CRM"
+    }
+  ],
+  "triggerCount": 5,
+  "updatedAt": "2026-07-25T00:00:00.000Z",
+  "versionId": "v1.0.0"
+}

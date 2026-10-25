@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-900 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Titan Freight Logistics & Fleet Freight OS — Fleet Operations & Autonomous Rate Con Engine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #0f172a; }
+    .glass-card {
+      background: rgba(30, 41, 59, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+    }
+    .tab-active { border-bottom: 2px solid #38bdf8; color: #38bdf8; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col">
+
+  <!-- TOP APP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-sky-500/20">
+          <i data-lucide="truck" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-white tracking-tight text-lg">Titan Freight Logistics & Fleet Freight OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-950 text-sky-400 border border-sky-800">Fleet Operations</span>
+          </div>
+          <p class="text-xs text-slate-400">Autonomous Rate Con OCR • Geofenced Detention Billing • Automated Driver Check-Calls</p>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-400">
+        <button onclick="switchTab('fleet-radar')" id="tab-fleet-radar" class="tab-active pb-4 pt-4 transition">Live Fleet Radar</button>
+        <button onclick="switchTab('rate-con-studio')" id="tab-rate-con-studio" class="pb-4 pt-4 hover:text-white transition">Rate Con OCR Studio</button>
+        <button onclick="switchTab('detention-vault')" id="tab-detention-vault" class="pb-4 pt-4 hover:text-white transition">Detention Recovery</button>
+        <button onclick="switchTab('billing-ledger')" id="tab-billing-ledger" class="pb-4 pt-4 hover:text-white transition">Broker Billing Ledger</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-800 text-emerald-400 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>ELD Telematics Active</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI STATS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider">
+          <span>Active Fleet In Transit</span>
+          <i data-lucide="navigation" class="w-4 h-4 text-sky-400"></i>
+        </div>
+        <div class="text-3xl font-black text-white">28 Trucks</div>
+        <p class="text-xs text-emerald-400 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>99.4% On-Time Delivery</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider">
+          <span>Monthly Booked Freight</span>
+          <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+        <div class="text-3xl font-black text-emerald-400">$184,500</div>
+        <p class="text-xs text-slate-400 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5 text-emerald-400"></i>
+          <span>Avg $2.84 / Loaded Mile</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider">
+          <span>Detention Fees Recovered</span>
+          <i data-lucide="clock" class="w-4 h-4 text-amber-400"></i>
+        </div>
+        <div class="text-3xl font-black text-white">$14,200 / mo</div>
+        <p class="text-xs text-emerald-400 font-medium flex items-center space-x-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Zero Human Billing Disputes</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-400 text-xs font-semibold uppercase tracking-wider">
+          <span>Rate Con Ingestion Speed</span>
+          <i data-lucide="zap" class="w-4 h-4 text-sky-400"></i>
+        </div>
+        <div class="text-3xl font-black text-sky-400">12 Seconds</div>
+        <p class="text-xs text-slate-400 font-medium flex items-center space-x-1">
+          <i data-lucide="cpu" class="w-3.5 h-3.5 text-sky-400"></i>
+          <span>AI OCR & Driver SMS Sync</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 1: LIVE FLEET RADAR -->
+    <div id="content-fleet-radar" class="space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-white">Live Fleet Dispatch Radar</h2>
+          <p class="text-xs text-slate-400">Real-time telematics, driver status, and autonomous milestone alerts</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button class="px-3 py-1.5 bg-sky-600 text-white rounded-lg text-xs font-semibold hover:bg-sky-500 transition flex items-center space-x-1.5 shadow-sm">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Assign Load to Unit</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Truck Card 1 -->
+        <div class="glass-card rounded-2xl p-5 space-y-4 border border-slate-700/80">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="font-black text-white text-base">UNIT #104</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-950 text-sky-300 border border-sky-800">53' Reefer</span>
+              </div>
+              <p class="text-xs text-slate-400">Driver: Mike Kowalski • (312) 555-0192</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-400 border border-emerald-800 flex items-center space-x-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>En Route (ETA 3:45 PM)</span>
+            </span>
+          </div>
+
+          <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Current Lane:</span>
+              <span class="font-bold text-white">Chicago, IL &rarr; Atlanta, GA</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Broker / Load #:</span>
+              <span class="text-slate-200">C.H. Robinson (LOD-9402)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Gross Rate / Miles:</span>
+              <span class="font-bold text-emerald-400">$3,450 ($2.95 / mi)</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <span class="text-slate-400 text-[11px]">Next Auto Check-Call: 45m</span>
+            <button onclick="triggerCheckCall('104', 'Mike Kowalski', 'I-65 South, Mile 142')" class="text-sky-400 hover:text-sky-300 font-semibold">Ping Broker &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Truck Card 2 -->
+        <div class="glass-card rounded-2xl p-5 space-y-4 border border-amber-900/50 bg-amber-950/10">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="font-black text-white text-base">UNIT #118</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">Dry Van</span>
+              </div>
+              <p class="text-xs text-slate-400">Driver: Darrell Jenkins • (404) 555-8831</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-950 text-amber-400 border border-amber-800 flex items-center space-x-1">
+              <i data-lucide="clock" class="w-3 h-3"></i>
+              <span>Detention Timer (2h 45m)</span>
+            </span>
+          </div>
+
+          <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Receiver Dock:</span>
+              <span class="font-bold text-white">Sysco Distribution Center, Dallas</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Geofence Check-in:</span>
+              <span class="text-slate-200">11:15 AM (GPS Timestamped)</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-amber-400 font-semibold">Billable Detention:</span>
+              <span class="font-bold text-amber-400">45 mins ($56.25 Accrued)</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <span class="text-emerald-400 text-[11px] font-semibold">Auto-Drafted Invoice Ready</span>
+            <button onclick="alert('Detention Notice & Geofence Logs dispatched to TQL Broker Desk!')" class="text-amber-400 hover:text-amber-300 font-semibold">Submit Claim &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Truck Card 3 -->
+        <div class="glass-card rounded-2xl p-5 space-y-4 border border-slate-700/80">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="flex items-center space-x-2">
+                <span class="font-black text-white text-base">UNIT #205</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-950 text-sky-300 border border-sky-800">Flatbed</span>
+              </div>
+              <p class="text-xs text-slate-400">Driver: Sergei Petrov • (214) 555-0321</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-950 text-blue-400 border border-blue-800">
+              Empty • Awaiting Reload
+            </span>
+          </div>
+
+          <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Current Domicile:</span>
+              <span class="font-bold text-white">Kansas City, MO Yard</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">DAT One Load Match:</span>
+              <span class="text-emerald-400 font-semibold">3 High-Yield Outbound Loads</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Top Offer:</span>
+              <span class="font-bold text-white">KC &rarr; Denver ($2,800)</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-1">
+            <span class="text-slate-400 text-[11px]">HOS Available: 10.5 hrs</span>
+            <button onclick="alert('Rate Con Parser opened for Kansas City outbound loads.')" class="text-sky-400 hover:text-sky-300 font-semibold">Lock Load &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: RATE CON OCR STUDIO -->
+    <div id="content-rate-con-studio" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Ingestion Box -->
+        <div class="glass-card rounded-2xl p-6 border border-slate-700 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-700 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-white">Autonomous Rate Confirmation OCR</h3>
+              <p class="text-xs text-slate-400">Parses broker PDF contracts and converts to dispatch load records in <15s</p>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-sky-950 text-sky-400 text-xs font-bold border border-sky-800">AI Vision Parser</span>
+          </div>
+
+          <div class="border-2 border-dashed border-slate-700 rounded-xl p-8 text-center space-y-3 bg-slate-800/40">
+            <i data-lucide="file-up" class="w-8 h-8 text-sky-400 mx-auto"></i>
+            <div>
+              <div class="text-sm font-bold text-white">Drop Broker Rate Confirmation PDF Here</div>
+              <p class="text-xs text-slate-400">Supports C.H. Robinson, TQL, Echo, Landstar, Coyote, Schneider</p>
+            </div>
+            <button onclick="simulateRateConParse()" class="px-4 py-2 bg-sky-600 text-white rounded-lg text-xs font-bold hover:bg-sky-500 transition shadow-sm">
+              Simulate Instant OCR Parse
+            </button>
+          </div>
+
+          <div id="ocrStatusBox" class="hidden p-4 rounded-xl bg-slate-800 border border-slate-700 text-xs space-y-2">
+            <div class="flex items-center justify-between text-emerald-400 font-bold">
+              <span>✓ Successfully Parsed Rate Confirmation</span>
+              <span class="font-mono">Execution: 420ms</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-slate-300 pt-2 border-t border-slate-700">
+              <div>Broker: <strong class="text-white">C.H. Robinson Worldwide</strong></div>
+              <div>Rate: <strong class="text-emerald-400 font-bold">$3,450.00 USD</strong></div>
+              <div>Pick: <strong class="text-white">Elgin, IL (Oct 18, 08:00)</strong></div>
+              <div>Drop: <strong class="text-white">Forest Park, GA (Oct 19, 14:00)</strong></div>
+              <div>Weight: <strong class="text-white">41,200 lbs (Food/Reefer 34°F)</strong></div>
+              <div>Rate/Mile: <strong class="text-emerald-400 font-bold">$2.95 / mi</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Driver Dispatch Load Sheet Generator -->
+        <div class="glass-card rounded-2xl p-6 border border-slate-700 space-y-4">
+          <h4 class="text-sm font-bold text-white flex items-center space-x-2">
+            <i data-lucide="smartphone" class="w-4 h-4 text-sky-400"></i>
+            <span>Instant Driver Load Sheet & WhatsApp Dispatch</span>
+          </h4>
+          <p class="text-xs text-slate-400">Generates frictionless 1-tap mobile instructions for driver with no app download</p>
+
+          <div class="p-4 rounded-xl bg-slate-800/90 border border-slate-700 font-mono text-xs text-slate-300 space-y-2 leading-relaxed">
+            <p class="text-sky-400 font-bold">🚛 DISPATCH ALERT: LOAD #9402 ASSIGNED</p>
+            <p><strong>Pick:</strong> Elgin Cold Storage, Elgin, IL (PU #99201)</p>
+            <p><strong>Deliver:</strong> Kroger Logistics, Forest Park, GA (DO #4410)</p>
+            <p><strong>Temp:</strong> Pre-cool continuous 34°F. Scale light & heavy.</p>
+            <p><strong>Emergency Dispatch Desk:</strong> (800) 555-APEX</p>
+          </div>
+
+          <button onclick="alert('Driver load sheet dispatched to Mike Kowalski via WhatsApp with 1-tap Google Maps route!')" class="w-full py-2.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-500 transition shadow-sm">
+            Dispatch Load Sheet to Driver Phone (WhatsApp / SMS)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: DETENTION RECOVERY -->
+    <div id="content-detention-vault" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-700 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-white">Geofenced Detention Billing & Auto-Recovery</h3>
+            <p class="text-xs text-slate-400">Never lose $75/hr detention again. GPS entry/exit timestamps automatically generate broker claim packets</p>
+          </div>
+          <div class="px-3 py-1 bg-amber-950 text-amber-400 border border-amber-800 rounded-full text-xs font-bold">
+            Total Claims YTD: $118,400
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400 uppercase tracking-wider font-semibold">
+                <th class="py-3 px-4">Unit #</th>
+                <th class="py-3 px-4">Shipper / Receiver</th>
+                <th class="py-3 px-4">Broker</th>
+                <th class="py-3 px-4">Arrival (Geofence)</th>
+                <th class="py-3 px-4">Dwell Time</th>
+                <th class="py-3 px-4">Detention Billable</th>
+                <th class="py-3 px-4 text-right">Claim Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+              <tr class="hover:bg-slate-800/50 transition">
+                <td class="py-3.5 px-4 font-bold text-white">#118</td>
+                <td class="py-3.5 px-4">Sysco Distribution, Dallas, TX</td>
+                <td class="py-3.5 px-4">TQL (Total Quality Logistics)</td>
+                <td class="py-3.5 px-4 font-mono text-slate-400">Today 11:15 AM</td>
+                <td class="py-3.5 px-4 font-semibold text-amber-400">2h 45m</td>
+                <td class="py-3.5 px-4 font-bold text-white">$56.25 (Accruing)</td>
+                <td class="py-3.5 px-4 text-right">
+                  <span class="px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800 font-bold">Active Dwell</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-800/50 transition">
+                <td class="py-3.5 px-4 font-bold text-white">#102</td>
+                <td class="py-3.5 px-4">Americold, Atlanta, GA</td>
+                <td class="py-3.5 px-4">C.H. Robinson</td>
+                <td class="py-3.5 px-4 font-mono text-slate-400">Oct 16, 09:30 AM</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-300">4h 15m</td>
+                <td class="py-3.5 px-4 font-bold text-emerald-400">$168.75</td>
+                <td class="py-3.5 px-4 text-right">
+                  <span class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-bold">Approved & Paid</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: BILLING LEDGER -->
+    <div id="content-billing-ledger" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-700 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-white">Broker Invoicing & QuickPay Factoring Ledger</h3>
+            <p class="text-xs text-slate-400">Automated BOL upload, invoice generation, and factoring submission</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 bg-emerald-950 text-emerald-400 border border-emerald-800 rounded-full">
+            DSO: 1.8 Days (Factored)
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-700 text-slate-400 uppercase tracking-wider font-semibold">
+                <th class="py-3 px-4">Invoice #</th>
+                <th class="py-3 px-4">Broker</th>
+                <th class="py-3 px-4">Lane</th>
+                <th class="py-3 px-4">Linehaul</th>
+                <th class="py-3 px-4">Fuel Surcharge</th>
+                <th class="py-3 px-4">Detention</th>
+                <th class="py-3 px-4 text-right">Total Invoice</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800">
+              <tr class="hover:bg-slate-800/50 transition">
+                <td class="py-3.5 px-4 font-mono text-sky-400 font-bold">INV-8821</td>
+                <td class="py-3.5 px-4 text-white">C.H. Robinson</td>
+                <td class="py-3.5 px-4 text-slate-400">Chicago &rarr; Atlanta</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-200">$3,150.00</td>
+                <td class="py-3.5 px-4 text-slate-400">$300.00</td>
+                <td class="py-3.5 px-4 text-slate-400">$0.00</td>
+                <td class="py-3.5 px-4 text-right font-black text-emerald-400">$3,450.00</td>
+              </tr>
+              <tr class="hover:bg-slate-800/50 transition">
+                <td class="py-3.5 px-4 font-mono text-sky-400 font-bold">INV-8820</td>
+                <td class="py-3.5 px-4 text-white">Echo Global Logistics</td>
+                <td class="py-3.5 px-4 text-slate-400">Dallas &rarr; Memphis</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-200">$1,850.00</td>
+                <td class="py-3.5 px-4 text-slate-400">$180.00</td>
+                <td class="py-3.5 px-4 text-amber-400 font-bold">+$150.00</td>
+                <td class="py-3.5 px-4 text-right font-black text-emerald-400">$2,180.00</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['fleet-radar', 'rate-con-studio', 'detention-vault', 'billing-ledger'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`content-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          content.classList.remove('hidden');
+          btn.classList.add('tab-active');
+        } else {
+          content.classList.add('hidden');
+          btn.classList.remove('tab-active');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function simulateRateConParse() {
+      const box = document.getElementById('ocrStatusBox');
+      box.classList.remove('hidden');
+    }
+
+    function triggerCheckCall(unit, driver, loc) {
+      alert(`Automated GPS Check-Call dispatched to C.H. Robinson portal for Unit #${unit} (${driver}) at ${loc}. Next check in 4 hours.`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+@echo off
+echo Launching Apex CA & Tax Partners LLP Staff Operations Suite...
+start index.html

@@ -1,0 +1,153 @@
+{
+  "system": "OmniStu Multi-Channel Matrix",
+  "version": "1.0.0",
+  "default_timezone": "Asia/Kolkata",
+  "anti_spam_jitter_minutes_min": 30,
+  "anti_spam_jitter_minutes_max": 75,
+  "channels": [
+    {
+      "id": "ig_omnistu_main",
+      "platform": "instagram",
+      "name": "OmniStu Official",
+      "handle": "@omnistu.official",
+      "tier": "primary",
+      "theme": "Brand announcements, platform updates, high-level marketplace showcases",
+      "tone": "Authoritative, modern, inspiring",
+      "preferred_formats": ["reel", "carousel_4x5"],
+      "posting_window": "11:00-13:00",
+      "jitter_offset_mins": 0
+    },
+    {
+      "id": "ig_omnistu_sellers",
+      "platform": "instagram",
+      "name": "OmniStu Sellers & Vendors",
+      "handle": "@omnistu.sellers",
+      "tier": "niche_b2b",
+      "theme": "Seller success stories, vendor onboarding, wholesale tips, margin guides",
+      "tone": "Practical, growth-oriented, ROI-focused",
+      "preferred_formats": ["carousel_4x5", "reel"],
+      "posting_window": "14:00-16:00",
+      "jitter_offset_mins": 35
+    },
+    {
+      "id": "ig_omnistu_tech",
+      "platform": "instagram",
+      "name": "OmniStu AI & Automation",
+      "handle": "@omnistu.tech",
+      "tier": "niche_tech",
+      "theme": "AI tools, process automation breakdowns, behind-the-scenes engineering",
+      "tone": "Tech-savvy, analytical, actionable",
+      "preferred_formats": ["reel", "single_infographic"],
+      "posting_window": "16:30-18:00",
+      "jitter_offset_mins": 70
+    },
+    {
+      "id": "ig_omnistu_deals",
+      "platform": "instagram",
+      "name": "OmniStu Deals & Drops",
+      "handle": "@omnistu.deals",
+      "tier": "niche_commerce",
+      "theme": "Flash sales, featured marketplace products, discount codes, trending items",
+      "tone": "Urgent, exciting, consumer-friendly",
+      "preferred_formats": ["story", "reel", "carousel_4x5"],
+      "posting_window": "19:00-21:00",
+      "jitter_offset_mins": 105
+    },
+    {
+      "id": "ig_omnistu_creatives",
+      "platform": "instagram",
+      "name": "OmniStu Creative & Media",
+      "handle": "@omnistu.creatives",
+      "tier": "niche_media",
+      "theme": "Visual design, branding breakdowns, video editing, media production tips",
+      "tone": "Aesthetic, creative, inspiring",
+      "preferred_formats": ["carousel_4x5", "reel"],
+      "posting_window": "12:00-14:00",
+      "jitter_offset_mins": 140
+    },
+    {
+      "id": "ig_omnistu_services",
+      "platform": "instagram",
+      "name": "OmniStu Professional Services",
+      "handle": "@omnistu.services",
+      "tier": "niche_services",
+      "theme": "Freelancer spotlights, service marketplaces, consulting, agency workflow",
+      "tone": "Professional, credible, structured",
+      "preferred_formats": ["carousel_4x5", "reel"],
+      "posting_window": "15:00-17:00",
+      "jitter_offset_mins": 175
+    },
+    {
+      "id": "ig_omnistu_founders",
+      "platform": "instagram",
+      "name": "OmniStu Founders & Startups",
+      "handle": "@omnistu.founders",
+      "tier": "niche_entrepreneur",
+      "theme": "Startup lessons, bootstrapping stories, founder interviews, investor insights",
+      "tone": "Raw, candid, motivational",
+      "preferred_formats": ["reel", "carousel_4x5"],
+      "posting_window": "08:30-10:30",
+      "jitter_offset_mins": 210
+    },
+    {
+      "id": "ig_omnistu_campus",
+      "platform": "instagram",
+      "name": "OmniStu Student Community",
+      "handle": "@omnistu.campus",
+      "tier": "niche_student",
+      "theme": "Student entrepreneurship, internships, campus ambassador programs, skill hacks",
+      "tone": "Relatable, energetic, youthful",
+      "preferred_formats": ["reel", "meme_infographic"],
+      "posting_window": "17:00-19:00",
+      "jitter_offset_mins": 245
+    },
+    {
+      "id": "ig_omnistu_global",
+      "platform": "instagram",
+      "name": "OmniStu Global Exporters",
+      "handle": "@omnistu.global",
+      "tier": "niche_export",
+      "theme": "Cross-border commerce, international shipping, export compliance, global trends",
+      "tone": "International, regulatory, business-focused",
+      "preferred_formats": ["carousel_4x5", "reel"],
+      "posting_window": "21:30-23:00",
+      "jitter_offset_mins": 280
+    },
+    {
+      "id": "li_omnistu_company",
+      "platform": "linkedin",
+      "name": "OmniStu Company Page",
+      "handle": "company/omnistu",
+      "tier": "primary_b2b",
+      "theme": "Ecosystem announcements, B2B marketplace infrastructure, corporate milestones",
+      "tone": "Thought leadership, executive, industry benchmark",
+      "preferred_formats": ["document_pdf_carousel", "single_image_article"],
+      "posting_window": "09:00-11:00",
+      "jitter_offset_mins": 15
+    },
+    {
+      "id": "yt_omnistu_shorts",
+      "platform": "youtube",
+      "name": "OmniStu Shorts & Video Hub",
+      "handle": "@OmniStuOfficial",
+      "tier": "video_broadcast",
+      "theme": "Short 30-60s video explainers, product demos, founder clips, tutorials",
+      "tone": "Punchy, educational, high-retention",
+      "preferred_formats": ["vertical_short", "horizontal_video"],
+      "posting_window": "18:00-20:00",
+      "jitter_offset_mins": 45
+    },
+    {
+      "id": "tg_omnistu_announcements",
+      "platform": "telegram",
+      "name": "OmniStu Official Broadcast",
+      "handle": "@omnistu_channel",
+      "tier": "instant_alert",
+      "theme": "Immediate campaign drops, direct links, community alerts",
+      "tone": "Direct, actionable, clean markdown with inline link",
+      "preferred_formats": ["text_with_photo", "short_clip"],
+      "posting_window": "Anytime",
+      "jitter_offset_mins": 0
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+@echo off
+echo Launching IronPulse Boutique Studios Staff Operations Suite...
+start index.html

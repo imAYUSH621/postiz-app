@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural Mastermind Academy Academy OS — Student Retention & LMS Intelligence Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tab-active { border-bottom: 2px solid #8b5cf6; color: #6d28d9; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP APP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-purple-500/20">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg">Neural Mastermind Academy Academy OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">Unlimited Students</span>
+          </div>
+          <p class="text-xs text-slate-500">Autonomous WhatsApp Drip, 48h Dropout Shield & AI Rubric Grader</p>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+        <button onclick="switchTab('dropout-radar')" id="tab-dropout-radar" class="tab-active pb-4 pt-4 transition">48h Dropout Radar</button>
+        <button onclick="switchTab('grading-studio')" id="tab-grading-studio" class="pb-4 pt-4 hover:text-slate-900 transition">AI Rubric Grader</button>
+        <button onclick="switchTab('cohort-analytics')" id="tab-cohort-analytics" class="pb-4 pt-4 hover:text-slate-900 transition">Retention & Tuition ROI</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-purple-50 border border-purple-200 text-purple-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-purple-500 animate-pulse"></span>
+          <span>Zero-Password Mobile Academy Live</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI STRIP -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Active Students Enrolled</span>
+          <i data-lucide="users" class="w-4 h-4 text-purple-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">520 Students</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>Zero Kajabi Contact Taxes</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Cohort Completion Rate</span>
+          <i data-lucide="award" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-emerald-600">89.4%</div>
+        <p class="text-xs text-emerald-700 font-medium flex items-center space-x-1">
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          <span>3.2x Above Industry Average (28%)</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>TA Grading Overhead Saved</span>
+          <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">\$3,500 / mo</div>
+        <p class="text-xs text-blue-600 font-medium flex items-center space-x-1">
+          <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+          <span>Instant 60s Feedback Loop</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Refund Requests</span>
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">0.8%</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>48h Shield Stopped 28 Dropouts</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- MODULE 1: 48H DROPOUT RADAR & MOBILE WHATSAPP COACHING -->
+    <div id="view-dropout-radar" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- DROPOUT RISK TABLE -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                <i data-lucide="radar" class="w-5 h-5 text-purple-600"></i>
+                <span>48-Hour Student Inactivity & Drop-off Radar</span>
+              </h2>
+              <p class="text-xs text-slate-500">Autonomous Sentinel triggers personalized WhatsApp check-ins before students disengage</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200">Active Sentinel</span>
+          </div>
+
+          <div class="divide-y divide-slate-100">
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div>
+                <p class="font-bold text-xs text-slate-900">Alex Chen (Full-Stack AI Mastermind)</p>
+                <p class="text-[11px] text-slate-500">Paused on <b>Module 3: Temporal Event Listeners</b> for 48h</p>
+              </div>
+              <div class="text-right space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Intervention Sent</span>
+                <p class="text-[10px] text-slate-400">WhatsApp Coach Sent 10m ago</p>
+              </div>
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div>
+                <p class="font-bold text-xs text-slate-900">Maya Lin (Autonomous Agent Swarms)</p>
+                <p class="text-[11px] text-slate-500">Submitted <b>Assignment HW-03</b></p>
+              </div>
+              <div class="text-right space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">AI Graded: 94/100 (A)</span>
+                <p class="text-[10px] text-emerald-600 font-semibold">Certificate Unlocked</p>
+              </div>
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div>
+                <p class="font-bold text-xs text-slate-900">Vikram Rao (Enterprise Prompt Eng)</p>
+                <p class="text-[11px] text-slate-500">Completed <b>Module 1</b> $\rightarrow$ Daily Drip 2 scheduled tomorrow 9 AM</p>
+              </div>
+              <div class="text-right space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">On Track</span>
+                <p class="text-[10px] text-slate-400">100% Milestone Progress</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WHATSAPP MOBILE STUDENT VIEW -->
+        <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="font-bold text-slate-900 text-sm">Student WhatsApp Channel</span>
+            <span class="text-[10px] bg-purple-50 text-purple-700 px-2 py-0.5 rounded font-mono font-bold">0 Logins</span>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-xl border-4 border-slate-800 space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 rounded-full bg-purple-600 flex items-center justify-center font-bold text-[10px]">MA</div>
+                <div>
+                  <p class="font-bold text-[11px]">Neural Mastermind Academy Coach</p>
+                  <p class="text-[9px] text-purple-400">Official WhatsApp Line</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-400">11:15 AM</span>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <div class="bg-slate-800 p-3 rounded-xl rounded-tl-none space-y-1.5 border border-slate-700/60">
+                <p class="font-semibold text-purple-300">👋 Checking in on Module 3</p>
+                <p class="text-slate-300 text-[11px] leading-relaxed">
+                  Hey Alex! Noticed you were paused on the Temporal event listener setup. Most engineers get stuck on the worker registration.
+                </p>
+                <p class="text-[10px] text-slate-400">Tap below to watch the 3-minute quick fix:</p>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                <button onclick="simulateStudentHelp()" class="w-full py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 font-bold text-white text-xs flex items-center justify-center space-x-2 shadow transition">
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  <span>▶️ Watch 3-Min Solution Video</span>
+                </button>
+                <button onclick="simulateStudentReply()" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs text-center border border-slate-700 transition">
+                  <span>💬 "Thanks, jumping back in now!"</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="student-sim-feedback" class="p-3 bg-slate-100 rounded-xl text-xs text-slate-600 border border-slate-200 text-center">
+            Tap a button above to test student coaching intervention.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODULE 2: AI RUBRIC GRADING STUDIO -->
+    <div id="view-grading-studio" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <i data-lucide="check-square" class="w-5 h-5 text-purple-600"></i>
+            <span>Autonomous Rubric Assignment Grading Studio</span>
+          </h2>
+          <p class="text-xs text-slate-500">Evaluates homework against a 100-point rubric in <60 seconds, replacing 5-day human TA lag</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label class="text-xs font-semibold text-slate-700">Student Name</label>
+              <input type="text" id="grade-student" value="Maya Lin" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-700">Assignment Title</label>
+              <input type="text" id="grade-title" value="Building an Autonomous Multi-Agent Swarm with Redis Locks" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg">
+            </div>
+            <div>
+              <label class="text-xs font-semibold text-slate-700">Submission Code / Repo</label>
+              <input type="text" id="grade-repo" value="https://github.com/maya-lin/agent-swarm-test" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg">
+            </div>
+            <button onclick="runGrading()" class="w-full py-2.5 rounded-xl text-xs font-bold bg-purple-600 hover:bg-purple-700 text-white shadow transition flex items-center justify-center space-x-2">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+              <span>Evaluate Submission (Instant AI Scorecard)</span>
+            </button>
+          </div>
+
+          <div class="bg-slate-900 text-slate-200 rounded-xl p-4 font-mono text-[11px] space-y-2 max-h-[320px] overflow-y-auto border border-slate-800">
+            <div class="flex justify-between items-center text-slate-400 border-b border-slate-800 pb-2">
+              <span>SCORECARD & FEEDBACK</span>
+              <span id="grade-status" class="text-purple-400 font-bold">READY TO EVALUATE</span>
+            </div>
+            <div id="grade-output" class="text-slate-300 whitespace-pre-line leading-relaxed">
+              Tap "Evaluate Submission" to run the deterministic rubric agent.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3: COHORT ANALYTICS -->
+    <div id="view-cohort-analytics" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Student Lifetime Value & Retention Economics</h2>
+          <p class="text-xs text-slate-500">Recaptured course tuition from automated dropout interventions</p>
+        </div>
+        <div class="text-2xl font-black text-slate-900">\$26,800 Retained Tuition This Quarter (Zero Student Churn)</div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['dropout-radar', 'grading-studio', 'cohort-analytics'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          view.classList.remove('hidden');
+          btn.className = "tab-active pb-4 pt-4 transition";
+        } else {
+          view.classList.add('hidden');
+          btn.className = "pb-4 pt-4 hover:text-slate-900 transition";
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function simulateStudentHelp() {
+      const out = document.getElementById('student-sim-feedback');
+      out.className = "p-3 bg-purple-50 rounded-xl text-xs text-purple-800 border border-purple-200";
+      out.innerHTML = `<b>▶️ Video Unlocked Without Login!</b><br>Student resumed course progress. Inactivity flag cleared.`;
+    }
+
+    function simulateStudentReply() {
+      const out = document.getElementById('student-sim-feedback');
+      out.className = "p-3 bg-emerald-50 rounded-xl text-xs text-emerald-800 border border-emerald-200";
+      out.innerHTML = `<b>💬 Student Re-Engaged!</b><br>Alex returned to the platform. Potential $1,500 refund request prevented.`;
+    }
+
+    function runGrading() {
+      const student = document.getElementById('grade-student').value;
+      const title = document.getElementById('grade-title').value;
+      const status = document.getElementById('grade-status');
+      const out = document.getElementById('grade-output');
+
+      status.innerText = "EVALUATING IN 0.8s...";
+      status.className = "text-amber-400 font-bold";
+
+      setTimeout(() => {
+        status.innerText = "GRADE: A (94/100)";
+        status.className = "text-emerald-400 font-bold";
+        out.innerText = `OFFICIAL AI TECHNICAL SCORECARD
+STUDENT: ${student}
+ASSIGNMENT: ${title}
+OVERALL SCORE: 94 / 100 (GRADE: A - DISTINCTION)
+
+RUBRIC BREAKDOWN:
+• Architecture & Correctness: 28 / 30
+• Code & Quality Standards: 24 / 25
+• Security & Edge Cases: 23 / 25
+• Production Applicability: 19 / 20
+
+FEEDBACK SUMMARY:
+1. Excellent implementation of distributed locks with Redis to prevent race conditions.
+2. Clean error structures and typing throughout.
+3. Verified digital certificate badge dispatched to student WhatsApp line.`;
+      }, 400);
+    }
+  </script>
+</body>
+</html>

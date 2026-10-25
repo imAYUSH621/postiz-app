@@ -1,0 +1,14 @@
+{
+  "client_id": "apex_ca_advisors",
+  "business_name": "Apex CA & Tax Partners LLP",
+  "industry": "chartered_accountancy_cpa",
+  "domain": "apexca.in",
+  "contact_email": "partners@apexca.in",
+  "notification_channel": {
+    "type": "telegram",
+    "target": "-1001928374"
+  },
+  "custom_variables": {
+    "webhook_secret": "whsec_apex_92817384"
+  }
+}

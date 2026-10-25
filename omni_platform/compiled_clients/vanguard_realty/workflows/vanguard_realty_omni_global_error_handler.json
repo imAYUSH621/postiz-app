@@ -1,0 +1,91 @@
+{
+  "name": "[Vanguard Luxury Realty Group] OmniPlatform - Global Error Handler & Dead-Letter Alert Engine",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "node-error-trigger",
+      "name": "Global Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const errData = $input.first().json || {};\nconst execution = errData.execution || {};\nconst workflow = errData.workflow || {};\n\nconst failedNode = execution.lastNodeExecuted || 'Unknown Node';\nconst errorMsg = (execution.error && execution.error.message) ? execution.error.message : 'Unspecified execution failure';\nconst retryCount = execution.retryOf ? 1 : 0;\n\nreturn [{\n  json: {\n    workflow_id: workflow.id || 'local',\n    workflow_name: workflow.name || 'Unnamed Workflow',\n    failed_node: failedNode,\n    error_message: errorMsg,\n    execution_url: execution.url || 'https://n8n.vanguardrealty.com',\n    timestamp: new Date().toISOString(),\n    severity: 'HIGH_PRIORITY_INCIDENT'\n  }\n}];"
+      },
+      "id": "node-format-error-manifest",
+      "name": "Format Error Manifest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"+15125550199\",\n  \"text\": \"\ud83d\udea8 [INV-10 DEAD-LETTER ALERT]\\n\\nWorkflow: {{$json.workflow_name}}\\nFailing Node: {{$json.failed_node}}\\nError: {{$json.error_message}}\\nTimestamp: {{$json.timestamp}}\\n\\nInspection URL: {{$json.execution_url}}\"\n}"
+      },
+      "id": "node-dispatch-dead-letter-alert",
+      "name": "Dispatch Dead-Letter Alert (Telegram)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Global Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format Error Manifest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Error Manifest": {
+      "main": [
+        [
+          {
+            "node": "Dispatch Dead-Letter Alert (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "industry": "support_ai_triage",
+    "mrr_tier": "enterprise_2499",
+    "setup_time_mins": 5,
+    "roi_multiplier": "Zero Silent Data Loss (INV-10 Standard)",
+    "core_pain_point": "When third-party APIs return transient 500s or rate limit errors, silent failures cause lost sales and dropped patient leads; this global error handler catches all node crashes and alerts engineers in real time.",
+    "compiled_for_client": "vanguard_realty",
+    "compiled_at": "2026-10-17T17:24:50.504203Z"
+  }
+}

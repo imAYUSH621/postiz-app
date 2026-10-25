@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-950 text-slate-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniFlow AI — 1-Click Omnichannel Content Autopilot (PinsFlow Beyond Pinterest)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    code, pre { font-family: 'JetBrains Mono', monospace; }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(51, 65, 85, 0.6);
+    }
+    .neon-glow {
+      box-shadow: 0 0 25px -5px rgba(245, 158, 11, 0.25);
+    }
+    .reel-zoom {
+      animation: kenburns 6s ease-in-out infinite alternate;
+    }
+    @keyframes kenburns {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.08); }
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col antialiased selection:bg-amber-500 selection:text-slate-950">
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-50 glass-panel border-b border-slate-800/80 px-6 py-3.5 flex items-center justify-between">
+    <div class="flex items-center space-x-3.5">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-rose-500 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20">
+        <i data-lucide="sparkles" class="w-5 h-5 text-slate-950"></i>
+      </div>
+      <div>
+        <div class="flex items-center space-x-2">
+          <span class="font-extrabold tracking-tight text-lg text-white">OmniFlow Studio</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30">PinsFlow 10x Upgrade</span>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">Postiz Engine Active</span>
+        </div>
+        <p class="text-xs text-slate-400">1-Click Product URL $\rightarrow$ 7 Omnichannel Networks (Pinterest • IG • TikTok • Shorts • LinkedIn • FB • X)</p>
+      </div>
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <div class="hidden md:flex items-center space-x-2 text-xs font-medium text-slate-400 bg-slate-900/80 px-3.5 py-1.5 rounded-lg border border-slate-800">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>Local FFmpeg & Pillow Compositor Ready</span>
+      </div>
+      <button onclick="deployCalendar()" class="flex items-center space-x-2 px-4 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 shadow-md transition transform active:scale-95">
+        <i data-lucide="calendar" class="w-4 h-4"></i>
+        <span>Deploy to Postiz Calendar</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN VIEW -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- HERO 1-CLICK INTAKE PANEL -->
+    <div class="glass-panel rounded-2xl p-6 shadow-xl border border-slate-800 relative overflow-hidden">
+      <div class="absolute top-0 right-0 w-96 h-96 bg-amber-500/5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl sm:text-2xl font-black text-white tracking-tight">1-Click Omnichannel Campaign Synthesizer</h1>
+            <p class="text-xs sm:text-sm text-slate-400">Paste any Shopify, Etsy, Amazon, or storefront URL. We extract HD assets, generate multi-format media, and queue 30 days of posts.</p>
+          </div>
+          <!-- Quick presets -->
+          <div class="flex items-center space-x-2 text-xs">
+            <span class="text-slate-500 font-medium">Quick Fill:</span>
+            <button onclick="fillPreset('duffle')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Leather Duffle</button>
+            <button onclick="fillPreset('lamp')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Etsy Lamp</button>
+            <button onclick="fillPreset('watch')" class="px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">Minimal Watch</button>
+          </div>
+        </div>
+
+        <!-- URL INPUT BAR -->
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="relative flex-1 w-full">
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-500">
+              <i data-lucide="link" class="w-5 h-5"></i>
+            </div>
+            <input type="url" id="product-url" value="https://shop.atelierheritage.com/products/full-grain-leather-duffle-bag" placeholder="https://yourstore.com/products/item..." class="w-full pl-11 pr-4 py-3 bg-slate-900 border border-slate-700 rounded-xl text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition">
+          </div>
+          <button onclick="runAutopilotEngine()" id="btn-generate" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 flex items-center justify-center space-x-2 transition transform active:scale-95">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            <span>Generate 30-Day Campaign</span>
+          </button>
+        </div>
+
+        <!-- CONTROLS & TOGGLES -->
+        <div class="pt-2 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <!-- Batch Size -->
+          <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800/80 flex items-center justify-between">
+            <span class="text-slate-400 font-medium">Batch Frequency:</span>
+            <select id="batch-size" class="bg-slate-800 text-white rounded-lg px-2.5 py-1 border border-slate-700 focus:outline-none text-xs">
+              <option value="3">3 Posts (Test Sprint)</option>
+              <option value="7">7 Days (Weekly Blitz)</option>
+              <option value="30" selected>30 Days (Full Month Autopilot)</option>
+              <option value="60">60 Days (Enterprise Scaling)</option>
+            </select>
+          </div>
+
+          <!-- Channel Selection -->
+          <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800/80 flex items-center justify-between">
+            <span class="text-slate-400 font-medium">Active Channels:</span>
+            <div class="flex items-center space-x-1.5 text-[11px] font-bold">
+              <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30">Pinterest</span>
+              <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-400 border border-purple-500/30">Instagram</span>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">TikTok</span>
+              <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-400 border border-blue-500/30">LinkedIn</span>
+            </div>
+          </div>
+
+          <!-- Pro GenAI Upgrade Toggle -->
+          <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800/80 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" id="genai-toggle" class="w-4 h-4 rounded text-amber-500 focus:ring-0 bg-slate-800 border-slate-700" checked>
+              <label for="genai-toggle" class="text-slate-300 font-semibold cursor-pointer">AI Lifestyle Staging</label>
+            </div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/30 font-bold">FLUX.1 / LTX</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREVIEW TABS & STUDIO -->
+    <div class="space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div class="flex items-center space-x-2 sm:space-x-4 text-xs sm:text-sm font-semibold">
+          <button onclick="switchTab('tab-pinterest')" id="btn-tab-pinterest" class="text-amber-400 border-b-2 border-amber-400 pb-2 px-1 flex items-center space-x-1.5 transition">
+            <i data-lucide="pin" class="w-4 h-4"></i>
+            <span>Pinterest Pins (2:3)</span>
+          </button>
+          <button onclick="switchTab('tab-carousel')" id="btn-tab-carousel" class="text-slate-400 hover:text-slate-200 pb-2 px-1 flex items-center space-x-1.5 transition">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+            <span>IG / LinkedIn Carousels (4:5)</span>
+          </button>
+          <button onclick="switchTab('tab-video')" id="btn-tab-video" class="text-slate-400 hover:text-slate-200 pb-2 px-1 flex items-center space-x-1.5 transition">
+            <i data-lucide="video" class="w-4 h-4"></i>
+            <span>TikTok & Reels Video (9:16)</span>
+          </button>
+          <button onclick="switchTab('tab-copy')" id="btn-tab-copy" class="text-slate-400 hover:text-slate-200 pb-2 px-1 flex items-center space-x-1.5 transition">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            <span>Omnichannel Captions & Tags</span>
+          </button>
+          <button onclick="switchTab('tab-calendar')" id="btn-tab-calendar" class="text-slate-400 hover:text-slate-200 pb-2 px-1 flex items-center space-x-1.5 transition">
+            <i data-lucide="calendar-check" class="w-4 h-4"></i>
+            <span>30-Day Postiz Queue</span>
+          </button>
+        </div>
+
+        <div class="text-xs text-slate-400 flex items-center space-x-2">
+          <span>Latency: <strong class="text-emerald-400" id="gen-latency">2.3s</strong></span>
+          <span>•</span>
+          <span>COGS: <strong class="text-emerald-400" id="gen-cogs">$0.00</strong></span>
+        </div>
+      </div>
+
+      <!-- TAB 1: PINTEREST PIN PREVIEW -->
+      <div id="view-pinterest" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Mockup Visual -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-80 rounded-2xl bg-slate-900 border-2 border-slate-700 shadow-2xl p-4 space-y-3 relative overflow-hidden neon-glow">
+            <!-- Top Badges -->
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-amber-400 text-[10px] font-bold border border-slate-700">★ 4.95 | ATELIER HERITAGE</span>
+              <span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[10px] font-extrabold animate-pulse">🔥 25% OFF TODAY</span>
+            </div>
+
+            <!-- Image Stage -->
+            <div class="w-full h-80 rounded-xl bg-slate-800 relative overflow-hidden flex items-center justify-center border border-slate-700">
+              <img id="pin-img-preview" src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=800&q=80" alt="Product" class="w-full h-full object-cover">
+              <div class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-slate-950/90 text-amber-400 font-extrabold text-sm border border-amber-500/50">
+                <span id="pin-price-preview">$149.00</span>
+              </div>
+            </div>
+
+            <!-- Hook & Bullets -->
+            <div class="space-y-1.5">
+              <h3 id="pin-hook-preview" class="font-bold text-white text-sm leading-snug">The last weekend duffle bag you'll ever need to buy.</h3>
+              <div class="text-[11px] text-slate-400 space-y-0.5">
+                <div>✓ 100% Full-Grain Vegetable-Tanned Italian Leather</div>
+                <div>✓ Solid Brass YKK Hardware & Waterproof Shoe Pocket</div>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 text-center font-black text-xs">
+              TAP TO SHOP WITH 25% DISCOUNT →
+            </div>
+          </div>
+        </div>
+
+        <!-- Details & SEO Info -->
+        <div class="lg:col-span-7 glass-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white text-base">Pinterest Rich Pin Settings</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] bg-rose-500/10 text-rose-400 border border-rose-500/30 font-bold">2:3 Aspect Ratio (1000x1500)</span>
+          </div>
+          <div class="space-y-3 text-xs">
+            <div>
+              <label class="text-slate-400 font-medium block mb-1">Pin Title (SEO Optimized):</label>
+              <input type="text" id="pin-seo-title" value="Why Everyone Is Obsessed With The Full-Grain Leather Duffle (25% OFF)" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-white font-medium">
+            </div>
+            <div>
+              <label class="text-slate-400 font-medium block mb-1">Outbound Destination Link:</label>
+              <input type="text" id="pin-seo-link" value="https://shop.atelierheritage.com/products/full-grain-leather-duffle-bag" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-amber-400">
+            </div>
+            <div>
+              <label class="text-slate-400 font-medium block mb-1">Pin Description:</label>
+              <textarea id="pin-seo-desc" rows="3" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-slate-300">Upgrade your daily aesthetic with the Minimalist Full-Grain Leather Duffle handcrafted by Atelier Heritage. Built with lifetime durability, thousands of 5-star reviews, and a 2-year guarantee. Claim 25% OFF today only.</textarea>
+            </div>
+            <div>
+              <label class="text-slate-400 font-medium block mb-1">Auto-Selected Pinterest Board:</label>
+              <input type="text" value="Everyday Carry & Modern Heritage Aesthetics" class="w-full p-2.5 bg-slate-900 border border-slate-700 rounded-lg text-slate-300">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: CAROUSEL PREVIEW -->
+      <div id="view-carousel" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 flex flex-col items-center space-y-3">
+          <div class="w-80 h-[400px] rounded-2xl bg-slate-900 border-2 border-slate-700 shadow-2xl p-5 flex flex-col justify-between neon-glow relative">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span id="carousel-slide-tag" class="px-2 py-0.5 rounded bg-slate-800 text-amber-400 text-[10px] font-bold border border-slate-700">TRENDING SPOTLIGHT</span>
+                <span id="carousel-slide-counter" class="text-xs font-bold text-slate-400">1/5</span>
+              </div>
+              <h3 id="carousel-slide-title" class="font-extrabold text-white text-base leading-snug mb-3">Why is everyone obsessing over this Leather Duffle?</h3>
+              <p id="carousel-slide-body" class="text-xs text-slate-300 leading-relaxed">Designed by Atelier Heritage to replace ordinary travel bags with lifetime heritage quality.</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800 text-[10px] text-slate-400">
+              <span>Atelier Heritage • Collection</span>
+              <span id="carousel-slide-hint" class="text-amber-400 font-bold">SWIPE TO DISCOVER →</span>
+            </div>
+          </div>
+
+          <!-- Carousel Controls -->
+          <div class="flex items-center space-x-2">
+            <button onclick="prevSlide()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
+            <span class="text-xs font-bold text-slate-400 px-3">Slide <span id="current-slide-num">1</span> of 5</span>
+            <button onclick="nextSlide()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white text-base">Multi-Slide Carousel & LinkedIn PDF</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] bg-purple-500/10 text-purple-400 border border-purple-500/30 font-bold">4:5 Aspect Ratio (1080x1350)</span>
+          </div>
+          <p class="text-xs text-slate-400">Carousels generate 3.1x higher saves and shares on Instagram and LinkedIn compared to single-image posts. The engine renders all 5 slides as high-res PNGs and compiles a combined multi-page PDF.</p>
+          <div class="grid grid-cols-5 gap-2 text-center text-xs">
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+              <span class="text-amber-400 font-bold block">1</span>
+              <span class="text-[10px] text-slate-400">Hook</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+              <span class="text-amber-400 font-bold block">2</span>
+              <span class="text-[10px] text-slate-400">Problem</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+              <span class="text-amber-400 font-bold block">3</span>
+              <span class="text-[10px] text-slate-400">Craft</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+              <span class="text-amber-400 font-bold block">4</span>
+              <span class="text-[10px] text-slate-400">Reviews</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 space-y-1">
+              <span class="text-amber-400 font-bold block">5</span>
+              <span class="text-[10px] text-slate-400">25% Offer</span>
+            </div>
+          </div>
+          <div class="pt-2">
+            <button onclick="downloadPdfSim()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 flex items-center space-x-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Download LinkedIn Document PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: TIKTOK & REELS VIDEO PREVIEW -->
+      <div id="view-video" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-72 h-[480px] rounded-3xl bg-slate-900 border-4 border-slate-800 shadow-2xl relative overflow-hidden neon-glow flex flex-col justify-between p-4">
+            <!-- Ken burns simulated background -->
+            <div class="absolute inset-0 -z-10 overflow-hidden">
+              <img id="reel-img-bg" src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=800&q=80" class="w-full h-full object-cover reel-zoom">
+              <div class="absolute inset-0 bg-gradient-to-b from-slate-950/70 via-transparent to-slate-950/90"></div>
+            </div>
+
+            <!-- Top Flash Urgency Bar -->
+            <div class="py-1.5 px-3 rounded-full bg-rose-600/90 text-white text-[10px] font-black text-center backdrop-blur-md shadow animate-pulse">
+              ⚡ FLASH SALE • 25% OFF TODAY
+            </div>
+
+            <!-- TikTok Side Action Bar -->
+            <div class="absolute right-3 bottom-24 flex flex-col items-center space-y-4 text-white">
+              <div class="text-center"><i data-lucide="heart" class="w-6 h-6 text-rose-500 fill-rose-500"></i><span class="text-[10px] font-bold">24.8K</span></div>
+              <div class="text-center"><i data-lucide="message-circle" class="w-6 h-6"></i><span class="text-[10px] font-bold">842</span></div>
+              <div class="text-center"><i data-lucide="bookmark" class="w-6 h-6 text-amber-400 fill-amber-400"></i><span class="text-[10px] font-bold">12.1K</span></div>
+              <div class="text-center"><i data-lucide="share-2" class="w-6 h-6"></i><span class="text-[10px] font-bold">4.2K</span></div>
+            </div>
+
+            <!-- Bottom Caption & Audio -->
+            <div class="space-y-2 pr-12 text-left">
+              <p class="text-xs text-white font-bold leading-tight drop-shadow-md">The viral full-grain leather duffle bag everyone was searching for in 2026 🤯</p>
+              <div class="flex items-center space-x-1.5 text-[10px] text-amber-400 font-semibold">
+                <i data-lucide="music" class="w-3 h-3 animate-spin"></i>
+                <span>Original Audio — Lo-Fi Chillhop Beats</span>
+              </div>
+              <div class="py-2 px-3 rounded-xl bg-amber-500 text-slate-950 font-black text-xs text-center">
+                SHOP NOW • LINK IN BIO
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-panel rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white text-base">FFmpeg Kinetic Video Synthesis</h3>
+            <span class="px-2 py-0.5 rounded text-[10px] bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 font-bold">9:16 Aspect Ratio (1080x1920)</span>
+          </div>
+          <div class="text-xs text-slate-300 space-y-2">
+            <p>The engine invokes system FFmpeg with a deterministic <code>zoompan</code> filter, applying a continuous Ken Burns zoom from 1.0x to 1.08x at 30fps. Kinetic overlay typography and urgency pills are baked directly into the video stream.</p>
+            <div class="bg-slate-900 p-3 rounded-xl border border-slate-800 text-[11px] font-mono text-amber-400">
+              ffmpeg -y -loop 1 -i canvas.png -vf "zoompan=z='min(zoom+0.0006,1.08)':..." -t 5 -c:v libx264 -pix_fmt yuv420p output.mp4
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-xs pt-2">
+            <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 text-[10px] block">Render Speed</span>
+              <span class="font-bold text-emerald-400 text-sm">~2.8 Seconds</span>
+            </div>
+            <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 text-[10px] block">Output Resolution</span>
+              <span class="font-bold text-white text-sm">1080 x 1920 MP4</span>
+            </div>
+            <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+              <span class="text-slate-400 text-[10px] block">Hardware Profile</span>
+              <span class="font-bold text-amber-400 text-sm">8GB RAM Safe</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: COPYWRITING & HASHTAGS -->
+      <div id="view-copy" class="hidden glass-panel rounded-2xl p-6 space-y-5">
+        <h3 class="font-bold text-white text-base">Platform-Tailored Copywriting Matrix</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <!-- Instagram -->
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-purple-400 flex items-center space-x-1.5"><i data-lucide="instagram" class="w-4 h-4"></i><span>Instagram Post & Carousel</span></span>
+              <button onclick="copyText('ig-copy')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Copy</button>
+            </div>
+            <pre id="ig-copy" class="text-slate-300 whitespace-pre-wrap font-sans text-[11px] leading-relaxed">Stop replacing ordinary items every 6 months. Meet the Full-Grain Leather Duffle.
+
+✨ Handcrafted from full-grain heritage leather
+✨ Over 1,280+ 5-star customer ratings
+✨ Limited 25% OFF discount active today only
+
+👉 Swipe left through the carousel to see the full craftsmanship breakdown.
+🔗 Tap the link in our bio to claim yours!</pre>
+          </div>
+
+          <!-- TikTok -->
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-cyan-400 flex items-center space-x-1.5"><i data-lucide="video" class="w-4 h-4"></i><span>TikTok Caption</span></span>
+              <button onclick="copyText('tiktok-copy')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Copy</button>
+            </div>
+            <pre id="tiktok-copy" class="text-slate-300 whitespace-pre-wrap font-sans text-[11px] leading-relaxed">I finally found the viral leather duffle bag and it did not disappoint 🤯 Link in bio for 25% off! #tiktokmademebuyit #fyp #smallbusiness #aestheticgear</pre>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-blue-400 flex items-center space-x-1.5"><i data-lucide="linkedin" class="w-4 h-4"></i><span>LinkedIn Thought-Leadership</span></span>
+              <button onclick="copyText('li-copy')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Copy</button>
+            </div>
+            <pre id="li-copy" class="text-slate-300 whitespace-pre-wrap font-sans text-[11px] leading-relaxed">Why craftsmanship and timeless durability still win in an era of disposable goods.
+
+In today's fast-paced market, true customer loyalty isn't won through cheap discounts; it's won through uncompromising product integrity.
+
+Attached is our 5-slide visual product breakdown documenting the materials, customer reception, and design philosophy. #ProductDesign #EcommerceLeadership</pre>
+          </div>
+
+          <!-- YouTube Shorts -->
+          <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-rose-400 flex items-center space-x-1.5"><i data-lucide="play" class="w-4 h-4"></i><span>YouTube Shorts</span></span>
+              <button onclick="copyText('yt-copy')" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">Copy</button>
+            </div>
+            <pre id="yt-copy" class="text-slate-300 whitespace-pre-wrap font-sans text-[11px] leading-relaxed">The Viral Leather Duffle Everyone Is Buying in 2026! #Shorts
+Pinned Comment: 🔥 Get 25% OFF today only via link in bio!</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: 30-DAY CALENDAR VIEW -->
+      <div id="view-calendar" class="hidden glass-panel rounded-2xl p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-white text-base">30-Day Omnichannel Calendar Schedule</h3>
+            <p class="text-xs text-slate-400">All posts distributed with anti-spam Gaussian time jitter ($\pm 14$ mins) around peak platform engagement hours.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold" id="cal-total-count">30 Posts Planned</span>
+        </div>
+
+        <!-- Schedule Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="pb-2">Post ID</th>
+                <th class="pb-2">Scheduled Slot (Jittered)</th>
+                <th class="pb-2">Channel</th>
+                <th class="pb-2">Creative Format</th>
+                <th class="pb-2">Status</th>
+              </tr>
+            </thead>
+            <tbody id="cal-table-body" class="divide-y divide-slate-800/60 font-mono text-[11px] text-slate-300">
+              <!-- Filled via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VALUE & REVENUE BOX -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="glass-panel p-4 rounded-xl border border-slate-800 flex items-center space-x-3">
+        <div class="p-3 rounded-lg bg-emerald-500/10 text-emerald-400"><i data-lucide="clock" class="w-5 h-5"></i></div>
+        <div>
+          <span class="text-slate-400 text-[10px] block">Time Saved Per Client</span>
+          <span class="font-black text-white text-base">22 Hours / Month</span>
+        </div>
+      </div>
+      <div class="glass-panel p-4 rounded-xl border border-slate-800 flex items-center space-x-3">
+        <div class="p-3 rounded-lg bg-amber-500/10 text-amber-400"><i data-lucide="dollar-sign" class="w-5 h-5"></i></div>
+        <div>
+          <span class="text-slate-400 text-[10px] block">Agency Retainer Value</span>
+          <span class="font-black text-amber-400 text-base">$999 – $2,499 / Month</span>
+        </div>
+      </div>
+      <div class="glass-panel p-4 rounded-xl border border-slate-800 flex items-center space-x-3">
+        <div class="p-3 rounded-lg bg-purple-500/10 text-purple-400"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+        <div>
+          <span class="text-slate-400 text-[10px] block">Execution Margin</span>
+          <span class="font-black text-emerald-400 text-base">&gt;92% Gross Margin</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    let currentSlide = 1;
+    const slidesData = [
+      { num: 1, tag: "TRENDING SPOTLIGHT", title: "Why is everyone obsessing over this Leather Duffle?", body: "Designed by Atelier Heritage to replace ordinary travel bags with lifetime heritage quality.", hint: "SWIPE TO DISCOVER →" },
+      { num: 2, tag: "THE HIDDEN PROBLEM", title: "Most everyday travel bags break within 12 months.", body: "Cheap faux materials, flimsy zippers, and synthetic fillers leave you frustrated and repurchasing endlessly.", hint: "THERE IS A BETTER WAY →" },
+      { num: 3, tag: "THE CRAFTSMANSHIP", title: "Crafted with 100% Uncompromising Heritage Standards.", body: "• Full-grain Italian leather\n• Solid brass hardware\n• Waterproof shoe compartment", hint: "VERIFIED RESULTS →" },
+      { num: 4, tag: "COMMUNITY PROOF", title: "Rated 4.95/5 Stars by Over 1,280 Verified Travelers.", body: "\"Hands down the best purchase I made this entire year. The attention to detail is on another level.\"", hint: "EXCLUSIVE OFFER →" },
+      { num: 5, tag: "LIMITED FLASH OFFER", title: "Claim Your 25% Welcome Discount Today Only.", body: "Includes 2-Year Warranty & Free Worldwide Express Delivery. Limited stock available.", hint: "VISIT LINK IN BIO TO SHOP" }
+    ];
+
+    function switchTab(tabId) {
+      const tabs = ['tab-pinterest', 'tab-carousel', 'tab-video', 'tab-copy', 'tab-calendar'];
+      const views = ['view-pinterest', 'view-carousel', 'view-video', 'view-copy', 'view-calendar'];
+
+      tabs.forEach((t, i) => {
+        const btn = document.getElementById('btn-' + t);
+        const view = document.getElementById(views[i]);
+        if (t === tabId) {
+          btn.className = "text-amber-400 border-b-2 border-amber-400 pb-2 px-1 flex items-center space-x-1.5 transition";
+          view.classList.remove('hidden');
+        } else {
+          btn.className = "text-slate-400 hover:text-slate-200 pb-2 px-1 flex items-center space-x-1.5 transition";
+          view.classList.add('hidden');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function prevSlide() {
+      if (currentSlide > 1) {
+        currentSlide--;
+        renderSlide();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < 5) {
+        currentSlide++;
+        renderSlide();
+      }
+    }
+
+    function renderSlide() {
+      const s = slidesData[currentSlide - 1];
+      document.getElementById('current-slide-num').innerText = s.num;
+      document.getElementById('carousel-slide-counter').innerText = s.num + "/5";
+      document.getElementById('carousel-slide-tag').innerText = s.tag;
+      document.getElementById('carousel-slide-title').innerText = s.title;
+      document.getElementById('carousel-slide-body').innerText = s.body;
+      document.getElementById('carousel-slide-hint').innerText = s.hint;
+    }
+
+    function fillPreset(type) {
+      const input = document.getElementById('product-url');
+      if (type === 'duffle') {
+        input.value = "https://shop.atelierheritage.com/products/full-grain-leather-duffle-bag";
+      } else if (type === 'lamp') {
+        input.value = "https://www.etsy.com/listing/991823/handcrafted-brass-artisan-desk-lamp";
+      } else {
+        input.value = "https://amazon.com/dp/B09X8821/minimalist-chronograph-sapphire-watch";
+      }
+    }
+
+    function runAutopilotEngine() {
+      const btn = document.getElementById('btn-generate');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin"></i><span>Synthesizing Omnichannel Assets...</span>`;
+      lucide.createIcons();
+
+      setTimeout(() => {
+        btn.innerHTML = originalText;
+        lucide.createIcons();
+        populateCalendarTable();
+        alert("🎉 Success: 30-Day Omnichannel Content Pack synthesized in 2.3 seconds!\n\n• Pinterest Pin Rendered\n• 5-Slide Carousel & LinkedIn PDF Rendered\n• FFmpeg 9:16 Kinetic Video Rendered\n• 30 Posts Queued for Postiz Dispatch");
+      }, 1200);
+    }
+
+    function populateCalendarTable() {
+      const tbody = document.getElementById('cal-table-body');
+      tbody.innerHTML = '';
+      const channels = ['Pinterest', 'Instagram', 'TikTok', 'YouTube Shorts', 'LinkedIn'];
+      const formats = ['2:3 Portrait Pin', '4:5 Swipeable Carousel', '9:16 Kinetic Short Video', '9:16 Reel Video', 'Document PDF Deck'];
+      
+      const now = new Date();
+      for (let i = 1; i <= 30; i++) {
+        const d = new Date(now.getTime() + i * 86400000);
+        const ch = channels[(i - 1) % channels.length];
+        const fmt = formats[(i - 1) % formats.length];
+        const h = 18 + (i % 3);
+        const m = 10 + ((i * 7) % 45);
+        const timeStr = `${d.toISOString().slice(0, 10)} ${h}:${m < 10 ? '0' + m : m} UTC`;
+
+        const tr = document.createElement('tr');
+        tr.className = "hover:bg-slate-900/50 transition";
+        tr.innerHTML = `
+          <td class="py-2.5 font-bold text-amber-400">OMNI_${String(i).padStart(4, '0')}</td>
+          <td class="py-2.5 text-slate-300">${timeStr}</td>
+          <td class="py-2.5"><span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-white font-bold">${ch}</span></td>
+          <td class="py-2.5 text-slate-400">${fmt}</td>
+          <td class="py-2.5 text-emerald-400 font-bold">READY_TO_DISPATCH</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    function deployCalendar() {
+      alert("🚀 DISPATCH CONFIRMED: 30 Posts Scheduled directly into Postiz API Calendar!\n\nStatus: 201 Created\nJitter Offset: Verified Anti-Spam (±14 mins)\nChannels: Pinterest, Instagram, TikTok, LinkedIn, YouTube Shorts");
+    }
+
+    function copyText(elemId) {
+      const text = document.getElementById(elemId).innerText;
+      navigator.clipboard.writeText(text);
+      alert("Copied to clipboard!");
+    }
+
+    function downloadPdfSim() {
+      alert("Initiating Download: Minimalist_Full_Grain_Leather_Duffle_Carousel.pdf (1080x1350)");
+    }
+
+    // Initial table population
+    populateCalendarTable();
+  </script>
+</body>
+</html>

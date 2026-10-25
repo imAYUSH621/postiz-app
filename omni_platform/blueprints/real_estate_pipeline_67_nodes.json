@@ -1,0 +1,3251 @@
+{
+  "name": "Real Estate Sales Pipeline - Lead to Close",
+  "nodes": [
+    {
+      "id": "4fa68567-e635-4aa9-8df7-585325ce69ad",
+      "name": "WhatsApp Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        -600
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads/whatsapp",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Meta WhatsApp Business webhook. Subscribe to 'messages' field in Meta App Dashboard.",
+      "webhookId": "f3dcd214-3ec4-41b2-a15e-58631f6693a9"
+    },
+    {
+      "id": "ad73a2b9-3b4a-4493-94f0-6a65321489e8",
+      "name": "Instagram Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        -400
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads/instagram",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Instagram Graph API webhook. Subscribe to 'messages' and 'comments' fields.",
+      "webhookId": "a0793588-bede-4c70-9755-ce47780b7282"
+    },
+    {
+      "id": "da7c0fef-6894-4821-8878-7919996b34ce",
+      "name": "Website Form Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        -200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads/website",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Website contact / property enquiry form POSTs JSON here.",
+      "webhookId": "3d70715b-3023-4d9c-af0d-3299b14d19bf"
+    },
+    {
+      "id": "ab43c148-3447-4d4c-bec9-cc9383d485f8",
+      "name": "Meta Ads Lead Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads/meta-ads",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Meta Lead Ads instant-form webhook (via Meta Lead Ads API subscription).",
+      "webhookId": "b9c35b8f-3949-411c-b88f-1fd35b3d8bf6"
+    },
+    {
+      "id": "5be5c93f-c82a-4e95-8154-be9ab781c386",
+      "name": "Manual Lead Entry Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        200
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads/manual",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Called from HTML CRM dashboard 'Add Lead' form for walk-ins/referrals.",
+      "webhookId": "3ef0c0f8-b2bd-48cf-ba59-4c75786edb58"
+    },
+    {
+      "id": "7457e461-da0b-4d43-a77c-9d2fa79fd64f",
+      "name": "ACK WhatsApp",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -100,
+        -600
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"status\":\"received\"} }}"
+      }
+    },
+    {
+      "id": "2a3ef4a9-f1e9-4b16-a776-4f70df51eb34",
+      "name": "ACK Instagram",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -100,
+        -400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"status\":\"received\"} }}"
+      }
+    },
+    {
+      "id": "37416c24-7de4-4b10-8473-669a2bb2b473",
+      "name": "ACK Website",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -100,
+        -200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"status\":\"received\"} }}"
+      }
+    },
+    {
+      "id": "3679e143-4dea-4aaa-a47d-69acd631754f",
+      "name": "ACK Meta Ads",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -100,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"status\":\"received\"} }}"
+      }
+    },
+    {
+      "id": "322e1479-e4b3-4c0e-95e9-4a52f5f8bafe",
+      "name": "ACK Manual Entry",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -100,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"status\":\"received\"} }}"
+      }
+    },
+    {
+      "id": "b47ccd29-39f6-4928-8bfe-f9fb2f9fb378",
+      "name": "Normalize WhatsApp Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        -600
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e1668506-68e6-48dc-a7a1-fefa1a4f78aa",
+              "name": "source",
+              "type": "string",
+              "value": "WhatsApp"
+            },
+            {
+              "id": "693251e5-bd30-4bf2-a30e-a050b634bea9",
+              "name": "full_name",
+              "type": "string",
+              "value": "={{ $json.body.contacts?.[0]?.profile?.name || 'Unknown' }}"
+            },
+            {
+              "id": "34ff825e-95ea-40a3-8123-1de92fcc8571",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $json.body.contacts?.[0]?.wa_id || $json.body.from }}"
+            },
+            {
+              "id": "fba7fb76-cde8-455d-a331-b029adc7ee02",
+              "name": "email",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "e87ff87d-d929-4072-be27-872ddf4529ca",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.body.messages?.[0]?.text?.body || '' }}"
+            },
+            {
+              "id": "67d874d6-37a6-4d94-af9d-7b40fa3da639",
+              "name": "property_interest",
+              "type": "string",
+              "value": "={{ $json.body.messages?.[0]?.text?.body || '' }}"
+            },
+            {
+              "id": "8ed1ebae-e33d-441d-bb29-6b5dc754a6aa",
+              "name": "budget_raw",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "1d4611f3-0804-4e91-aa20-c030e690132f",
+              "name": "created_at",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fc616b64-7456-4652-b6bb-29fd0df96ac7",
+      "name": "Normalize Instagram Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        -400
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fb78a96a-bc0f-43a6-8d1e-cbe6e383b307",
+              "name": "source",
+              "type": "string",
+              "value": "Instagram"
+            },
+            {
+              "id": "126f5a60-d322-48c1-9707-c17849ed91d7",
+              "name": "full_name",
+              "type": "string",
+              "value": "={{ $json.body.sender?.username || $json.body.entry?.[0]?.messaging?.[0]?.sender?.id || 'Unknown' }}"
+            },
+            {
+              "id": "4b22d83b-6779-4add-9f73-56a6e7180670",
+              "name": "phone",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "93b47719-7b4f-49ae-a704-13e2a96453c9",
+              "name": "email",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "256c31c3-e1e3-4b3b-83df-0aeccffbef1d",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.body.entry?.[0]?.messaging?.[0]?.message?.text || '' }}"
+            },
+            {
+              "id": "033dc483-8bdd-42da-808e-62f613a90e17",
+              "name": "property_interest",
+              "type": "string",
+              "value": "={{ $json.body.entry?.[0]?.messaging?.[0]?.message?.text || '' }}"
+            },
+            {
+              "id": "55a1245f-f203-4aef-a5a2-ecaecba7ff08",
+              "name": "budget_raw",
+              "type": "string",
+              "value": ""
+            },
+            {
+              "id": "d28b4c19-1717-4264-b55f-dded8d7ba48f",
+              "name": "created_at",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "48ae9f4c-b054-44dd-9ad1-a162a93b2a4a",
+      "name": "Normalize Website Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        -200
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6bae517f-7878-475e-8ac3-c380082c08f1",
+              "name": "source",
+              "type": "string",
+              "value": "Website"
+            },
+            {
+              "id": "4e8d9cc8-b89f-4612-9557-d8cf0067ba5f",
+              "name": "full_name",
+              "type": "string",
+              "value": "={{ $json.body.name || 'Unknown' }}"
+            },
+            {
+              "id": "1d8a2908-a445-4bc0-9773-2b34711e25a4",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $json.body.phone || '' }}"
+            },
+            {
+              "id": "51dea42d-b618-4d4e-8e4f-53da30cf681a",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.body.email || '' }}"
+            },
+            {
+              "id": "a0c0d894-5e45-496c-935b-ad6449188ad3",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.body.message || '' }}"
+            },
+            {
+              "id": "40b36d06-1688-442c-bffa-6105eef5a7e5",
+              "name": "property_interest",
+              "type": "string",
+              "value": "={{ $json.body.property_type || $json.body.message || '' }}"
+            },
+            {
+              "id": "610bb583-47be-4a72-8e89-9b0f5328fcd4",
+              "name": "budget_raw",
+              "type": "string",
+              "value": "={{ $json.body.budget || '' }}"
+            },
+            {
+              "id": "fa7af1a1-0d2b-487c-bac3-f5b568fc3d5e",
+              "name": "created_at",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "3aa3122b-9ce5-4210-80fc-cc47bdb5e849",
+      "name": "Normalize Meta Ads Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "eb5ee267-ab83-4c91-9f7f-35130c620b52",
+              "name": "source",
+              "type": "string",
+              "value": "Meta Ads"
+            },
+            {
+              "id": "af7c5faa-a14f-40b7-a1fe-1bd7437a5fb3",
+              "name": "full_name",
+              "type": "string",
+              "value": "={{ $json.body.field_data?.find(f => f.name === 'full_name')?.values?.[0] || 'Unknown' }}"
+            },
+            {
+              "id": "0901ce58-cc9e-4550-9803-c048faa38a9e",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $json.body.field_data?.find(f => f.name === 'phone_number')?.values?.[0] || '' }}"
+            },
+            {
+              "id": "b0543b7f-4288-4a9c-a906-b77dd6da6ce9",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.body.field_data?.find(f => f.name === 'email')?.values?.[0] || '' }}"
+            },
+            {
+              "id": "3b2fe979-3848-4e88-b54b-e42393f0e940",
+              "name": "message",
+              "type": "string",
+              "value": "Meta Lead Ads submission"
+            },
+            {
+              "id": "5bce6229-edb2-44aa-997b-3bd6245d5211",
+              "name": "property_interest",
+              "type": "string",
+              "value": "={{ $json.body.field_data?.find(f => f.name === 'property_interest')?.values?.[0] || '' }}"
+            },
+            {
+              "id": "a3e97c83-7412-4554-9730-5121394b35bb",
+              "name": "budget_raw",
+              "type": "string",
+              "value": "={{ $json.body.field_data?.find(f => f.name === 'budget')?.values?.[0] || '' }}"
+            },
+            {
+              "id": "d4f84bcc-eed6-41a4-94ac-007936f9b58e",
+              "name": "created_at",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "b687eaa4-a364-4fe2-8a76-63f98b178ef7",
+      "name": "Normalize Manual Lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        200
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "44f6c10e-cb0a-483d-a2c5-c3906e646f8d",
+              "name": "source",
+              "type": "string",
+              "value": "Manual"
+            },
+            {
+              "id": "1273d0e7-7e1e-4bd9-a247-da255292a8f9",
+              "name": "full_name",
+              "type": "string",
+              "value": "={{ $json.body.full_name || 'Unknown' }}"
+            },
+            {
+              "id": "f0616f0d-18cb-4796-be70-7c0e4b2fe97a",
+              "name": "phone",
+              "type": "string",
+              "value": "={{ $json.body.phone || '' }}"
+            },
+            {
+              "id": "115c5de7-8647-48f6-8b7b-dc8f815c0d38",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.body.email || '' }}"
+            },
+            {
+              "id": "532f8b5d-e114-459b-b61e-6296bcb6a5cb",
+              "name": "message",
+              "type": "string",
+              "value": "={{ $json.body.notes || '' }}"
+            },
+            {
+              "id": "fd291e84-ebe3-45e5-a9e6-99c68757b428",
+              "name": "property_interest",
+              "type": "string",
+              "value": "={{ $json.body.property_interest || '' }}"
+            },
+            {
+              "id": "33f366cb-d3a9-4d14-8fe8-c0f89262156d",
+              "name": "budget_raw",
+              "type": "string",
+              "value": "={{ $json.body.budget || '' }}"
+            },
+            {
+              "id": "b4e283b6-2274-4c83-b5b4-e2b4d9137539",
+              "name": "created_at",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a61af8bf-220d-4c25-a464-065901c0f3fe",
+      "name": "Merge WA + IG",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        500,
+        -500
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      }
+    },
+    {
+      "id": "ed9fd580-e3aa-4ed9-8c32-7799e033fb9d",
+      "name": "Merge + Website",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        -350
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      }
+    },
+    {
+      "id": "0641eb53-b4a7-4b52-83c4-3de3eda38aab",
+      "name": "Merge + Meta Ads",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1100,
+        -100
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      }
+    },
+    {
+      "id": "cd649b94-0536-4f40-a25d-2d2cdfc78cc5",
+      "name": "Merge + Manual",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1400,
+        100
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      }
+    },
+    {
+      "id": "43cff8cb-c09a-4490-a303-bf7d2a45dcd0",
+      "name": "Generate Lead ID",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1700,
+        -100
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "\n// Assign a unique lead ID and clean phone/email for dedupe matching\nconst items = $input.all();\nreturn items.map(item => {\n  const j = item.json;\n  const cleanPhone = (j.phone || '').toString().replace(/[^0-9]/g, '');\n  const dedupeKey = cleanPhone || (j.email || '').toLowerCase().trim() || (j.full_name || '').toLowerCase().trim();\n  return {\n    json: {\n      ...j,\n      lead_id: 'LEAD-' + Date.now() + '-' + Math.random().toString(36).substring(2, 7).toUpperCase(),\n      phone_clean: cleanPhone,\n      dedupe_key: dedupeKey,\n      stage: 'New',\n      status: 'Active'\n    }\n  };\n});\n"
+      },
+      "notes": "Generates unique lead_id and dedupe_key (cleaned phone/email) used for upsert matching in Lead Database.",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "02eae268-8dc5-499b-99cf-660047824b05",
+      "name": "Lead Database - Create/Update",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2000,
+        -100
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "full_name": "={{ $json.full_name }}",
+            "phone": "={{ $json.phone_clean }}",
+            "email": "={{ $json.email }}",
+            "source": "={{ $json.source }}",
+            "property_interest": "={{ $json.property_interest }}",
+            "budget_raw": "={{ $json.budget_raw }}",
+            "message": "={{ $json.message }}",
+            "stage": "={{ $json.stage }}",
+            "status": "={{ $json.status }}",
+            "score": "",
+            "priority": "",
+            "created_at": "={{ $json.created_at }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "source",
+              "displayName": "source",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "property_interest",
+              "displayName": "property_interest",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "budget_raw",
+              "displayName": "budget_raw",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "notes": "Upserts on dedupe_key so repeat contacts (same phone) update the existing row instead of duplicating.",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "abe5a8eb-2e90-4ecf-bf53-1cbd7ca4e35e",
+      "name": "AI Qualification - Groq",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2300,
+        -100
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "groqApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  model: \"llama-3.3-70b-versatile\",\n  temperature: 0.2,\n  response_format: { type: \"json_object\" },\n  messages: [\n    {\n      role: \"system\",\n      content: \"You are a real estate lead qualification analyst. Analyze the lead message and return ONLY valid JSON with this exact shape: {\\\"intent\\\": \\\"buy|rent|sell|invest|unclear\\\", \\\"budget_estimate\\\": \\\"string or null\\\", \\\"urgency\\\": \\\"immediate|1-3 months|3-6 months|exploring\\\", \\\"property_type\\\": \\\"string or null\\\", \\\"location_preference\\\": \\\"string or null\\\", \\\"qualification_notes\\\": \\\"one line summary\\\", \\\"is_spam\\\": true or false}. No preamble, no markdown, JSON only.\"\n    },\n    {\n      role: \"user\",\n      content: \"Lead name: \" + $json.full_name + \"\\nSource: \" + $json.source + \"\\nProperty interest: \" + $json.property_interest + \"\\nBudget mentioned: \" + $json.budget_raw + \"\\nMessage: \" + $json.message\n    }\n  ]\n}) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "notes": "Groq structured JSON output. autoFix not needed here since response_format enforces JSON mode.",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "groqApi": {
+          "id": "GROQ_CRED_ID",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "id": "e45701ca-ee70-4189-8264-9f0be75cfc94",
+      "name": "Parse Qualification JSON",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1500,
+        -100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ec0cdf09-f19b-4f84-baa4-5302586868b8",
+              "name": "qual",
+              "type": "object",
+              "value": "={{ JSON.parse($json.choices[0].message.content) }}"
+            },
+            {
+              "id": "5b43cce3-a7b9-449c-b9e2-69c7770931e1",
+              "name": "lead_id",
+              "type": "string",
+              "value": "={{ $('Generate Lead ID').item.json.lead_id }}"
+            },
+            {
+              "id": "bf44ab0d-9bed-48c2-b404-0a6c1128cb4d",
+              "name": "full_name",
+              "type": "string",
+              "value": "={{ $('Generate Lead ID').item.json.full_name }}"
+            },
+            {
+              "id": "fad18b87-bfb4-4393-a652-04e0c5adf4c6",
+              "name": "phone_clean",
+              "type": "string",
+              "value": "={{ $('Generate Lead ID').item.json.phone_clean }}"
+            },
+            {
+              "id": "e9101c3e-e071-49bb-8e96-ac68f90039e5",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $('Generate Lead ID').item.json.email }}"
+            },
+            {
+              "id": "365ac2ae-e170-438d-8e6f-666daf0f4edf",
+              "name": "source",
+              "type": "string",
+              "value": "={{ $('Generate Lead ID').item.json.source }}"
+            },
+            {
+              "id": "924dd86a-4df5-4224-bf91-fed06bcc782a",
+              "name": "dedupe_key",
+              "type": "string",
+              "value": "={{ $('Generate Lead ID').item.json.dedupe_key }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "36b69d12-c3a3-4a15-9b53-9cba020f1398",
+      "name": "Flatten Qualification Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1800,
+        -100
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0ea6e777-0366-499a-8cd4-9b343ca2a392",
+              "name": "lead_id",
+              "type": "string",
+              "value": "={{ $json.lead_id }}"
+            },
+            {
+              "id": "319b402d-99d2-426c-b1ea-3efd321e6ecf",
+              "name": "full_name",
+              "type": "string",
+              "value": "={{ $json.full_name }}"
+            },
+            {
+              "id": "fdf4e0ed-df76-4d06-8787-cb5a50e2da18",
+              "name": "phone_clean",
+              "type": "string",
+              "value": "={{ $json.phone_clean }}"
+            },
+            {
+              "id": "fd54baf5-f021-425c-999b-bb42b2a1b07f",
+              "name": "email",
+              "type": "string",
+              "value": "={{ $json.email }}"
+            },
+            {
+              "id": "5cf041ac-3e1a-4f10-bdcf-c84e8d8cd55e",
+              "name": "source",
+              "type": "string",
+              "value": "={{ $json.source }}"
+            },
+            {
+              "id": "6260b262-d25d-4f16-a535-7b3b6ebc3420",
+              "name": "dedupe_key",
+              "type": "string",
+              "value": "={{ $json.dedupe_key }}"
+            },
+            {
+              "id": "404d18c0-a1d0-479c-9725-edc4e9876a07",
+              "name": "intent",
+              "type": "string",
+              "value": "={{ $json.qual.intent }}"
+            },
+            {
+              "id": "2095f03f-8971-4fd8-beaa-75c6997bb561",
+              "name": "budget_estimate",
+              "type": "string",
+              "value": "={{ $json.qual.budget_estimate }}"
+            },
+            {
+              "id": "0a7e4674-11d6-4677-99af-ce615e36f8c7",
+              "name": "urgency",
+              "type": "string",
+              "value": "={{ $json.qual.urgency }}"
+            },
+            {
+              "id": "64c02fbe-c9e1-4527-8ec0-0df91e82a12d",
+              "name": "property_type",
+              "type": "string",
+              "value": "={{ $json.qual.property_type }}"
+            },
+            {
+              "id": "dd6b0ba5-ae8f-4e07-98de-8fa7ee52c848",
+              "name": "location_preference",
+              "type": "string",
+              "value": "={{ $json.qual.location_preference }}"
+            },
+            {
+              "id": "024a0082-780c-47c3-a6aa-a46dd9238946",
+              "name": "qualification_notes",
+              "type": "string",
+              "value": "={{ $json.qual.qualification_notes }}"
+            },
+            {
+              "id": "f26e5092-1039-4db3-a9e1-73b468540766",
+              "name": "is_spam",
+              "type": "boolean",
+              "value": "={{ $json.qual.is_spam }}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "2bcc9ef1-7c72-40cd-9ebc-1e2bcb2ec544",
+      "name": "IF Spam Filter",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2100,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "e5a83a27-f512-44af-8663-db4851236ef5",
+              "leftValue": "={{ $json.is_spam }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "id": "6286538e-7253-4efb-842d-f081249e9c5d",
+      "name": "Mark As Spam",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2400,
+        -250
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "stage": "Spam",
+            "status": "Closed",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "dd063c7c-b44d-41ec-b814-e919486449cd",
+      "name": "Lead Scoring 0-100",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        50
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "jsCode": "\n// Deterministic lead scoring model 0-100\n// Weights: urgency 40, intent clarity 25, budget presence 20, source quality 15\nconst items = $input.all();\n\nreturn items.map(item => {\n  const j = item.json;\n  let score = 0;\n\n  // Urgency weight (40 pts)\n  const urgencyMap = { 'immediate': 40, '1-3 months': 28, '3-6 months': 15, 'exploring': 5 };\n  score += urgencyMap[j.urgency] || 5;\n\n  // Intent clarity weight (25 pts)\n  const intentMap = { 'buy': 25, 'invest': 25, 'sell': 20, 'rent': 15, 'unclear': 3 };\n  score += intentMap[j.intent] || 3;\n\n  // Budget presence weight (20 pts)\n  if (j.budget_estimate && j.budget_estimate !== 'null' && j.budget_estimate.trim() !== '') {\n    score += 20;\n  } else {\n    score += 5;\n  }\n\n  // Source quality weight (15 pts) - Meta Ads & Website leads tend to be pre-intent, WhatsApp/manual referrals often warmer\n  const sourceMap = { 'Manual': 15, 'WhatsApp': 13, 'Website': 10, 'Meta Ads': 8, 'Instagram': 7 };\n  score += sourceMap[j.source] || 5;\n\n  score = Math.min(100, Math.max(0, Math.round(score)));\n\n  let priority = 'COLD';\n  if (score >= 70) priority = 'HOT';\n  else if (score >= 40) priority = 'WARM';\n\n  return {\n    json: {\n      ...j,\n      score: score,\n      priority: priority\n    }\n  };\n});\n"
+      },
+      "notes": "Scoring weights: Urgency 40 / Intent 25 / Budget 20 / Source 15. Tune per business vertical.",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "d3e2e9fe-f248-4166-a5fc-549309499ec9",
+      "name": "Update Lead Score in DB",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2700,
+        50
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "score": "={{ $json.score }}",
+            "priority": "={{ $json.priority }}",
+            "stage": "Qualified",
+            "intent": "={{ $json.intent }}",
+            "urgency": "={{ $json.urgency }}",
+            "budget_estimate": "={{ $json.budget_estimate }}",
+            "property_type": "={{ $json.property_type }}",
+            "location_preference": "={{ $json.location_preference }}",
+            "qualification_notes": "={{ $json.qualification_notes }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "intent",
+              "displayName": "intent",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "urgency",
+              "displayName": "urgency",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "budget_estimate",
+              "displayName": "budget_estimate",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "property_type",
+              "displayName": "property_type",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "location_preference",
+              "displayName": "location_preference",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "qualification_notes",
+              "displayName": "qualification_notes",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "0363d907-7d47-4430-86d5-40ac330191ad",
+      "name": "Route by Priority",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3000,
+        50
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "f6863591-58fe-4bf9-823b-644d7dd8f7a5",
+                    "leftValue": "={{ $json.priority }}",
+                    "rightValue": "HOT",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "HOT"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "8e55efe6-7f56-4697-b6d6-42d46484c7b4",
+                    "leftValue": "={{ $json.priority }}",
+                    "rightValue": "WARM",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "WARM"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "05d1a51a-8a2b-4a7a-ab4e-58a2f266abfa",
+                    "leftValue": "={{ $json.priority }}",
+                    "rightValue": "COLD",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "COLD"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none"
+        }
+      }
+    },
+    {
+      "id": "62414c94-7968-46b2-8374-09803803b9a5",
+      "name": "Alert Sales - HOT Lead",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3300,
+        -150
+      ],
+      "parameters": {
+        "chatId": "7456562531",
+        "text": "=HOT LEAD: {{ $json.full_name }}\\nPhone: {{ $json.phone_clean }}\\nScore: {{ $json.score }}\\nIntent: {{ $json.intent }} | Urgency: {{ $json.urgency }}\\nProperty: {{ $json.property_type }} in {{ $json.location_preference }}\\nBudget: {{ $json.budget_estimate }}\\nNotes: {{ $json.qualification_notes }}\\nCalling now via voice agent.",
+        "additionalFields": {}
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "TELEGRAM_CRED_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "id": "c3079a98-b12a-491c-8158-bf186aba7a0a",
+      "name": "Send Nurture Email - WARM",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3300,
+        50
+      ],
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ $json.full_name }}, here's what matches your search",
+        "message": "=Hi {{ $json.full_name }},\\n\\nThanks for reaching out about {{ $json.property_type }} properties. Our team is putting together options in {{ $json.location_preference }} that match your requirements.\\n\\nSomeone from our team will call you shortly to understand your needs better.\\n\\nBest,\\nDev Dabi",
+        "options": {}
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GMAIL_CRED_ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "id": "3f4f3374-94ad-46dd-acb9-ff813164ea3a",
+      "name": "Tag for Drip Nurture - COLD",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        3300,
+        250
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "stage": "Nurture",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "notes": "Cold leads skip voice call. Added to nurture drip email sequence (separate scheduled workflow).",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "b9ddd2bf-7940-47e4-8696-442fc891e37f",
+      "name": "Merge HOT + WARM for Calling",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        3600,
+        -50
+      ],
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "notes": "Both HOT and WARM leads get called. COLD is nurture-only, no voice call."
+    },
+    {
+      "id": "54ea1283-4a08-43f8-9898-fd3b8dfa1789",
+      "name": "Trigger Sarvam Voice Agent",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3900,
+        -50
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "REPLACE_SARVAM_INSTANT_OUTBOUND_URL",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  lead_id: $json.lead_id,\n  phone: $json.phone_clean,\n  full_name: $json.full_name,\n  priority: $json.priority,\n  context: {\n    intent: $json.intent,\n    property_type: $json.property_type,\n    location_preference: $json.location_preference,\n    budget_estimate: $json.budget_estimate,\n    urgency: $json.urgency,\n    qualification_notes: $json.qualification_notes\n  },\n  callback_webhook: 'https://ideally-many-lab.ngrok-free.app/webhook/leads/call-outcome'\n}) }}",
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "notes": "PLACEHOLDER: Sarvam AI endpoint schema unverifiable from public docs. Replace REPLACE_SARVAM_INSTANT_OUTBOUND_URL with actual endpoint. If using LiveKit bridge pattern instead, point this at the bridge-service /trigger-call endpoint and keep JWT signing outside n8n entirely.",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "908767f7-1c52-465e-ba81-dfe8bff71c79",
+      "name": "Log Call Initiated",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        4200,
+        -50
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "CallLog",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "full_name": "={{ $json.full_name }}",
+            "phone": "={{ $json.phone_clean }}",
+            "priority": "={{ $json.priority }}",
+            "call_status": "Initiated",
+            "initiated_at": "={{ $now.toISO() }}",
+            "outcome": "",
+            "outcome_notes": ""
+          },
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "full_name",
+              "displayName": "full_name",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "phone",
+              "displayName": "phone",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "priority",
+              "displayName": "priority",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "call_status",
+              "displayName": "call_status",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "initiated_at",
+              "displayName": "initiated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "outcome",
+              "displayName": "outcome",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "outcome_notes",
+              "displayName": "outcome_notes",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "be1b90ab-6ba5-436b-93f3-8d4ccdd90a21",
+      "name": "Update Stage - Call Now/Nurture",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        4200,
+        150
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "stage": "={{ $json.priority === 'HOT' ? 'Call Now' : 'Call + Nurture' }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "1cb9a265-5280-425d-a92d-704374679712",
+      "name": "Call Outcome Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        500
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "leads/call-outcome",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Sarvam voice agent (or LiveKit bridge service) POSTs call result here after each outbound call completes.",
+      "webhookId": "69bf5272-9322-47ac-8914-6c78acbcd856"
+    },
+    {
+      "id": "caffae7b-a867-4ccc-830e-14c306bcc09d",
+      "name": "ACK Call Outcome",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -100,
+        500
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"status\":\"logged\"} }}"
+      }
+    },
+    {
+      "id": "4d85076a-39e3-45b2-9c70-810b56d82ee9",
+      "name": "Parse Call Outcome",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        500
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d5222e1d-6521-41f9-bae4-4eed0240cd3d",
+              "name": "lead_id",
+              "type": "string",
+              "value": "={{ $json.body.lead_id }}"
+            },
+            {
+              "id": "6d609fa5-be9a-4740-9654-5fb332bc1d8f",
+              "name": "phone_clean",
+              "type": "string",
+              "value": "={{ $json.body.phone }}"
+            },
+            {
+              "id": "9cc0aaec-7493-4f15-a630-89d804ade713",
+              "name": "call_duration_sec",
+              "type": "number",
+              "value": "={{ $json.body.duration_seconds || 0 }}"
+            },
+            {
+              "id": "3cae383c-dbb6-4a0d-babd-75f68699f0da",
+              "name": "outcome",
+              "type": "string",
+              "value": "={{ $json.body.outcome }}"
+            },
+            {
+              "id": "20bf70b2-131e-46f9-abfa-929410311577",
+              "name": "outcome_notes",
+              "type": "string",
+              "value": "={{ $json.body.notes || '' }}"
+            },
+            {
+              "id": "3bb465cb-c4c0-424d-b3dc-0161679f54f9",
+              "name": "callback_datetime",
+              "type": "string",
+              "value": "={{ $json.body.callback_datetime || '' }}"
+            },
+            {
+              "id": "fb2622fa-a9ca-491a-87cd-612816696bc9",
+              "name": "dedupe_key",
+              "type": "string",
+              "value": "={{ $json.body.phone }}"
+            }
+          ]
+        }
+      },
+      "notes": "Expected outcome values from voice agent: 'interested' | 'callback_later' | 'not_interested'."
+    },
+    {
+      "id": "8e3464e9-1173-479f-8dfb-b82d2225d93f",
+      "name": "Log Call Result",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        500,
+        500
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "CallLog",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.lead_id }}",
+            "call_status": "Completed",
+            "outcome": "={{ $json.outcome }}",
+            "outcome_notes": "={{ $json.outcome_notes }}",
+            "duration_sec": "={{ $json.call_duration_sec }}"
+          },
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "call_status",
+              "displayName": "call_status",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "outcome",
+              "displayName": "outcome",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "outcome_notes",
+              "displayName": "outcome_notes",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "duration_sec",
+              "displayName": "duration_sec",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "lead_id"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "fae3c7cb-36f1-4468-adea-e11336c73c9f",
+      "name": "Route by Call Outcome",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        500
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "90b2570b-f34a-4f48-a799-ffcba2c51c71",
+                    "leftValue": "={{ $json.outcome }}",
+                    "rightValue": "interested",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "INTERESTED"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "dd32a55d-c15c-46af-897e-8dcaed76ec0b",
+                    "leftValue": "={{ $json.outcome }}",
+                    "rightValue": "callback_later",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "CALLBACK_LATER"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "c5a94c9d-5d65-42e6-8393-c121a14b6be1",
+                    "leftValue": "={{ $json.outcome }}",
+                    "rightValue": "not_interested",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "NOT_INTERESTED"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none"
+        }
+      }
+    },
+    {
+      "id": "a139e70c-9857-49a3-b17b-82b3f16f3740",
+      "name": "Mark Qualified",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        300
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "stage": "Qualified - Meeting Pending",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "929111ab-9ad9-43d0-b535-908ce92be8bc",
+      "name": "Alert Sales - Book Meeting",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1400,
+        300
+      ],
+      "parameters": {
+        "chatId": "7456562531",
+        "text": "=Lead {{ $json.lead_id }} is INTERESTED after voice call.\\nBook a site visit / meeting now.\\nNotes: {{ $json.outcome_notes }}",
+        "additionalFields": {}
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "TELEGRAM_CRED_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "id": "c53aab07-5d7f-407d-bbef-90df8c29f1e3",
+      "name": "Schedule Callback",
+      "type": "n8n-nodes-base.googleCalendar",
+      "typeVersion": 1.3,
+      "position": [
+        1100,
+        500
+      ],
+      "parameters": {
+        "operation": "create",
+        "calendar": {
+          "__rl": true,
+          "mode": "list",
+          "value": "primary"
+        },
+        "start": "={{ $json.callback_datetime || $now.plus({days:1}).toISO() }}",
+        "end": "={{ ($json.callback_datetime ? DateTime.fromISO($json.callback_datetime) : $now.plus({days:1})).plus({minutes:15}).toISO() }}",
+        "additionalFields": {
+          "summary": "=Callback: {{ $json.lead_id }}",
+          "description": "=Follow-up call requested. Notes: {{ $json.outcome_notes }}"
+        }
+      },
+      "notes": "Requires Google Calendar OAuth credential named 'Google Calendar account'.",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "f3b75816-4eea-4686-9a11-b203d9b5f929",
+      "name": "Tag Stage - Callback Scheduled",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1400,
+        500
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "stage": "Callback Scheduled",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "08ffcb71-d02d-488c-bf2a-07b6bb390ace",
+      "name": "Tag Stage - Long-term Nurture",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        700
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "stage": "Nurture",
+            "status": "Cold",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "2e97daf0-90bc-4c05-80f7-0e8695f91e4a",
+      "name": "Deal Stage Update Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -400,
+        800
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "deals/update-stage",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "notes": "Called from HTML CRM dashboard when sales rep drags a deal card to Meeting / Proposal / Negotiation / Won / Lost.",
+      "webhookId": "cbab5065-83e5-4f1e-9f88-92fca3fd7c6a"
+    },
+    {
+      "id": "69e84010-7882-46cd-8b95-219e307d7825",
+      "name": "ACK Stage Update",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        -100,
+        800
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ {\"status\":\"updated\"} }}"
+      }
+    },
+    {
+      "id": "660fa6ef-d0ff-44b2-8631-2a5e611ce4b7",
+      "name": "Parse Stage Update",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        800
+      ],
+      "parameters": {
+        "mode": "manual",
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0287b51f-4d18-4e77-bae7-0cc55ed91a80",
+              "name": "lead_id",
+              "type": "string",
+              "value": "={{ $json.body.lead_id }}"
+            },
+            {
+              "id": "e448ccb2-ac5e-41a3-82df-4072a85ea9a2",
+              "name": "dedupe_key",
+              "type": "string",
+              "value": "={{ $json.body.dedupe_key }}"
+            },
+            {
+              "id": "eb71813b-5c81-4d5e-802b-b9e2d8d6cc1f",
+              "name": "new_stage",
+              "type": "string",
+              "value": "={{ $json.body.new_stage }}"
+            },
+            {
+              "id": "976ee1d2-1cca-42cf-8d70-b60b4ea20129",
+              "name": "deal_value",
+              "type": "string",
+              "value": "={{ $json.body.deal_value || '' }}"
+            },
+            {
+              "id": "5e0a76e4-8748-4e4e-a670-b86002e0fd88",
+              "name": "notes",
+              "type": "string",
+              "value": "={{ $json.body.notes || '' }}"
+            }
+          ]
+        }
+      },
+      "notes": "Expected new_stage values: Meeting | Proposal | Negotiation | Won | Lost"
+    },
+    {
+      "id": "2fc60a04-2a36-44bd-958f-066304c4cc29",
+      "name": "Update Deal Stage in DB",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        500,
+        800
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "stage": "={{ $json.new_stage }}",
+            "deal_value": "={{ $json.deal_value }}",
+            "stage_notes": "={{ $json.notes }}",
+            "updated_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage",
+              "displayName": "stage",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "deal_value",
+              "displayName": "deal_value",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "stage_notes",
+              "displayName": "stage_notes",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "78a2fce3-5dac-472d-8091-5097453caa45",
+      "name": "Check Won/Lost",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        800
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "7df86bbb-40bd-41c7-9935-7b5a50314ead",
+                    "leftValue": "={{ $json.new_stage }}",
+                    "rightValue": "Won",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "WON"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose"
+                },
+                "conditions": [
+                  {
+                    "id": "0b50b6ad-b978-40f6-9faf-fd31e098e4f9",
+                    "leftValue": "={{ $json.new_stage }}",
+                    "rightValue": "Lost",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "outputKey": "LOST"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "none"
+        }
+      },
+      "notes": "Fallback (no match) = mid-funnel stage (Meeting/Proposal/Negotiation), no further action needed beyond DB update."
+    },
+    {
+      "id": "b54a852b-5937-41f5-abfb-cbdf73f10881",
+      "name": "Mark Status Won",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        650
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "status": "Won",
+            "won_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "won_at",
+              "displayName": "won_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "1f368412-47d8-4c3e-87b7-25e4a37a3387",
+      "name": "Send Onboarding Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1400,
+        650
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Parse Stage Update').item.json.dedupe_key }}",
+        "subject": "Welcome! Let's get your onboarding started",
+        "message": "=Hi,\\n\\nCongratulations on your property decision. Here is what happens next in your onboarding:\\n\\n1. Documentation collection\\n2. Payment schedule confirmation\\n3. Handover coordination\\n\\nOur onboarding specialist will reach out within 24 hours.\\n\\nBest,\\nDev Dabi",
+        "options": {}
+      },
+      "notes": "sendTo uses email if captured; verify dedupe_key holds email vs phone before activating, or replace with a lookup step.",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "GMAIL_CRED_ID",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "id": "b14e4e7f-598b-4bee-9c66-c3d97f44da89",
+      "name": "Alert Onboarding Team",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1400,
+        800
+      ],
+      "parameters": {
+        "chatId": "7456562531",
+        "text": "=DEAL WON: {{ $('Parse Stage Update').item.json.lead_id }}\\nDeal value: {{ $('Parse Stage Update').item.json.deal_value }}\\nStart onboarding checklist.",
+        "additionalFields": {}
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "telegramApi": {
+          "id": "TELEGRAM_CRED_ID",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "id": "7ab2825a-6e26-43a1-9364-7e4c10a26634",
+      "name": "Mark Status Lost",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        950
+      ],
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Leads",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "dedupe_key": "={{ $json.dedupe_key }}",
+            "status": "Lost",
+            "lost_at": "={{ $now.toISO() }}"
+          },
+          "schema": [
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "lost_at",
+              "displayName": "lost_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ],
+          "matchingColumns": [
+            "dedupe_key"
+          ]
+        }
+      },
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "f58acf39-ce0e-462a-bd68-4d2b6a7eb1f8",
+      "name": "Queue for Reactivation",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        1400,
+        950
+      ],
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_LEAD_DATABASE_SHEET_ID",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Reactivation",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $('Parse Stage Update').item.json.lead_id }}",
+            "dedupe_key": "={{ $('Parse Stage Update').item.json.dedupe_key }}",
+            "lost_reason": "={{ $('Parse Stage Update').item.json.notes }}",
+            "queued_at": "={{ $now.toISO() }}",
+            "reactivate_after": "={{ $now.plus({days: 90}).toISO() }}",
+            "reactivated": "No"
+          },
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "dedupe_key",
+              "displayName": "dedupe_key",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "lost_reason",
+              "displayName": "lost_reason",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "queued_at",
+              "displayName": "queued_at",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "reactivate_after",
+              "displayName": "reactivate_after",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            },
+            {
+              "id": "reactivated",
+              "displayName": "reactivated",
+              "required": false,
+              "defaultMatch": false,
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "notes": "90-day reactivation window. A separate scheduled workflow reads this tab daily and re-triggers WhatsApp nurture for rows past reactivate_after.",
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "GSHEET_CRED_ID",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "id": "a2df6f2f-b5e0-4f7d-ac02-248a477e4654",
+      "name": "Sticky Note 9cd70380",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -450,
+        -750
+      ],
+      "parameters": {
+        "content": "LEAD SOURCES\n\nFive webhook entry points, one per channel.\nEach gets a fast 200 ACK (Meta requirement)\nand a parallel normalization branch.\n\nReplace webhook paths in Meta App Dashboard\nand website form action URL to match these.",
+        "height": 220,
+        "width": 420,
+        "color": 6
+      }
+    },
+    {
+      "id": "14ff9a45-07e9-4e89-b201-3276089576b2",
+      "name": "Sticky Note e6b58cd2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        150,
+        -750
+      ],
+      "parameters": {
+        "content": "NORMALIZATION\n\nEvery source maps to a common shape:\nfull_name, phone, email, message,\nproperty_interest, budget_raw.\n\nAdjust field paths here if your Meta\nwebhook payload structure differs\n(test with a real payload first).",
+        "height": 220,
+        "width": 420,
+        "color": 6
+      }
+    },
+    {
+      "id": "00a4f66c-360e-42d5-8eb8-36aaca50bddb",
+      "name": "Sticky Note 447f6952",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        450,
+        300
+      ],
+      "parameters": {
+        "content": "MERGE + DEDUPE\n\nPairwise merge chain combines all 5\nsources into one stream.\n\nGenerate Lead ID creates dedupe_key from\ncleaned phone (fallback: email, then name).\nUsed for upsert matching so repeat\ncontacts update instead of duplicating.",
+        "height": 220,
+        "width": 420,
+        "color": 6
+      }
+    },
+    {
+      "id": "922a7ec2-d0ea-4c6b-a80f-d260fb99c65f",
+      "name": "Sticky Note ec352181",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1950,
+        -350
+      ],
+      "parameters": {
+        "content": "LEAD DATABASE\n\nGoogle Sheets 'Leads' tab, upsert on\ndedupe_key. This is the single source\nof truth the HTML CRM dashboard reads.\n\nReplace REPLACE_LEAD_DATABASE_SHEET_ID\nwith your actual Sheet ID.",
+        "height": 200,
+        "width": 400,
+        "color": 6
+      }
+    },
+    {
+      "id": "b4d6f146-b263-4df1-8457-ed5f87f565ce",
+      "name": "Sticky Note 13e451a8",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2250,
+        -350
+      ],
+      "parameters": {
+        "content": "AI QUALIFICATION\n\nGroq llama-3.3-70b-versatile, JSON mode.\nExtracts intent, urgency, budget, property\ntype, location, and spam flag from the\nraw lead message.\n\nSpam leads are filtered out before scoring.",
+        "height": 200,
+        "width": 400,
+        "color": 6
+      }
+    },
+    {
+      "id": "5756e36d-5dcc-4367-ac5a-4d8955a380e0",
+      "name": "Sticky Note d9098c60",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2350,
+        300
+      ],
+      "parameters": {
+        "content": "LEAD SCORING 0-100\n\nDeterministic weighted model:\nUrgency 40 | Intent 25 | Budget 20 | Source 15\n\nHOT >= 70 | WARM 40-69 | COLD < 40\n\nTune weights per business vertical\n(e.g. hospitality would weight differently).",
+        "height": 200,
+        "width": 420,
+        "color": 6
+      }
+    },
+    {
+      "id": "b4a361f3-de59-4a34-8b4e-d6ee7b1f4a4f",
+      "name": "Sticky Note e86dfb3e",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2950,
+        350
+      ],
+      "parameters": {
+        "content": "HOT/WARM/COLD ROUTING\n\nHOT: Telegram alert to sales + immediate call\nWARM: Nurture email + call (lower urgency)\nCOLD: Tagged for drip nurture, no call\n\nHOT and WARM both flow into the\nvoice agent trigger; COLD stops here.",
+        "height": 250,
+        "width": 420,
+        "color": 6
+      }
+    },
+    {
+      "id": "0b0ed2d5-6b31-462c-af75-aa7a2b896246",
+      "name": "Sticky Note c02a7335",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3850,
+        -300
+      ],
+      "parameters": {
+        "content": "SARVAM VOICE AGENT\n\nPLACEHOLDER ENDPOINT - replace\nREPLACE_SARVAM_INSTANT_OUTBOUND_URL\nwith your actual Sarvam/bridge-service URL.\n\nRecommended: use a bridge-service pattern.\nn8n POSTs to /trigger-call, JWT signing\nstays outside n8n entirely.\n\ncallback_webhook points to the\nCall Outcome Webhook below.",
+        "height": 280,
+        "width": 440,
+        "color": 3
+      }
+    },
+    {
+      "id": "476ef569-aa3f-449d-941b-4379715910a0",
+      "name": "Sticky Note 6f291350",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -450,
+        420
+      ],
+      "parameters": {
+        "content": "CALL OUTCOME\n\nSarvam/bridge posts back here after\neach call with outcome:\ninterested | callback_later | not_interested\n\nRoutes to Qualified->Meeting,\nScheduled Callback, or Nurture respectively.",
+        "height": 220,
+        "width": 420,
+        "color": 6
+      }
+    },
+    {
+      "id": "c44b5714-1d93-424e-8c81-98ebb1363428",
+      "name": "Sticky Note e57328d0",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -450,
+        720
+      ],
+      "parameters": {
+        "content": "DEAL PIPELINE (Meeting -> Won/Lost)\n\nCalled from the HTML CRM dashboard when\na sales rep manually advances a deal card.\n\nnew_stage: Meeting | Proposal |\nNegotiation | Won | Lost\n\nMeeting/Proposal/Negotiation just update\nthe DB stage. Won triggers onboarding.\nLost triggers 90-day reactivation queue.",
+        "height": 260,
+        "width": 460,
+        "color": 6
+      }
+    },
+    {
+      "id": "a4bb5278-9007-46e6-b0a9-23fd68a4714a",
+      "name": "Sticky Note 4a0e5f44",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -450,
+        1050
+      ],
+      "parameters": {
+        "content": "SETUP CHECKLIST\n\n1. Replace REPLACE_LEAD_DATABASE_SHEET_ID\n2. Create Sheets tabs: Leads, Deals, CallLog,\n   Reactivation (headers per Notion guide)\n3. Wire Groq, Google Sheets, Gmail,\n   Telegram, Google Calendar credentials\n4. Replace REPLACE_SARVAM_INSTANT_OUTBOUND_URL\n5. Point Meta webhooks + website form to\n   this instance's public webhook URLs\n6. Test each branch with sample payloads\n   before activating",
+        "height": 320,
+        "width": 460,
+        "color": 5
+      }
+    }
+  ],
+  "connections": {
+    "WhatsApp Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "ACK WhatsApp",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Normalize WhatsApp Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Instagram Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "ACK Instagram",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Normalize Instagram Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Website Form Webhook": {
+      "main": [
+        [
+          {
+            "node": "ACK Website",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Normalize Website Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meta Ads Lead Webhook": {
+      "main": [
+        [
+          {
+            "node": "ACK Meta Ads",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Normalize Meta Ads Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Lead Entry Webhook": {
+      "main": [
+        [
+          {
+            "node": "ACK Manual Entry",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Normalize Manual Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize WhatsApp Lead": {
+      "main": [
+        [
+          {
+            "node": "Merge WA + IG",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Instagram Lead": {
+      "main": [
+        [
+          {
+            "node": "Merge WA + IG",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge WA + IG": {
+      "main": [
+        [
+          {
+            "node": "Merge + Website",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Website Lead": {
+      "main": [
+        [
+          {
+            "node": "Merge + Website",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge + Website": {
+      "main": [
+        [
+          {
+            "node": "Merge + Meta Ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Meta Ads Lead": {
+      "main": [
+        [
+          {
+            "node": "Merge + Meta Ads",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge + Meta Ads": {
+      "main": [
+        [
+          {
+            "node": "Merge + Manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Manual Lead": {
+      "main": [
+        [
+          {
+            "node": "Merge + Manual",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge + Manual": {
+      "main": [
+        [
+          {
+            "node": "Generate Lead ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Lead ID": {
+      "main": [
+        [
+          {
+            "node": "Lead Database - Create/Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Database - Create/Update": {
+      "main": [
+        [
+          {
+            "node": "AI Qualification - Groq",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Qualification - Groq": {
+      "main": [
+        [
+          {
+            "node": "Parse Qualification JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Qualification JSON": {
+      "main": [
+        [
+          {
+            "node": "Flatten Qualification Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Flatten Qualification Fields": {
+      "main": [
+        [
+          {
+            "node": "IF Spam Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF Spam Filter": {
+      "main": [
+        [
+          {
+            "node": "Mark As Spam",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lead Scoring 0-100",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Scoring 0-100": {
+      "main": [
+        [
+          {
+            "node": "Update Lead Score in DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Lead Score in DB": {
+      "main": [
+        [
+          {
+            "node": "Route by Priority",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Priority": {
+      "main": [
+        [
+          {
+            "node": "Alert Sales - HOT Lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Nurture Email - WARM",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tag for Drip Nurture - COLD",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert Sales - HOT Lead": {
+      "main": [
+        [
+          {
+            "node": "Merge HOT + WARM for Calling",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Nurture Email - WARM": {
+      "main": [
+        [
+          {
+            "node": "Merge HOT + WARM for Calling",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge HOT + WARM for Calling": {
+      "main": [
+        [
+          {
+            "node": "Trigger Sarvam Voice Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Trigger Sarvam Voice Agent": {
+      "main": [
+        [
+          {
+            "node": "Log Call Initiated",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Call Initiated": {
+      "main": [
+        [
+          {
+            "node": "Update Stage - Call Now/Nurture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call Outcome Webhook": {
+      "main": [
+        [
+          {
+            "node": "ACK Call Outcome",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Parse Call Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Call Outcome": {
+      "main": [
+        [
+          {
+            "node": "Log Call Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Call Result": {
+      "main": [
+        [
+          {
+            "node": "Route by Call Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by Call Outcome": {
+      "main": [
+        [
+          {
+            "node": "Mark Qualified",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Schedule Callback",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Tag Stage - Long-term Nurture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Qualified": {
+      "main": [
+        [
+          {
+            "node": "Alert Sales - Book Meeting",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Callback": {
+      "main": [
+        [
+          {
+            "node": "Tag Stage - Callback Scheduled",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Deal Stage Update Webhook": {
+      "main": [
+        [
+          {
+            "node": "ACK Stage Update",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Parse Stage Update",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse Stage Update": {
+      "main": [
+        [
+          {
+            "node": "Update Deal Stage in DB",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Deal Stage in DB": {
+      "main": [
+        [
+          {
+            "node": "Check Won/Lost",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Won/Lost": {
+      "main": [
+        [
+          {
+            "node": "Mark Status Won",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Status Lost",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Status Won": {
+      "main": [
+        [
+          {
+            "node": "Send Onboarding Email",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Alert Onboarding Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Status Lost": {
+      "main": [
+        [
+          {
+            "node": "Queue for Reactivation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "instanceId": "REPLACE_INSTANCE_ID"
+  }
+}

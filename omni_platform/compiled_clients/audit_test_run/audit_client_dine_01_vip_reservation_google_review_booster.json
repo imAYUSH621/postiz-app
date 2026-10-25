@@ -1,0 +1,279 @@
+{
+  "name": "[Audit Corp Global] Hospitality - VIP Dining Reservation & Google Review Booster",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "audit_client-restaurant-bill-closed",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-pos-bill-closed-webhook",
+      "name": "POS Bill Closed Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "hours"
+      },
+      "id": "node-wait-2-hours",
+      "name": "Wait 2 Hours Post-Dining",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        460,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const bill = $input.first().json.body || {};\nconst guestName = bill.guest_name || 'Valued Guest';\nconst phone = (bill.guest_phone || '').replace(/[^0-9]/g, '');\nconst table = bill.table_number || '12';\nconst serverName = bill.server_name || 'Chef Team';\nconst googleReviewUrl = $env.RESTAURANT_GOOGLE_REVIEW_URL || 'https://g.page/r/sample/review';\n\nreturn [{\n  json: {\n    guest_name: guestName,\n    phone: phone,\n    table: table,\n    server: serverName,\n    google_review_url: googleReviewUrl,\n    restaurant_name: $env.RESTAURANT_NAME || 'OmniDining Bistro'\n  }\n}];"
+      },
+      "id": "node-build-feedback-payload",
+      "name": "Build Interactive Feedback Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        680,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/{{$env.WHATSAPP_PHONE_NUMBER_ID}}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.WHATSAPP_API_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{$json.phone}}\",\n  \"type\": \"interactive\",\n  \"interactive\": {\n    \"type\": \"button\",\n    \"body\": { \"text\": \"Thank you for joining us at {{$json.restaurant_name}} tonight, {{$json.guest_name}}! How was your dinner and service with {{$json.server}}?\" },\n    \"action\": {\n      \"buttons\": [\n        { \"type\": \"reply\", \"reply\": { \"id\": \"review_exceptional\", \"title\": \"\ud83c\udf1f Exceptional!\" } },\n        { \"type\": \"reply\", \"reply\": { \"id\": \"review_feedback\", \"title\": \"\ud83d\udcac Need Improvement\" } }\n      ]\n    }\n  }\n}"
+      },
+      "id": "node-send-whatsapp-experience-check",
+      "name": "Send WhatsApp Experience Check",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        900,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{$env.TELEGRAM_RESTAURANT_GM_CHAT_ID}}\",\n  \"text\": \"\ud83c\udf7d\ufe0f [GUEST FEEDBACK DISPATCHED] Sent post-dining check to Table {{$json.table}} ({{$json.guest_name}}, {{$json.phone}}). Server: {{$json.server}}\"\n}"
+      },
+      "id": "node-log-to-gm-telegram",
+      "name": "Log to General Manager (Telegram)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "audit_client-restaurant-feedback-response",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-guest-reply-webhook",
+      "name": "Guest WhatsApp Reply Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.body.entry[0].changes[0].value.messages[0].interactive.button_reply.id || $json.body.reply_id || ''}}",
+              "operation": "equals",
+              "value2": "review_exceptional"
+            }
+          ]
+        }
+      },
+      "id": "node-is-exceptional",
+      "name": "Is Exceptional Experience?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        480,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/{{$env.WHATSAPP_PHONE_NUMBER_ID}}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.WHATSAPP_API_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{$json.body.from || $json.body.phone}}\",\n  \"type\": \"text\",\n  \"text\": { \"body\": \"We are thrilled you loved your dinner! Would you take 30 seconds to support our chef team on Google Maps? Tap here: {{$env.RESTAURANT_GOOGLE_REVIEW_URL || 'https://maps.google.com'}}\" }\n}"
+      },
+      "id": "node-send-google-review-link",
+      "name": "Send Google Review Booster Link",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{$env.TELEGRAM_RESTAURANT_GM_CHAT_ID}}\",\n  \"text\": \"\u26a0\ufe0f [IMMEDIATE GM INTERVENTION] Guest reported sub-par dining experience! Phone: {{$json.body.from || $json.body.phone}}. Call immediately to offer apology dessert/voucher.\"\n}"
+      },
+      "id": "node-alert-gm-subpar",
+      "name": "Alert GM for Immediate Service Recovery",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        740,
+        500
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "POS Bill Closed Webhook": {
+      "main": [
+        [
+          {
+            "node": "Wait 2 Hours Post-Dining",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2 Hours Post-Dining": {
+      "main": [
+        [
+          {
+            "node": "Build Interactive Feedback Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Interactive Feedback Payload": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp Experience Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp Experience Check": {
+      "main": [
+        [
+          {
+            "node": "Log to General Manager (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Guest WhatsApp Reply Webhook": {
+      "main": [
+        [
+          {
+            "node": "Is Exceptional Experience?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Exceptional Experience?": {
+      "main": [
+        [
+          {
+            "node": "Send Google Review Booster Link",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert GM for Immediate Service Recovery",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "hospitality_restaurants",
+    "mrr_tier": "starter_299",
+    "setup_time_mins": 10,
+    "roi_multiplier": "+0.4 Google Star Rating = +18% Table Revenue",
+    "core_pain_point": "Unhappy diners leave 1-star Google reviews while satisfied guests rarely review; this workflow captures feedback 2 hours post-meal, driving 5-star diners to Google Maps and deflecting complaints directly to the GM's phone.",
+    "compiled_for_client": "audit_client",
+    "compiled_at": "2026-10-17T09:55:11.471374Z"
+  }
+}

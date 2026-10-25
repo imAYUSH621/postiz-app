@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Fitness Studio OS — Member Retention & Capacity Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tab-active { border-bottom: 2px solid #ea580c; color: #c2410c; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP APP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-500 to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/20">
+          <i data-lucide="dumbbell" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg">Apex Fitness Studio OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">Boutique Fitness & Gyms</span>
+          </div>
+          <p class="text-xs text-slate-500">Autonomous 14-Day Inactivity Shield • Waitlist Auto-Fill • Dunning Payment Recovery</p>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+        <button onclick="switchTab('inactivity-shield')" id="tab-inactivity-shield" class="tab-active pb-4 pt-4 transition">14-Day Inactivity Shield</button>
+        <button onclick="switchTab('class-capacity')" id="tab-class-capacity" class="pb-4 pt-4 hover:text-slate-900 transition">Class Capacity & Waitlist</button>
+        <button onclick="switchTab('dunning-cure')" id="tab-dunning-cure" class="pb-4 pt-4 hover:text-slate-900 transition">Failed Dunning Recovery</button>
+        <button onclick="switchTab('membership-ledger')" id="tab-membership-ledger" class="pb-4 pt-4 hover:text-slate-900 transition">MRR & Retention Ledger</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+          <span>Access Turnstile Sync Live</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI STATS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Active Studio Members</span>
+          <i data-lucide="users" class="w-4 h-4 text-orange-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">482 Active</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>94.8% 90-Day Retention</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Monthly Recurring Revenue</span>
+          <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-emerald-600">$72,400 / mo</div>
+        <p class="text-xs text-slate-500 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>Avg $150 / Unlimited Tier</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Dropout Churn Recaptured</span>
+          <i data-lucide="shield" class="w-4 h-4 text-orange-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">$6,200 / mo</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+          <span>38 Members Re-Engaged</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Waitlist Fill Speed</span>
+          <i data-lucide="zap" class="w-4 h-4 text-orange-600"></i>
+        </div>
+        <div class="text-3xl font-black text-orange-600">14 Seconds</div>
+        <p class="text-xs text-slate-500 font-medium flex items-center space-x-1">
+          <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-orange-600"></i>
+          <span>98.2% Mat Capacity Utilization</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 1: 14-DAY INACTIVITY SHIELD -->
+    <div id="content-inactivity-shield" class="space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">14-Day Inactivity Dropout Shield</h3>
+            <p class="text-xs text-slate-500">Detects members skipping check-ins before they cancel; sends high-converting coach messages</p>
+          </div>
+          <span class="px-3 py-1 bg-rose-50 text-rose-800 border border-rose-200 rounded-full text-xs font-bold">
+            6 At-Risk Members Flagged
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-semibold">
+                <th class="py-3 px-4">Member</th>
+                <th class="py-3 px-4">Membership Plan</th>
+                <th class="py-3 px-4">Last Check-In</th>
+                <th class="py-3 px-4">Historical Favorite</th>
+                <th class="py-3 px-4">Dropout Risk Score</th>
+                <th class="py-3 px-4 text-right">Autonomous Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-bold text-slate-900">Jessica Miller</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 font-medium">Unlimited VIP ($189/mo)</span></td>
+                <td class="py-3.5 px-4 font-mono text-rose-600 font-bold">16 Days Ago</td>
+                <td class="py-3.5 px-4 text-slate-700">Tuesday 6:30 PM Reformer Pilates</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">High Risk (88%)</span></td>
+                <td class="py-3.5 px-4 text-right">
+                  <button onclick="triggerCoachNudge('Jessica Miller', 'Reformer Pilates')" class="px-2.5 py-1 bg-orange-600 text-white rounded font-medium hover:bg-orange-700">Dispatch Coach Nudge</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-bold text-slate-900">Tyler Brooks</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-orange-50 text-orange-800 font-medium">Unlimited All-Access ($149/mo)</span></td>
+                <td class="py-3.5 px-4 font-mono text-amber-600 font-bold">13 Days Ago</td>
+                <td class="py-3.5 px-4 text-slate-700">Saturday 9:00 AM HIIT Circuit</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Medium Risk (62%)</span></td>
+                <td class="py-3.5 px-4 text-right">
+                  <button onclick="triggerCoachNudge('Tyler Brooks', 'HIIT Circuit')" class="px-2.5 py-1 bg-orange-600 text-white rounded font-medium hover:bg-orange-700">Dispatch Coach Nudge</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: CLASS CAPACITY & WAITLIST -->
+    <div id="content-class-capacity" class="hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-200">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-slate-900">Hot Power Flow (6:00 PM)</span>
+            <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-black">FULL (24/24)</span>
+          </div>
+          <p class="text-xs text-slate-500">Coach: Chloe Rivera • Main Studio A</p>
+          <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs space-y-1">
+            <div class="flex justify-between">
+              <span class="text-slate-600">Waitlist:</span>
+              <span class="font-bold text-orange-600">4 Members Waiting</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500">
+              <span>Next in Line:</span>
+              <span class="font-semibold text-slate-800">Samantha Wu (#1)</span>
+            </div>
+          </div>
+          <button onclick="alert('Slot cancelled by member! Auto-SMS dispatched to Samantha Wu. Slot filled in 11 seconds!')" class="w-full py-1.5 bg-orange-600 text-white rounded-lg text-xs font-semibold hover:bg-orange-700">
+            Simulate Cancellation & Auto-Fill
+          </button>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 space-y-3 border border-slate-200">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-slate-900">Strength & Conditioning (7:15 PM)</span>
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">18/20 Booked</span>
+          </div>
+          <p class="text-xs text-slate-500">Coach: Marcus Trent • Studio B</p>
+          <div class="p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs space-y-1">
+            <div class="flex justify-between">
+              <span class="text-slate-600">Open Spots:</span>
+              <span class="font-bold text-emerald-700">2 Available</span>
+            </div>
+            <div class="flex justify-between text-[11px] text-slate-500">
+              <span>Auto-Fill Status:</span>
+              <span class="text-emerald-600 font-semibold">Broadcasting to App</span>
+            </div>
+          </div>
+          <button onclick="alert('2 open spots broadcast to members looking for Thursday evening strength.')" class="w-full py-1.5 bg-slate-800 text-white rounded-lg text-xs font-semibold hover:bg-slate-900">
+            Send Last-Minute Push
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: FAILED DUNNING RECOVERY -->
+    <div id="content-dunning-cure" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Frictionless Dunning & Card Cure Desk</h3>
+            <p class="text-xs text-slate-500">Recovers expired cards and failed charges via 1-tap Apple Pay/Google Pay links via SMS</p>
+          </div>
+          <span class="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full text-xs font-bold">
+            89.2% Recovery Rate
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-semibold">
+                <th class="py-3 px-4">Member</th>
+                <th class="py-3 px-4">Amount Due</th>
+                <th class="py-3 px-4">Decline Code</th>
+                <th class="py-3 px-4">Last Attempt</th>
+                <th class="py-3 px-4">Recovery Method</th>
+                <th class="py-3 px-4 text-right">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-bold text-slate-900">Austin Davis</td>
+                <td class="py-3.5 px-4 font-black text-slate-900">$169.00</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 font-mono">card_expired</span></td>
+                <td class="py-3.5 px-4 text-slate-500">Today 04:00 AM</td>
+                <td class="py-3.5 px-4 text-emerald-600 font-semibold">SMS 1-Tap Apple Pay Link</td>
+                <td class="py-3.5 px-4 text-right">
+                  <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">Cured (Card Updated)</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: MEMBERSHIP LEDGER -->
+    <div id="content-membership-ledger" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 border border-slate-200 space-y-4">
+        <h3 class="text-lg font-bold text-slate-900">Studio Recurring Revenue Breakdown</h3>
+        <p class="text-xs text-slate-500">Live breakdown of autopay memberships, class packs, and retail revenue</p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-slate-500 font-semibold">Unlimited Monthly Autopay</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">$58,200</div>
+            <p class="text-[11px] text-emerald-600 font-medium mt-1">388 active autopay members</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-slate-500 font-semibold">10-Class & 20-Class Packs</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">$9,400</div>
+            <p class="text-[11px] text-slate-500 mt-1">High-margin flexible credits</p>
+          </div>
+          <div class="p-4 bg-slate-50 rounded-xl border border-slate-200">
+            <div class="text-slate-500 font-semibold">Retail & Shake Bar</div>
+            <div class="text-2xl font-black text-slate-900 mt-1">$4,800</div>
+            <p class="text-[11px] text-emerald-600 font-medium mt-1">+18% over last month</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['inactivity-shield', 'class-capacity', 'dunning-cure', 'membership-ledger'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`content-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          content.classList.remove('hidden');
+          btn.classList.add('tab-active');
+        } else {
+          content.classList.add('hidden');
+          btn.classList.remove('tab-active');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function triggerCoachNudge(name, faveClass) {
+      alert(`Automated WhatsApp nudge dispatched to ${name} with a personalized VIP reservation for ${faveClass}!`);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "version": "1.0",
+  "fingerprints": [
+    {
+      "id": "FP_00001",
+      "hash": "f6b7c3b94462a430d9d9b077237ad74247f8c6e2ee7aecf2c06f392764b9db26",
+      "niche": "scary_stories",
+      "series_name": "Haunted Realities",
+      "topic": "Alaska Tower",
+      "hook": "In 1974, a radio tower in Alaska broadcast a 14-second message that wasn't human.",
+      "recorded_at": "2026-10-20T03:30:39.691889+00:00",
+      "beat_count": 0
+    },
+    {
+      "id": "FP_00002",
+      "hash": "a7aa34c4b25612e732d40a07efe2199d4a5ac9ffda59efae38b35955d62d6a36",
+      "niche": "scary_stories",
+      "series_name": "Haunted Realities",
+      "topic": "Haunted Realities",
+      "hook": "Do not look out your window if you hear your own voice calling from outside.",
+      "recorded_at": "2026-10-20T03:30:39.705823+00:00",
+      "beat_count": 6
+    },
+    {
+      "id": "FP_00003",
+      "hash": "1afceae1d97f946d19da2029e3090628f3467593c5f06cd6010948820fc2e86b",
+      "niche": "history",
+      "series_name": "Untold Chronicles",
+      "topic": "Untold Chronicles",
+      "hook": "The greatest library in the ancient world wasn't burned in a single day.",
+      "recorded_at": "2026-10-20T03:30:40.278069+00:00",
+      "beat_count": 6
+    }
+  ]
+}

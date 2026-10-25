@@ -1,0 +1,3 @@
+@echo off
+echo Launching Titan Freight Logistics & Fleet End-Client Portal...
+start client_portal.html

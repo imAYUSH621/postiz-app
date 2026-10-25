@@ -1,0 +1,24 @@
+{
+  "client_id": "vanguard_realty",
+  "business_name": "Vanguard Luxury Realty Group",
+  "industry": "real_estate_high_ticket_leads",
+  "domain": "vanguardrealty.com",
+  "generated_at": "2026-10-20T03:30:39.639458Z",
+  "mrr_tier": "growth_999",
+  "compiled_workflows_count": 2,
+  "workflows": [
+    "lead_01_instant_60s_lead_qualifier_booking.json",
+    "lead_02_property_dossier_multichannel_distributor.json"
+  ],
+  "endpoints": {
+    "staff_admin_os_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\vanguard_realty\\index.html",
+    "client_portal_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\vanguard_realty\\client_portal.html",
+    "primary_webhook_url": "https://n8n.omnistu.com/webhook/vanguard_realty-intake",
+    "webhook_signature_secret": "sec_vanguard_realty_99"
+  },
+  "role_based_portals": {
+    "staff_admin": "index.html",
+    "client_customer": "client_portal.html"
+  },
+  "sla_tier": "4-Hour Response SLA with 24/7 Automated Dead-Letter Queue"
+}

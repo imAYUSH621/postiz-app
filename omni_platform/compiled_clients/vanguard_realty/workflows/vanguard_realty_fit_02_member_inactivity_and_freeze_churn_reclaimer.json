@@ -1,0 +1,134 @@
+{
+  "name": "[Vanguard Luxury Realty Group] Fitness - Member Inactivity Sentinel & Freeze Churn Reclaimer",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vanguard_realty-fitness-member-inactivity-scan",
+        "responseMode": "onReceived",
+        "options": {},
+        "authentication": "headerAuth",
+        "headerAuth": {
+          "name": "X-Omni-Signature",
+          "value": "Bearer sec_vanguard_realty_99"
+        }
+      },
+      "id": "node-fit-inactivity-webhook",
+      "name": "Member Inactivity Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const member = $input.first().json.body || {};\nconst memberName = member.member_name || 'Marcus Taylor';\nconst memberPhone = (member.member_phone || '15553029184').replace(/[^0-9]/g, '');\nconst memberEmail = member.member_email || 'marcus@taylordesign.com';\nconst membershipTier = member.membership_tier || 'Black Card Unlimited ($169/mo)';\nconst daysInactive = parseInt(member.days_inactive || 12, 10);\nconst preferredCoach = member.assigned_coach || 'Coach Leo';\n\nconst recoveryPassUrl = `https://auto.vanguardrealty.com/fitness/welcome-back?member=${encodeURIComponent(memberName)}`;\n\nconst whatsappMessage = `\ud83d\udcaa *Hey ${memberName}, ${preferredCoach} from OmniFit here!*\\n\\n` +\n  `We missed you on the gym floor this past week! Life gets crazy busy, but we want to make sure you stay on track with your strength and mobility goals.\\n\\n` +\n  `To make jumping back in completely friction-free, I've loaded a complimentary *Recovery Session Voucher* onto your account:\\n` +\n  `\u2022 1x HydroMassage / Sauna Recovery Session\\n` +\n  `\u2022 1x 15-Minute Movement & Form Reset with Me\\n\\n` +\n  `\ud83d\udc49 Tap here to book your quick session this week: ${recoveryPassUrl}\\n\\n` +\n  `Looking forward to seeing you crush it back in the studio!`;\n\nconst internalAlert = `\u26a0\ufe0f [MEMBER CHURN RISK INTERVENTION]\\nMember: ${memberName} (+${memberPhone})\\nTier: ${membershipTier}\\nDays Inactive: ${daysInactive} days\\nAssigned: ${preferredCoach}\\nStatus: WhatsApp coach check-in and recovery voucher dispatched.`;\n\nreturn [{\n  json: {\n    member_name: memberName,\n    member_phone: memberPhone,\n    member_email: memberEmail,\n    membership_tier: membershipTier,\n    days_inactive: daysInactive,\n    assigned_coach: preferredCoach,\n    recovery_pass_url: recoveryPassUrl,\n    whatsapp_text: whatsappMessage,\n    internal_alert: internalAlert\n  }\n}];"
+      },
+      "id": "node-fit-retention-agent",
+      "name": "Member Retention & Re-Engagement Agent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"+15125550199\",\n  \"text\": \"{{$json.internal_alert}}\"\n}"
+      },
+      "id": "node-fit-alert-coach-telegram",
+      "name": "Alert Assigned Coach (Telegram)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.resend.com/emails",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.RESEND_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"from\": \"coaches@vanguardrealty.com\",\n  \"to\": [\"{{$json.member_email}}\"],\n  \"subject\": \"We Miss You At OmniFit! Your Complimentary Recovery Pass\",\n  \"html\": \"<h3>OmniFit Community</h3><p>Dear {{$json.member_name}},</p><p>We have loaded a complimentary <b>HydroMassage & Movement Reset Voucher</b> to your membership.</p><p><a href='{{$json.recovery_pass_url}}' style='background:#10B981;color:#fff;padding:10px 18px;text-decoration:none;border-radius:6px;font-weight:bold;'>Claim Your Welcome Back Pass</a></p>\"\n}"
+      },
+      "id": "node-fit-dispatch-reclaim-email",
+      "name": "Dispatch Reclaim Email",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Member Inactivity Webhook": {
+      "main": [
+        [
+          {
+            "node": "Member Retention & Re-Engagement Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Member Retention & Re-Engagement Agent": {
+      "main": [
+        [
+          {
+            "node": "Alert Assigned Coach (Telegram)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Dispatch Reclaim Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "fitness_studios_gyms",
+    "mrr_tier": "starter_299",
+    "setup_time_mins": 10,
+    "roi_multiplier": "12.8x (Retains 22 active members/mo = $3,800/mo protected recurring dues)",
+    "core_pain_point": "Members ghost the gym for 10-14 days then cancel memberships",
+    "compiled_for_client": "vanguard_realty",
+    "compiled_at": "2026-10-17T17:24:50.536287Z"
+  }
+}

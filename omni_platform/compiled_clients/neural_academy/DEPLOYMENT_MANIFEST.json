@@ -1,0 +1,19 @@
+{
+  "client_id": "neural_academy",
+  "business_name": "Neural Mastermind Academy",
+  "industry": "edtech_coaching_academies",
+  "domain": "neuralacademy.io",
+  "generated_at": "2026-10-17T17:14:04.107494Z",
+  "mrr_tier": "growth_999",
+  "compiled_workflows_count": 2,
+  "workflows": [
+    "ed_01_student_onboarding_and_churn_dropoff_shield.json",
+    "ed_02_autonomous_assignment_scorecard_and_feedback_agent.json"
+  ],
+  "endpoints": {
+    "dashboard_local_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\neural_academy\\index.html",
+    "primary_webhook_url": "https://n8n.omnistu.com/webhook/neural_academy-intake",
+    "webhook_signature_secret": "whsec_neural_8829102"
+  },
+  "sla_tier": "4-Hour Response SLA with 24/7 Automated Dead-Letter Queue"
+}

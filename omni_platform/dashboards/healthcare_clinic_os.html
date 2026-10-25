@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Health OS — Clinical Practice Management Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tab-active { border-bottom: 2px solid #0284c7; color: #0369a1; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP APP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-600 to-cyan-500 flex items-center justify-center text-white shadow-md shadow-sky-500/20">
+          <i data-lucide="activity" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg">Aura Clinical Practice OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-200">Multi-Chair Network</span>
+          </div>
+          <p class="text-xs text-slate-500">Autonomous 2-Way Patient Scheduling & No-Show Shield</p>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+        <button onclick="switchTab('roster')" id="tab-roster" class="tab-active pb-4 pt-4 transition">Appointment Roster</button>
+        <button onclick="switchTab('intake-vault')" id="tab-intake-vault" class="pb-4 pt-4 hover:text-slate-900 transition">Patient Intake Vault</button>
+        <button onclick="switchTab('reputation-gate')" id="tab-reputation-gate" class="pb-4 pt-4 hover:text-slate-900 transition">5-Star Review Gatekeeper</button>
+        <button onclick="switchTab('chair-analytics')" id="tab-chair-analytics" class="pb-4 pt-4 hover:text-slate-900 transition">Chair Revenue Recapture</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-sky-500 animate-pulse"></span>
+          <span>Zero-App Patient Sync Live</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI STATS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Active Patient Appointments</span>
+          <i data-lucide="calendar" class="w-4 h-4 text-sky-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">184 Booked</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>96.8% 2-Way Confirmed</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>No-Show Rate</span>
+          <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-emerald-600">3.2%</div>
+        <p class="text-xs text-emerald-700 font-medium flex items-center space-x-1">
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+          <span>Down from 24.5% Industry Average</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Chair Revenue Recaptured</span>
+          <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">\$14,800 / mo</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+          <span>42 Open Slots Auto-Filled</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Google Review Rating</span>
+          <i data-lucide="star" class="w-4 h-4 text-amber-500"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900 flex items-center space-x-2">
+          <span>4.9 / 5.0</span>
+          <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+        </div>
+        <p class="text-xs text-slate-500 font-medium">318 Verified Patient Reviews</p>
+      </div>
+    </div>
+
+    <!-- MODULE 1: APPOINTMENT ROSTER & 2-WAY WHATSAPP SHIELD -->
+    <div id="view-roster" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- CLINIC SCHEDULE ROSTER -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                <i data-lucide="user-check" class="w-5 h-5 text-sky-600"></i>
+                <span>Today's Clinical Chair Schedule</span>
+              </h2>
+              <p class="text-xs text-slate-500">Patients confirmed interactively via 2-way WhatsApp with zero front-desk phone calls</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-lg bg-sky-50 text-sky-700 border border-sky-200">Chair 1, 2, 3 Active</span>
+          </div>
+
+          <div class="divide-y divide-slate-100">
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div class="flex items-center space-x-3">
+                <span class="font-bold text-xs text-slate-400 font-mono">09:00 AM</span>
+                <div>
+                  <p class="font-bold text-xs text-slate-900">Dr. Ananya Roy (Chair 1)</p>
+                  <p class="text-[11px] text-slate-500">Patient: Marcus Vance — Comprehensive Exam & Scaling</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Confirmed on WhatsApp</span>
+                <span class="text-[10px] text-slate-400">Intake Filed</span>
+              </div>
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div class="flex items-center space-x-3">
+                <span class="font-bold text-xs text-slate-400 font-mono">10:30 AM</span>
+                <div>
+                  <p class="font-bold text-xs text-slate-900">Dr. Siddharth Verma (Chair 2)</p>
+                  <p class="text-[11px] text-slate-500">Patient: Emily Watson — Clear Aligner Consultation</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Confirmed on WhatsApp</span>
+                <span class="text-[10px] text-emerald-600 font-semibold">Pre-Med Verified</span>
+              </div>
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div class="flex items-center space-x-3">
+                <span class="font-bold text-xs text-slate-400 font-mono">01:15 PM</span>
+                <div>
+                  <p class="font-bold text-xs text-slate-900">Dr. Ananya Roy (Chair 1)</p>
+                  <p class="text-[11px] text-slate-500">Patient: Carlos Mendez — Crown Prep & Digital Impression</p>
+                </div>
+              </div>
+              <div class="flex items-center space-x-2">
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">2h Reminder Queued</span>
+                <span class="text-[10px] text-slate-400">Sent at 11:15 AM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MOBILE PHONE PATIENT VIEW -->
+        <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="font-bold text-slate-900 text-sm">Patient WhatsApp Touchpoint</span>
+            <span class="text-[10px] bg-sky-50 text-sky-700 px-2 py-0.5 rounded font-mono font-bold">No App Needed</span>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-xl border-4 border-slate-800 space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 rounded-full bg-sky-600 flex items-center justify-center font-bold text-[10px]">AH</div>
+                <div>
+                  <p class="font-bold text-[11px]">Aura Dental Concierge</p>
+                  <p class="text-[9px] text-sky-400">Verified Medical Practice</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-400">Yesterday</span>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <div class="bg-slate-800 p-3 rounded-xl rounded-tl-none space-y-1.5 border border-slate-700/60">
+                <p class="font-semibold text-sky-300">🦷 Appointment Confirmation</p>
+                <p class="text-slate-300 text-[11px] leading-relaxed">
+                  Hi Marcus, Dr. Ananya is excited to see you tomorrow at <b>09:00 AM</b> for your scaling.
+                </p>
+                <p class="text-[10px] text-slate-400">Please tap a button below to lock your chair:</p>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                <button onclick="simulateConfirm()" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-white text-xs flex items-center justify-center space-x-2 shadow transition">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                  <span>✅ Confirm Appointment (1-Click)</span>
+                </button>
+                <button onclick="simulateReschedule()" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs text-center border border-slate-700 transition">
+                  <span>🔄 Reschedule to Next Week</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="patient-feedback" class="p-3 bg-slate-100 rounded-xl text-xs text-slate-600 border border-slate-200 text-center">
+            Tap a button above to test patient interaction.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODULE 2: REPUTATION & REVIEW GATEKEEPER -->
+    <div id="view-reputation-gate" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <i data-lucide="star" class="w-5 h-5 text-amber-500"></i>
+            <span>Selective 5-Star Reputation Gatekeeper</span>
+          </h2>
+          <p class="text-xs text-slate-500">Routes 5-star experiences to Google Maps while intercepting 1-3 star feedback for clinic director resolution</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 space-y-2">
+            <span class="text-xs font-bold text-emerald-800">5-Star Patients (Public Review Channel)</span>
+            <p class="text-xs text-emerald-700">92 patients gave 5 stars this month $\rightarrow$ redirected directly to Google Maps 1-click review link. Practice gained +48 new Google reviews.</p>
+          </div>
+          <div class="p-4 bg-amber-50 rounded-xl border border-amber-200 space-y-2">
+            <span class="text-xs font-bold text-amber-800">Critical Feedback Intercepted</span>
+            <p class="text-xs text-amber-700">3 patients reported parking/wait delays $\rightarrow$ routed privately to clinic manager WhatsApp with zero negative public reviews posted.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3: INTAKE VAULT -->
+    <div id="view-intake-vault" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Digital Patient Intake & Medical Questionnaire Vault</h2>
+          <p class="text-xs text-slate-500">Zero clipboard paper forms. Completed via mobile magic link before arrival.</p>
+        </div>
+        <p class="text-xs text-slate-600">All intake forms indexed with HIPAA-compliant tokenization and synced directly to practice EHR.</p>
+      </div>
+    </div>
+
+    <!-- MODULE 4: CHAIR REVENUE RECAPTURE -->
+    <div id="view-chair-analytics" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Chair Occupancy & Recaptured Margin Analytics</h2>
+          <p class="text-xs text-slate-500">Recaptured revenue from zero-second waitlist auto-fills when appointments reschedule.</p>
+        </div>
+        <div class="text-2xl font-black text-slate-900">\$14,800 Recaptured This Month (14.8x Net Retainer ROI)</div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['roster', 'reputation-gate', 'intake-vault', 'chair-analytics'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          view.classList.remove('hidden');
+          btn.className = "tab-active pb-4 pt-4 transition";
+        } else {
+          view.classList.add('hidden');
+          btn.className = "pb-4 pt-4 hover:text-slate-900 transition";
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function simulateConfirm() {
+      const out = document.getElementById('patient-feedback');
+      out.className = "p-3 bg-emerald-50 rounded-xl text-xs text-emerald-800 border border-emerald-200";
+      out.innerHTML = `<b>✅ Patient Confirmed in 1 Second!</b><br>Clinic EHR schedule locked. Front-desk saved 8 minutes of phone dialing.`;
+    }
+
+    function simulateReschedule() {
+      const out = document.getElementById('patient-feedback');
+      out.className = "p-3 bg-blue-50 rounded-xl text-xs text-blue-800 border border-blue-200";
+      out.innerHTML = `<b>🔄 Slot Released to Waitlist</b><br>WhatsApp bot dispatched next available opening to top waitlist patient in 12 seconds.`;
+    }
+  </script>
+</body>
+</html>

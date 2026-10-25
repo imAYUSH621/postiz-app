@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ExecutionResultContract",
+  "description": "Standardized output structure for all omni_platform execution engines complying with Global Rule 8",
+  "type": "object",
+  "required": ["success", "timestamp"],
+  "properties": {
+    "success": {
+      "type": "boolean"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "data": {
+      "type": ["object", "array", "null", "string", "number"]
+    },
+    "error": {
+      "type": "object",
+      "required": ["type", "message", "context"],
+      "properties": {
+        "type": { "type": "string" },
+        "message": { "type": "string" },
+        "context": { "type": "object" }
+      }
+    }
+  }
+}

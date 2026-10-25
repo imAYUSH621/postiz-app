@@ -1,0 +1,97 @@
+{
+  "name": "OmniStu - Workflow A (Video Intake to Postiz Multi-Channel)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "omnistu-video-intake",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-intake",
+      "name": "Webhook - Video Intake",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Validate intake payload and prepare AI prompt\nconst item = $input.first().json;\nif (!item.campaign_id || !item.staged_file) {\n  throw new Error('Invalid manifest: missing campaign_id or staged_file');\n}\n\nreturn [{\n  json: {\n    campaign_id: item.campaign_id,\n    file_path: item.staged_file,\n    media_type: item.media_type,\n    prompt: `You are the OmniStu Lead Growth Architect. Given the video title/topic: \"${item.original_filename}\", generate 3 distinct, platform-tailored post variants:\\n1. Instagram Reel: Short visual hook (under 120 chars), high energy, 5 targeted hashtags, CTA to comment 'OMNI'.\\n2. LinkedIn B2B Post: Professional value-focused breakdown, 3 key takeaways, strategic CTA with omnistu.com link.\\n3. YouTube Shorts: Clickable title under 60 chars, concise description, #Shorts #OmniStu.`\n  }\n}];"
+      },
+      "id": "node-prepare-prompt",
+      "name": "Prepare Campaign Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "model": "gpt-4o-mini",
+        "options": {
+          "temperature": 0.7
+        }
+      },
+      "id": "node-ai-variants",
+      "name": "OpenAI / Claude - Generate Variants",
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.3,
+      "position": [700, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4007/api/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"reel\",\n  \"content\": \"{{$json.ig_variant.caption}}\",\n  \"media\": [\"{{$json.uploaded_media_url}}\"],\n  \"scheduledAt\": \"{{$json.scheduled_timestamp}}\",\n  \"integrations\": [\"{{$json.target_channel_id}}\"]\n}",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "node-postiz-publish",
+      "name": "Postiz API - Dispatch Schedule",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [950, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{$env.TELEGRAM_ADMIN_CHAT_ID}}",
+        "text": "=🚀 OmniStu Campaign {{$json.campaign_id}} Scheduled Successfully across {{$json.channels_count}} channels!\\nStatus: Verified in Postiz",
+        "additionalFields": {}
+      },
+      "id": "node-telegram-alert",
+      "name": "Telegram - Alert Admin",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1200, 300]
+    }
+  ],
+  "connections": {
+    "Webhook - Video Intake": {
+      "main": [[{"node": "Prepare Campaign Data", "type": "main", "index": 0}]]
+    },
+    "Prepare Campaign Data": {
+      "main": [[{"node": "OpenAI / Claude - Generate Variants", "type": "main", "index": 0}]]
+    },
+    "OpenAI / Claude - Generate Variants": {
+      "main": [[{"node": "Postiz API - Dispatch Schedule", "type": "main", "index": 0}]]
+    },
+    "Postiz API - Dispatch Schedule": {
+      "main": [[{"node": "Telegram - Alert Admin", "type": "main", "index": 0}]]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+@echo off
+echo Launching Apex CA & Tax Partners LLP End-Client Portal...
+start client_portal.html

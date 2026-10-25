@@ -1,0 +1,2351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian Estates — Sales CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#0B1420;
+  --navy-900:#0F1B2D;
+  --navy-800:#16273D;
+  --navy-700:#1E3350;
+  --navy-600:#2A4566;
+  --ivory:#FAF7F2;
+  --ivory-dim:#F1ECE2;
+  --paper:#FFFFFF;
+  --line:#E7E1D4;
+  --line-soft:#EFEAE0;
+  --ink:#1B1B18;
+  --ink-dim:#5B5A52;
+  --ink-faint:#8B897E;
+  --blue:#2A5C8A;
+  --blue-dim:#EAF1F7;
+  --gold:#B8934D;
+  --gold-dim:#F6EEDD;
+  --green:#2F6B4F;
+  --green-dim:#E7F1EA;
+  --red:#B84A3E;
+  --red-dim:#F8EAE7;
+  --amber:#B07A2A;
+  --amber-dim:#F5EBD8;
+  --font-display:'Fraunces', serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:16px;
+  --shadow-card:0 1px 2px rgba(15,27,45,0.06), 0 1px 0 rgba(15,27,45,0.04);
+  --shadow-pop:0 12px 32px rgba(15,27,45,0.16), 0 2px 8px rgba(15,27,45,0.08);
+  --sidebar-w:248px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-font-smoothing:antialiased;}
+body{
+  font-family:var(--font-body);
+  background:var(--ivory);
+  color:var(--ink);
+  font-size:14px;
+  line-height:1.5;
+  overflow:hidden;
+  height:100vh;
+}
+::selection{background:var(--gold-dim);color:var(--ink);}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+}
+
+button{font-family:inherit;cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+a{color:inherit;text-decoration:none;}
+
+/* ============= APP SHELL ============= */
+.app{
+  display:grid;
+  grid-template-columns:var(--sidebar-w) 1fr;
+  height:100vh;
+  width:100vw;
+}
+
+/* ============= SIDEBAR ============= */
+.sidebar{
+  background:var(--navy-900);
+  color:#D7DEE8;
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  overflow-y:auto;
+}
+.brand{
+  padding:22px 20px 18px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.brand-mark{
+  width:34px;height:34px;
+  border-radius:8px;
+  background:linear-gradient(155deg,var(--gold) 0%, #8F6C33 100%);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.brand-mark svg{width:18px;height:18px;}
+.brand-text{display:flex;flex-direction:column;line-height:1.2;}
+.brand-name{font-family:var(--font-display);font-size:17px;font-weight:600;color:#fff;letter-spacing:0.2px;}
+.brand-sub{font-size:10px;color:#8FA0B8;text-transform:uppercase;letter-spacing:1px;margin-top:2px;}
+
+.nav-scroll{flex:1;padding:14px 12px;overflow-y:auto;}
+.nav-group{margin-bottom:18px;}
+.nav-group-label{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1.2px;
+  color:#5D7089;
+  padding:0 10px 8px;
+  font-weight:600;
+}
+.nav-item{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:9px 10px;
+  border-radius:8px;
+  color:#AFBECF;
+  font-size:13.5px;
+  font-weight:500;
+  cursor:pointer;
+  transition:background 0.15s ease, color 0.15s ease;
+  position:relative;
+  margin-bottom:2px;
+}
+.nav-item svg{width:17px;height:17px;flex-shrink:0;opacity:0.85;}
+.nav-item:hover{background:rgba(255,255,255,0.05);color:#fff;}
+.nav-item.active{background:var(--navy-700);color:#fff;}
+.nav-item.active svg{opacity:1;color:var(--gold);}
+.nav-item.active::before{
+  content:'';
+  position:absolute;left:-12px;top:50%;transform:translateY(-50%);
+  width:3px;height:18px;background:var(--gold);border-radius:0 3px 3px 0;
+}
+.nav-badge{
+  margin-left:auto;
+  font-size:10.5px;
+  font-weight:700;
+  background:var(--red);
+  color:#fff;
+  padding:1px 6px;
+  border-radius:10px;
+  font-family:var(--font-mono);
+}
+.nav-badge.hot{background:var(--red);}
+.nav-badge.neutral{background:rgba(255,255,255,0.12);color:#C6D0DD;}
+
+.sidebar-footer{
+  padding:14px 16px;
+  border-top:1px solid rgba(255,255,255,0.07);
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.user-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--blue);
+  display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:#fff;
+  flex-shrink:0;
+}
+.user-meta{display:flex;flex-direction:column;line-height:1.25;min-width:0;}
+.user-name{font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-role{font-size:10.5px;color:#7C8CA3;}
+
+/* ============= MAIN ============= */
+.main{
+  display:flex;
+  flex-direction:column;
+  height:100vh;
+  overflow:hidden;
+  background:var(--ivory);
+}
+
+.topbar{
+  height:64px;
+  flex-shrink:0;
+  background:var(--paper);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  padding:0 24px;
+  gap:16px;
+}
+.page-title-wrap{display:flex;flex-direction:column;justify-content:center;}
+.page-title{font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--ink);}
+.page-sub{font-size:11.5px;color:var(--ink-faint);margin-top:1px;}
+
+.topbar-search{
+  flex:1;
+  max-width:380px;
+  margin-left:24px;
+  position:relative;
+}
+.topbar-search input{
+  width:100%;
+  padding:8px 12px 8px 34px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:var(--ivory-dim);
+  font-size:13px;
+  color:var(--ink);
+  outline:none;
+  transition:border-color 0.15s ease, background 0.15s ease;
+}
+.topbar-search input:focus{border-color:var(--blue);background:var(--paper);}
+.topbar-search svg{
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  width:15px;height:15px;color:var(--ink-faint);pointer-events:none;
+}
+
+.topbar-actions{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.icon-btn{
+  width:36px;height:36px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-dim);
+  position:relative;
+  transition:background 0.15s ease, border-color 0.15s ease;
+}
+.icon-btn:hover{background:var(--ivory-dim);border-color:var(--ink-faint);}
+.icon-btn svg{width:17px;height:17px;}
+.icon-btn .dot{
+  position:absolute;top:6px;right:6px;
+  width:7px;height:7px;border-radius:50%;
+  background:var(--red);border:1.5px solid var(--paper);
+}
+.btn-primary{
+  display:flex;align-items:center;gap:7px;
+  background:var(--blue);
+  color:#fff;
+  border:none;
+  padding:9px 16px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  transition:background 0.15s ease;
+}
+.btn-primary:hover{background:#204869;}
+.btn-primary svg{width:15px;height:15px;}
+
+.content{
+  flex:1;
+  overflow-y:auto;
+  padding:24px;
+}
+
+/* ============= KPI CARDS ============= */
+.kpi-row{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));
+  gap:14px;
+  margin-bottom:22px;
+}
+.kpi-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  padding:18px 18px 16px;
+  box-shadow:var(--shadow-card);
+}
+.kpi-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.kpi-label{font-size:11.5px;color:var(--ink-faint);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;}
+.kpi-icon{width:28px;height:28px;border-radius:7px;display:flex;align-items:center;justify-content:center;}
+.kpi-icon svg{width:15px;height:15px;}
+.kpi-value{font-family:var(--font-display);font-size:28px;font-weight:600;color:var(--ink);line-height:1;}
+.kpi-delta{font-size:12px;margin-top:8px;display:flex;align-items:center;gap:4px;font-weight:600;}
+.kpi-delta.up{color:var(--green);}
+.kpi-delta.down{color:var(--red);}
+.kpi-delta svg{width:12px;height:12px;}
+
+/* ============= SECTION FRAME ============= */
+.section{display:none;}
+.section.active{display:block;}
+.panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-card);
+}
+.panel-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 18px;
+  border-bottom:1px solid var(--line-soft);
+}
+.panel-title{font-family:var(--font-display);font-size:16px;font-weight:600;}
+.panel-title-sub{font-size:11.5px;color:var(--ink-faint);margin-top:2px;}
+
+/* ============= FILTER BAR ============= */
+.filter-bar{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:16px;flex-wrap:wrap;
+}
+.chip-select{
+  padding:7px 12px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--paper);
+  font-size:12.5px;
+  font-weight:500;
+  color:var(--ink-dim);
+  outline:none;
+  cursor:pointer;
+}
+.chip-select:focus{border-color:var(--blue);}
+.tab-pills{display:flex;gap:4px;background:var(--ivory-dim);padding:4px;border-radius:10px;}
+.tab-pill{
+  padding:7px 14px;border-radius:7px;font-size:12.5px;font-weight:600;
+  color:var(--ink-dim);transition:background 0.15s ease, color 0.15s ease;
+}
+.tab-pill.active{background:var(--paper);color:var(--ink);box-shadow:var(--shadow-card);}
+
+/* ============= TABLE ============= */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;min-width:820px;}
+thead th{
+  text-align:left;
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:0.5px;
+  color:var(--ink-faint);
+  font-weight:700;
+  padding:11px 16px;
+  border-bottom:1px solid var(--line);
+  white-space:nowrap;
+  background:var(--ivory-dim);
+}
+thead th:first-child{padding-left:18px;}
+tbody td{
+  padding:12px 16px;
+  border-bottom:1px solid var(--line-soft);
+  font-size:13px;
+  vertical-align:middle;
+}
+tbody td:first-child{padding-left:18px;}
+tbody tr{transition:background 0.12s ease;cursor:pointer;}
+tbody tr:hover{background:var(--ivory-dim);}
+tbody tr:last-child td{border-bottom:none;}
+
+.cell-name{display:flex;align-items:center;gap:10px;}
+.avatar-sm{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11.5px;font-weight:700;color:#fff;flex-shrink:0;
+}
+.cell-name-text{display:flex;flex-direction:column;line-height:1.3;}
+.cell-name-main{font-weight:600;color:var(--ink);}
+.cell-name-sub{font-size:11.5px;color:var(--ink-faint);}
+
+.badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:20px;
+  font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.3px;
+}
+.badge-dot{width:6px;height:6px;border-radius:50%;}
+.badge.hot{background:var(--red-dim);color:var(--red);}
+.badge.hot .badge-dot{background:var(--red);}
+.badge.warm{background:var(--amber-dim);color:var(--amber);}
+.badge.warm .badge-dot{background:var(--amber);}
+.badge.cold{background:var(--blue-dim);color:var(--blue);}
+.badge.cold .badge-dot{background:var(--blue);}
+.badge.won{background:var(--green-dim);color:var(--green);}
+.badge.lost{background:var(--red-dim);color:var(--red);}
+.badge.neutral{background:var(--ivory-dim);color:var(--ink-dim);}
+
+.score-pill{
+  font-family:var(--font-mono);
+  font-weight:700;
+  font-size:12.5px;
+  padding:3px 8px;
+  border-radius:6px;
+  display:inline-block;
+  min-width:34px;
+  text-align:center;
+}
+.score-hot{background:var(--red-dim);color:var(--red);}
+.score-warm{background:var(--amber-dim);color:var(--amber);}
+.score-cold{background:var(--blue-dim);color:var(--blue);}
+
+.source-tag{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:12px;color:var(--ink-dim);font-weight:500;
+}
+.source-tag svg{width:13px;height:13px;}
+
+.row-actions{display:flex;gap:6px;justify-content:flex-end;}
+.row-action-btn{
+  width:28px;height:28px;border-radius:6px;
+  border:1px solid var(--line);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--ink-dim);
+  transition:background 0.15s ease;
+}
+.row-action-btn:hover{background:var(--ivory-dim);}
+.row-action-btn svg{width:14px;height:14px;}
+
+/* ============= KANBAN ============= */
+.kanban-wrap{
+  display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;
+  align-items:flex-start;
+}
+.kanban-col{
+  background:var(--ivory-dim);
+  border-radius:var(--radius-md);
+  min-width:270px;
+  max-width:270px;
+  flex-shrink:0;
+  display:flex;
+  flex-direction:column;
+  max-height:calc(100vh - 260px);
+}
+.kanban-col-head{
+  padding:13px 14px 11px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:2px solid var(--line);
+}
+.kanban-col-title{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;}
+.kanban-col-count{
+  font-family:var(--font-mono);
+  font-size:11px;font-weight:700;
+  background:var(--paper);
+  padding:2px 8px;border-radius:20px;
+  border:1px solid var(--line);
+}
+.kanban-col-total{font-size:11px;color:var(--ink-faint);padding:8px 14px 4px;font-family:var(--font-mono);}
+.kanban-cards{padding:10px;display:flex;flex-direction:column;gap:9px;overflow-y:auto;flex:1;}
+
+.deal-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  padding:12px 13px;
+  cursor:grab;
+  transition:box-shadow 0.15s ease, transform 0.1s ease;
+}
+.deal-card:hover{box-shadow:var(--shadow-pop);}
+.deal-card.dragging{opacity:0.4;}
+.deal-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:8px;}
+.deal-card-name{font-weight:600;font-size:13px;color:var(--ink);}
+.deal-card-value{font-family:var(--font-mono);font-weight:700;font-size:12.5px;color:var(--green);white-space:nowrap;}
+.deal-card-prop{font-size:12px;color:var(--ink-dim);margin-bottom:9px;line-height:1.4;}
+.deal-card-foot{display:flex;align-items:center;justify-content:space-between;}
+.deal-card-meta{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-faint);}
+.deal-card-meta svg{width:12px;height:12px;}
+.deal-card-move{display:flex;gap:3px;}
+.move-btn{
+  width:20px;height:20px;border-radius:4px;border:1px solid var(--line);
+  background:var(--ivory-dim);display:flex;align-items:center;justify-content:center;
+  color:var(--ink-faint);
+}
+.move-btn:hover{background:var(--blue-dim);color:var(--blue);}
+.move-btn svg{width:11px;height:11px;}
+.kanban-col-drop{background:var(--blue-dim);}
+.kanban-col-empty{
+  padding:24px 14px;text-align:center;font-size:12px;color:var(--ink-faint);
+}
+
+/* ============= CALL CENTER ============= */
+.call-layout{display:grid;grid-template-columns:1fr 380px;gap:16px;height:calc(100vh - 200px);}
+.call-list{overflow-y:auto;}
+.call-row{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 16px;
+  border-bottom:1px solid var(--line-soft);
+  cursor:pointer;
+  transition:background 0.12s ease;
+}
+.call-row:hover{background:var(--ivory-dim);}
+.call-row.selected{background:var(--blue-dim);}
+.call-row-icon{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.call-row-icon svg{width:17px;height:17px;}
+.call-row-body{flex:1;min-width:0;}
+.call-row-name{font-weight:600;font-size:13.5px;}
+.call-row-sub{font-size:11.5px;color:var(--ink-faint);margin-top:1px;}
+.call-row-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;}
+.call-row-time{font-size:11px;color:var(--ink-faint);font-family:var(--font-mono);}
+
+.call-detail-panel{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);
+  padding:20px;display:flex;flex-direction:column;overflow-y:auto;
+}
+.call-detail-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  height:100%;color:var(--ink-faint);text-align:center;gap:10px;
+}
+.call-detail-empty svg{width:40px;height:40px;opacity:0.4;}
+.call-detail-header{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line-soft);}
+.call-detail-avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:15px;}
+.call-detail-name{font-family:var(--font-display);font-size:16px;font-weight:600;}
+.call-detail-phone{font-size:12px;color:var(--ink-faint);font-family:var(--font-mono);}
+
+.player{
+  background:var(--navy-900);
+  border-radius:var(--radius-md);
+  padding:16px;
+  margin-bottom:18px;
+}
+.player-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.player-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--gold);border:none;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--navy-900);flex-shrink:0;
+}
+.player-btn svg{width:16px;height:16px;}
+.waveform{
+  flex:1;height:34px;display:flex;align-items:center;gap:2px;cursor:pointer;position:relative;
+}
+.wave-bar{
+  width:3px;background:rgba(255,255,255,0.25);border-radius:2px;flex-shrink:0;
+  transition:background 0.1s ease;
+}
+.wave-bar.played{background:var(--gold);}
+.player-times{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;color:#8FA0B8;}
+
+.transcript-block{margin-bottom:16px;}
+.transcript-label{font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:var(--ink-faint);font-weight:700;margin-bottom:8px;}
+.transcript-line{
+  display:flex;gap:8px;margin-bottom:10px;font-size:12.5px;line-height:1.5;
+}
+.transcript-speaker{font-weight:700;flex-shrink:0;width:70px;font-size:11.5px;}
+.transcript-speaker.agent{color:var(--blue);}
+.transcript-speaker.lead{color:var(--gold);}
+.transcript-text{color:var(--ink-dim);}
+
+.outcome-block{
+  background:var(--ivory-dim);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:14px;
+}
+.outcome-row{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;}
+.outcome-row-label{color:var(--ink-faint);}
+.outcome-row-value{font-weight:600;}
+
+/* ============= FORMS / MODALS ============= */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(15,20,32,0.45);
+  display:none;align-items:center;justify-content:center;z-index:200;
+  padding:20px;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--paper);border-radius:var(--radius-lg);
+  width:100%;max-width:520px;max-height:90vh;overflow-y:auto;
+  box-shadow:var(--shadow-pop);
+}
+.modal-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;border-bottom:1px solid var(--line-soft);
+}
+.modal-title{font-family:var(--font-display);font-size:17px;font-weight:600;}
+.modal-close{
+  width:30px;height:30px;border-radius:7px;border:none;background:var(--ivory-dim);
+  display:flex;align-items:center;justify-content:center;color:var(--ink-dim);
+}
+.modal-close svg{width:15px;height:15px;}
+.modal-body{padding:20px 22px;}
+.modal-foot{padding:16px 22px;border-top:1px solid var(--line-soft);display:flex;justify-content:flex-end;gap:10px;}
+
+.form-group{margin-bottom:14px;}
+.form-label{font-size:12.5px;font-weight:600;color:var(--ink-dim);margin-bottom:6px;display:block;}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:8px;
+  font-size:13px;color:var(--ink);outline:none;background:var(--paper);
+  transition:border-color 0.15s ease;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--blue);}
+.form-textarea{resize:vertical;min-height:70px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+
+.btn-secondary{
+  background:var(--paper);border:1px solid var(--line);color:var(--ink-dim);
+  padding:9px 16px;border-radius:8px;font-size:13px;font-weight:600;
+  transition:background 0.15s ease;
+}
+.btn-secondary:hover{background:var(--ivory-dim);}
+
+/* ============= PROPERTY GRID ============= */
+.property-grid{
+  display:grid;grid-template-columns:repeat(auto-fill, minmax(260px, 1fr));gap:16px;
+}
+.property-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);
+  overflow:hidden;box-shadow:var(--shadow-card);transition:box-shadow 0.15s ease;
+}
+.property-card:hover{box-shadow:var(--shadow-pop);}
+.property-image{
+  height:140px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+.property-image svg{width:44px;height:44px;opacity:0.35;}
+.property-status{
+  position:absolute;top:10px;left:10px;
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;
+  padding:3px 9px;border-radius:20px;color:#fff;
+}
+.property-body{padding:14px 15px 15px;}
+.property-price{font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--ink);}
+.property-title{font-size:12.5px;color:var(--ink-dim);margin-top:3px;margin-bottom:10px;}
+.property-specs{display:flex;gap:12px;font-size:11.5px;color:var(--ink-faint);border-top:1px solid var(--line-soft);padding-top:10px;}
+.property-spec{display:flex;align-items:center;gap:4px;}
+.property-spec svg{width:13px;height:13px;}
+
+/* ============= CALENDAR ============= */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius-md);overflow:hidden;}
+.cal-dow{background:var(--ivory-dim);padding:9px;text-align:center;font-size:11px;font-weight:700;color:var(--ink-faint);text-transform:uppercase;}
+.cal-day{background:var(--paper);min-height:96px;padding:7px;position:relative;}
+.cal-day.other-month{background:var(--ivory-dim);}
+.cal-day.today{background:var(--gold-dim);}
+.cal-day-num{font-size:12px;font-weight:600;color:var(--ink-dim);margin-bottom:5px;}
+.cal-day.today .cal-day-num{color:var(--amber);font-weight:800;}
+.cal-event{
+  font-size:10px;padding:2px 6px;border-radius:4px;margin-bottom:3px;
+  font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+
+/* ============= REACTIVATION ============= */
+.reactivation-note{
+  background:var(--gold-dim);border:1px solid #E3CE9E;border-radius:var(--radius-sm);
+  padding:12px 14px;margin-bottom:16px;display:flex;gap:10px;align-items:flex-start;
+  font-size:12.5px;color:#6B5528;
+}
+.reactivation-note svg{width:16px;height:16px;flex-shrink:0;margin-top:1px;color:var(--gold);}
+
+/* ============= SETTINGS ============= */
+.settings-grid{display:grid;grid-template-columns:220px 1fr;gap:0;min-height:520px;}
+.settings-nav{border-right:1px solid var(--line-soft);padding:14px 10px;}
+.settings-nav-item{
+  padding:9px 12px;border-radius:7px;font-size:13px;font-weight:500;color:var(--ink-dim);cursor:pointer;margin-bottom:2px;
+}
+.settings-nav-item:hover{background:var(--ivory-dim);}
+.settings-nav-item.active{background:var(--blue-dim);color:var(--blue);font-weight:700;}
+.settings-pane{padding:22px 26px;}
+.settings-pane-body{display:none;}
+.settings-pane-body.active{display:block;}
+.setting-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid var(--line-soft);
+}
+.setting-row:last-child{border-bottom:none;}
+.setting-row-label{font-size:13.5px;font-weight:600;}
+.setting-row-sub{font-size:12px;color:var(--ink-faint);margin-top:2px;}
+.toggle{
+  width:40px;height:23px;border-radius:20px;background:var(--line);
+  position:relative;transition:background 0.2s ease;flex-shrink:0;border:none;
+}
+.toggle.on{background:var(--green);}
+.toggle-knob{
+  width:17px;height:17px;border-radius:50%;background:#fff;
+  position:absolute;top:3px;left:3px;transition:left 0.2s ease;
+  box-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+.toggle.on .toggle-knob{left:20px;}
+
+/* ============= EMPTY STATE ============= */
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 20px;text-align:center;color:var(--ink-faint);
+}
+.empty-state svg{width:44px;height:44px;opacity:0.35;margin-bottom:12px;}
+.empty-state-title{font-weight:600;color:var(--ink-dim);margin-bottom:4px;font-size:14px;}
+.empty-state-sub{font-size:12.5px;max-width:280px;}
+
+/* ============= TOAST ============= */
+.toast-stack{position:fixed;bottom:20px;right:20px;z-index:300;display:flex;flex-direction:column;gap:8px;}
+.toast{
+  background:var(--navy-900);color:#fff;padding:12px 16px;border-radius:8px;
+  font-size:12.5px;font-weight:500;box-shadow:var(--shadow-pop);
+  display:flex;align-items:center;gap:9px;min-width:240px;
+  animation:toastIn 0.25s ease;
+}
+.toast svg{width:16px;height:16px;color:var(--green);flex-shrink:0;}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* ============= REPORTS ============= */
+.report-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.chart-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-md);padding:18px;box-shadow:var(--shadow-card);}
+.chart-canvas-wrap{position:relative;height:220px;overflow:hidden;}
+.funnel-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.funnel-label{width:110px;font-size:12px;color:var(--ink-dim);font-weight:600;flex-shrink:0;}
+.funnel-bar-track{flex:1;height:26px;background:var(--ivory-dim);border-radius:5px;overflow:hidden;}
+.funnel-bar-fill{height:100%;border-radius:5px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;}
+.funnel-bar-fill span{font-size:11px;font-weight:700;color:#fff;font-family:var(--font-mono);}
+
+/* scrollbar */
+::-webkit-scrollbar{width:8px;height:8px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:#D6CFBE;border-radius:4px;}
+.sidebar ::-webkit-scrollbar-thumb{background:#2A3E58;}
+.kanban-col ::-webkit-scrollbar-thumb{background:#D6CFBE;}
+
+/* focus visibility */
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible{
+  outline:2px solid var(--blue);outline-offset:2px;
+}
+
+/* responsive */
+@media (max-width: 1024px){
+  .call-layout{grid-template-columns:1fr;height:auto;}
+  .report-grid{grid-template-columns:1fr;}
+  .settings-grid{grid-template-columns:1fr;}
+}
+@media (max-width: 768px){
+  :root{--sidebar-w:0px;}
+  .sidebar{position:fixed;left:-260px;top:0;width:260px;z-index:150;transition:left 0.2s ease;}
+  .sidebar.open{left:0;}
+  .app{grid-template-columns:1fr;}
+  .mobile-menu-btn{display:flex !important;}
+}
+.mobile-menu-btn{display:none;}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Meridian Estates</span>
+        <span class="brand-sub">Sales CRM</span>
+      </div>
+    </div>
+
+    <nav class="nav-scroll">
+      <div class="nav-group">
+        <div class="nav-group-label">Overview</div>
+        <div class="nav-item active" data-target="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Sales</div>
+        <div class="nav-item" data-target="leads">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Leads</span>
+          <span class="nav-badge hot" id="leadsBadge">0</span>
+        </div>
+        <div class="nav-item" data-target="pipeline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Deal Pipeline</span>
+        </div>
+        <div class="nav-item" data-target="callcenter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Call Center</span>
+          <span class="nav-badge neutral" id="callsBadge">0</span>
+        </div>
+        <div class="nav-item" data-target="reactivation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L3 8"/></svg>
+          <span>Reactivation</span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Inventory</div>
+        <div class="nav-item" data-target="properties">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
+          <span>Properties</span>
+        </div>
+        <div class="nav-item" data-target="calendar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Calendar</span>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">Insights</div>
+        <div class="nav-item" data-target="reports">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+          <span>Reports</span>
+        </div>
+        <div class="nav-item" data-target="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </div>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-avatar">DD</div>
+      <div class="user-meta">
+        <span class="user-name">Dev Dabi</span>
+        <span class="user-role">Sales Admin</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <div class="topbar">
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="page-title-wrap">
+        <span class="page-title" id="pageTitle">Dashboard</span>
+        <span class="page-sub" id="pageSub">Overview of your sales pipeline</span>
+      </div>
+      <div class="topbar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="globalSearch" placeholder="Search leads, deals, properties...">
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="dot"></span>
+        </button>
+        <button class="btn-primary" id="addLeadBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Lead
+        </button>
+      </div>
+    </div>
+
+    <div class="content" id="content">
+      <!-- Sections injected via JS render functions -->
+      <section class="section active" id="section-dashboard"></section>
+      <section class="section" id="section-leads"></section>
+      <section class="section" id="section-pipeline"></section>
+      <section class="section" id="section-callcenter"></section>
+      <section class="section" id="section-reactivation"></section>
+      <section class="section" id="section-properties"></section>
+      <section class="section" id="section-calendar"></section>
+      <section class="section" id="section-reports"></section>
+      <section class="section" id="section-settings"></section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODALS ============ -->
+<div class="modal-overlay" id="leadModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title" id="leadModalTitle">Add New Lead</span>
+      <button class="modal-close" id="leadModalClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <input class="form-input" id="fFullName" placeholder="e.g. Ritika Sharma">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone</label>
+          <input class="form-input" id="fPhone" placeholder="+91 98xxxxxxx">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input class="form-input" id="fEmail" placeholder="name@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Source</label>
+          <select class="form-select" id="fSource">
+            <option>WhatsApp</option>
+            <option>Instagram</option>
+            <option>Website</option>
+            <option>Meta Ads</option>
+            <option>Manual</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Property interest</label>
+          <input class="form-input" id="fPropertyInterest" placeholder="e.g. 3BHK Apartment">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Budget</label>
+          <input class="form-input" id="fBudget" placeholder="e.g. 90L - 1.2Cr">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-textarea" id="fNotes" placeholder="Any additional context..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="leadModalCancel">Cancel</button>
+      <button class="btn-primary" id="leadModalSave">Save Lead</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="dealModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">Move Deal Stage</span>
+      <button class="modal-close" id="dealModalClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Deal</label>
+        <input class="form-input" id="dealName" disabled>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Move to stage</label>
+        <select class="form-select" id="dealNewStage">
+          <option value="new">New</option>
+          <option value="meeting">Meeting</option>
+          <option value="proposal">Proposal</option>
+          <option value="negotiation">Negotiation</option>
+          <option value="won">Won</option>
+          <option value="lost">Lost</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Deal value</label>
+        <input class="form-input" id="dealValue" placeholder="e.g. 95,00,000">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-textarea" id="dealNotes" placeholder="Reason / context for this move..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="dealModalCancel">Cancel</button>
+      <button class="btn-primary" id="dealModalSave">Update Stage</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="scheduleModalOverlay">
+  <div class="modal">
+    <div class="modal-head">
+      <span class="modal-title">Schedule Follow-up</span>
+      <button class="modal-close" id="scheduleModalClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Lead</label>
+        <input class="form-input" id="scheduleLeadName" disabled>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input class="form-input" type="date" id="scheduleDate">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time</label>
+          <input class="form-input" type="time" id="scheduleTime">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-textarea" id="scheduleNotes" placeholder="Purpose of follow-up..."></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-secondary" id="scheduleModalCancel">Cancel</button>
+      <button class="btn-primary" id="scheduleModalSave">Confirm Schedule</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack"></div>
+
+<script>
+// ============================================================================
+// MERIDIAN ESTATES CRM — Mock Data Layer + App Logic
+// Single-file vanilla JS. All state persisted to localStorage.
+// ============================================================================
+
+const STORAGE_KEY = 'meridian_crm_state_v1';
+
+const AVATAR_COLORS = ['#2A5C8A','#B8934D','#2F6B4F','#B84A3E','#6B4E9E','#1E7A8C','#8A5A2A'];
+function avatarColor(seed){
+  let h = 0;
+  for(let i=0;i<seed.length;i++) h = seed.charCodeAt(i) + ((h<<5)-h);
+  return AVATAR_COLORS[Math.abs(h) % AVATAR_COLORS.length];
+}
+function initials(name){
+  return name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+}
+function fmtMoney(n){
+  if(n===null||n===undefined||n==='') return '—';
+  const num = typeof n === 'string' ? parseFloat(n.replace(/[^0-9.]/g,'')) : n;
+  if(isNaN(num)) return n;
+  if(num >= 10000000) return '₹' + (num/10000000).toFixed(2) + ' Cr';
+  if(num >= 100000) return '₹' + (num/100000).toFixed(1) + ' L';
+  return '₹' + num.toLocaleString('en-IN');
+}
+function timeAgo(iso){
+  const diff = Date.now() - new Date(iso).getTime();
+  const mins = Math.floor(diff/60000);
+  if(mins < 60) return mins + 'm ago';
+  const hrs = Math.floor(mins/60);
+  if(hrs < 24) return hrs + 'h ago';
+  const days = Math.floor(hrs/24);
+  return days + 'd ago';
+}
+function fmtDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString('en-IN', {day:'2-digit', month:'short', year:'numeric'});
+}
+function fmtDuration(sec){
+  const m = Math.floor(sec/60), s = sec%60;
+  return m + ':' + String(s).padStart(2,'0');
+}
+function uid(prefix){
+  return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2,7).toUpperCase();
+}
+function daysAgoISO(days, hourOffset){
+  const d = new Date();
+  d.setDate(d.getDate() - days);
+  if(hourOffset) d.setHours(d.getHours() - hourOffset);
+  return d.toISOString();
+}
+function daysFromNowISO(days){
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.toISOString();
+}
+
+// ============================================================================
+// MOCK DATABASE SEED
+// ============================================================================
+
+const PROPERTY_TYPES = ['2BHK Apartment','3BHK Apartment','4BHK Villa','Studio Flat','Duplex Penthouse','Commercial Office Space','Farmhouse Plot','Row House'];
+const LOCATIONS = ['Bandra West','Andheri East','Koramangala','Whitefield','HSR Layout','Powai','Gurgaon Sector 54','Baner Pune','Indiranagar','Malviya Nagar'];
+const SOURCES = ['WhatsApp','Instagram','Website','Meta Ads','Manual'];
+const FIRST_NAMES = ['Ritika','Arjun','Priya','Karan','Ananya','Vikram','Sneha','Rohan','Meera','Aditya','Kavya','Nikhil','Ishita','Rahul','Divya','Suresh','Pooja','Manav','Tanvi','Aryan'];
+const LAST_NAMES = ['Sharma','Mehta','Kapoor','Reddy','Nair','Singh','Gupta','Iyer','Verma','Rao','Joshi','Malhotra','Bose','Chatterjee','Pillai'];
+
+function seedLeads(){
+  const leads = [];
+  const stageWeights = ['New','Qualified','Call Now','Call + Nurture','Nurture','Qualified - Meeting Pending','Callback Scheduled'];
+  for(let i=0;i<26;i++){
+    const fname = FIRST_NAMES[i % FIRST_NAMES.length];
+    const lname = LAST_NAMES[(i*3) % LAST_NAMES.length];
+    const name = fname + ' ' + lname;
+    const source = SOURCES[i % SOURCES.length];
+    const urgencyOpts = ['immediate','1-3 months','3-6 months','exploring'];
+    const urgency = urgencyOpts[i % urgencyOpts.length];
+    const intentOpts = ['buy','rent','sell','invest'];
+    const intent = intentOpts[i % intentOpts.length];
+    let score = 0;
+    const urgencyMap = {'immediate':40,'1-3 months':28,'3-6 months':15,'exploring':5};
+    const intentMap = {'buy':25,'invest':25,'sell':20,'rent':15};
+    const sourceMap = {'Manual':15,'WhatsApp':13,'Website':10,'Meta Ads':8,'Instagram':7};
+    score += urgencyMap[urgency];
+    score += intentMap[intent];
+    score += (i % 4 === 0) ? 5 : 20;
+    score += sourceMap[source];
+    score = Math.min(100, score);
+    let priority = 'COLD';
+    if(score >= 70) priority = 'HOT';
+    else if(score >= 40) priority = 'WARM';
+
+    leads.push({
+      id: uid('LEAD'),
+      dedupe_key: '9' + (800000000 + i*137).toString(),
+      full_name: name,
+      phone: '+91 9' + (800000000 + i*137).toString().slice(0,9),
+      email: fname.toLowerCase() + '.' + lname.toLowerCase() + '@gmail.com',
+      source: source,
+      property_interest: PROPERTY_TYPES[i % PROPERTY_TYPES.length],
+      location_preference: LOCATIONS[i % LOCATIONS.length],
+      budget_estimate: ['45L - 60L','60L - 90L','90L - 1.2Cr','1.2Cr - 1.8Cr','1.8Cr - 2.5Cr'][i % 5],
+      intent: intent,
+      urgency: urgency,
+      qualification_notes: 'Looking for ' + PROPERTY_TYPES[i % PROPERTY_TYPES.length].toLowerCase() + ' in ' + LOCATIONS[i % LOCATIONS.length] + ', prefers ready-to-move.',
+      score: score,
+      priority: priority,
+      stage: stageWeights[i % stageWeights.length],
+      status: 'Active',
+      created_at: daysAgoISO(Math.floor(i/2), i%12),
+      updated_at: daysAgoISO(Math.floor(i/3))
+    });
+  }
+  return leads;
+}
+
+function seedDeals(leads){
+  const stages = ['new','meeting','proposal','negotiation','won','lost'];
+  const deals = [];
+  // pick a subset of leads to be active deals across the pipeline
+  const dealLeads = leads.filter((l,i)=> i % 2 === 0).slice(0,16);
+  dealLeads.forEach((lead, i)=>{
+    const stage = stages[i % stages.length];
+    const valueBase = [4500000,6800000,9200000,15500000,22000000][i % 5];
+    deals.push({
+      id: uid('DEAL'),
+      lead_id: lead.id,
+      dedupe_key: lead.dedupe_key,
+      full_name: lead.full_name,
+      property_interest: lead.property_interest,
+      location_preference: lead.location_preference,
+      stage: stage,
+      deal_value: valueBase + (i*137000),
+      notes: stage === 'won' ? 'Client confirmed, token amount received.' : (stage === 'lost' ? 'Went with a competitor closer to office.' : ''),
+      updated_at: daysAgoISO(i % 10)
+    });
+  });
+  return deals;
+}
+
+function seedCalls(leads){
+  const calls = [];
+  const outcomes = ['interested','callback_later','not_interested'];
+  const hotWarmLeads = leads.filter(l=> l.priority !== 'COLD').slice(0,18);
+  hotWarmLeads.forEach((lead, i)=>{
+    const outcome = outcomes[i % outcomes.length];
+    const duration = 45 + (i * 23) % 240;
+    calls.push({
+      id: uid('CALL'),
+      lead_id: lead.id,
+      full_name: lead.full_name,
+      phone: lead.phone,
+      priority: lead.priority,
+      call_status: 'Completed',
+      outcome: outcome,
+      outcome_notes: outcome === 'interested'
+        ? 'Client keen on site visit this weekend. Confirmed budget range.'
+        : outcome === 'callback_later'
+          ? 'Currently traveling, asked to call back next week.'
+          : 'Already finalized another property. Not pursuing further.',
+      duration_sec: duration,
+      initiated_at: daysAgoISO(i % 7, i % 10),
+      transcript: buildTranscript(lead, outcome)
+    });
+  });
+  return calls;
+}
+
+function buildTranscript(lead, outcome){
+  const base = [
+    {speaker:'agent', text:'Hi ' + lead.full_name.split(' ')[0] + ', this is Meridian Estates calling regarding your enquiry for a ' + lead.property_interest.toLowerCase() + ' in ' + lead.location_preference + '. Is this a good time to talk?'},
+    {speaker:'lead', text:'Yes, go ahead.'},
+    {speaker:'agent', text:'Great. I see your budget range is around ' + lead.budget_estimate + '. Can you confirm if that still holds?'},
+  ];
+  if(outcome === 'interested'){
+    base.push({speaker:'lead', text:'Yes that works. I would like to see a couple of options this weekend if possible.'});
+    base.push({speaker:'agent', text:'Perfect, I will get our team to line up two site visits and share the details on WhatsApp shortly.'});
+    base.push({speaker:'lead', text:'Sounds good, thank you.'});
+  } else if(outcome === 'callback_later'){
+    base.push({speaker:'lead', text:'I am actually traveling right now, can we speak next week instead?'});
+    base.push({speaker:'agent', text:'Of course, I will schedule a callback for next week and follow up then.'});
+  } else {
+    base.push({speaker:'lead', text:'Actually we already finalized a property last week, sorry for the confusion.'});
+    base.push({speaker:'agent', text:'No problem at all, thanks for letting us know. Wishing you all the best with the move.'});
+  }
+  return base;
+}
+
+function seedProperties(){
+  const props = [];
+  const statuses = ['Available','Under Offer','Sold'];
+  for(let i=0;i<12;i++){
+    props.push({
+      id: uid('PROP'),
+      title: PROPERTY_TYPES[i % PROPERTY_TYPES.length] + ' — ' + LOCATIONS[i % LOCATIONS.length],
+      location: LOCATIONS[i % LOCATIONS.length],
+      price: [4500000,6800000,9200000,15500000,22000000,3200000][i % 6],
+      beds: [2,3,4,1,4,3][i % 6],
+      baths: [2,2,3,1,4,2][i % 6],
+      sqft: [980,1350,1820,540,2600,1420][i % 6],
+      status: statuses[i % statuses.length],
+      colorSeed: PROPERTY_TYPES[i % PROPERTY_TYPES.length]
+    });
+  }
+  return props;
+}
+
+function seedReactivation(leads){
+  const lostPool = leads.slice(20, 26);
+  return lostPool.map((l, i)=>({
+    id: uid('REACT'),
+    lead_id: l.id,
+    full_name: l.full_name,
+    dedupe_key: l.dedupe_key,
+    lost_reason: ['Budget mismatch at the time','Went with competitor','Put purchase on hold','Not ready to commit'][i % 4],
+    queued_at: daysAgoISO(95 + i*5),
+    reactivate_after: i < 3 ? daysAgoISO(2 - i) : daysFromNowISO(15 + i*4), // first 3 already eligible, rest upcoming
+    reactivated: 'No'
+  }));
+}
+
+function seedCalendar(){
+  const events = [];
+  const today = new Date();
+  const titles = ['Site visit — Bandra West','Callback: Karan Kapoor','Proposal review call','Site visit — Whitefield','Callback: Meera Nair','Negotiation call','Site visit — Koramangala'];
+  const colors = ['blue','gold','green'];
+  for(let i=0;i<9;i++){
+    const d = new Date(today);
+    d.setDate(today.getDate() + (i - 2) * 2 + (i % 3));
+    events.push({
+      id: uid('EVT'),
+      title: titles[i % titles.length],
+      date: d.toISOString().slice(0,10),
+      colorTag: colors[i % colors.length]
+    });
+  }
+  return events;
+}
+
+function defaultState(){
+  const leads = seedLeads();
+  return {
+    leads: leads,
+    deals: seedDeals(leads),
+    calls: seedCalls(leads),
+    properties: seedProperties(),
+    reactivation: seedReactivation(leads),
+    calendarEvents: seedCalendar(),
+    settings: {
+      hotAlerts: true,
+      autoCall: true,
+      nurtureDrip: true,
+      spamFilter: true,
+      dailyDigest: false
+    }
+  };
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && parsed.leads && parsed.leads.length) return parsed;
+    }
+  }catch(e){ /* fall through to seed */ }
+  const fresh = defaultState();
+  saveState(fresh);
+  return fresh;
+}
+function saveState(s){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+}
+
+let STATE = loadState();
+let currentCallId = null;
+let currentDealId = null;
+let currentScheduleLeadId = null;
+let audioPlaying = false;
+let audioTimer = null;
+let audioProgress = 0;
+
+// ============================================================================
+// ICONS (inline SVG strings, reused across renders)
+// ============================================================================
+const ICONS = {
+  whatsapp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',
+  instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>',
+  website: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  metaads: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>',
+  manual: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  bed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/></svg>',
+  bath: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1 2.6L7 8"/><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M4 21h16"/></svg>',
+  area: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v6M3 3h6M21 21v-6M21 21h-6"/><path d="M3 21h6v-6H3zM15 3h6v6h-6z" opacity="0"/></svg>',
+  building: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="1"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  play: '<svg viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+  pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+  edit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg>',
+  calendarPlus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v6M9 17h6"/></svg>',
+  micRec: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
+  inbox: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>',
+  trend: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>',
+  trendDown: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>',
+  target: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  money: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
+  fire: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+};
+function sourceIcon(source){
+  const map = {WhatsApp:'whatsapp', Instagram:'instagram', Website:'website', 'Meta Ads':'metaads', Manual:'manual'};
+  return ICONS[map[source] || 'manual'];
+}
+
+function toast(msg){
+  const stack = document.getElementById('toastStack');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.innerHTML = ICONS.check + '<span>' + msg + '</span>';
+  stack.appendChild(el);
+  setTimeout(()=>{ el.style.opacity='0'; el.style.transform='translateY(6px)'; el.style.transition='all 0.2s ease'; setTimeout(()=>el.remove(), 220); }, 2400);
+}
+
+// ============================================================================
+// NAVIGATION
+// ============================================================================
+const PAGE_META = {
+  dashboard: {title:'Dashboard', sub:'Overview of your sales pipeline'},
+  leads: {title:'Leads', sub:'All leads across every source, scored and prioritized'},
+  pipeline: {title:'Deal Pipeline', sub:'Meeting → Proposal → Negotiation → Won / Lost'},
+  callcenter: {title:'Call Center', sub:'Voice agent call log and recordings'},
+  reactivation: {title:'Reactivation Queue', sub:'Lost leads eligible for re-engagement'},
+  properties: {title:'Properties', sub:'Current inventory across all locations'},
+  calendar: {title:'Calendar', sub:'Site visits, callbacks and meetings'},
+  reports: {title:'Reports', sub:'Pipeline performance and conversion metrics'},
+  settings: {title:'Settings', sub:'Automation rules and notification preferences'},
+};
+
+function navigateTo(target){
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.target === target));
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active', s.id === 'section-' + target));
+  document.getElementById('pageTitle').textContent = PAGE_META[target].title;
+  document.getElementById('pageSub').textContent = PAGE_META[target].sub;
+  renderSection(target);
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('content').scrollTop = 0;
+}
+
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.addEventListener('click', ()=> navigateTo(item.dataset.target));
+});
+document.getElementById('mobileMenuBtn').addEventListener('click', ()=>{
+  document.getElementById('sidebar').classList.toggle('open');
+});
+
+// ============================================================================
+// RENDER ROUTER
+// ============================================================================
+function renderSection(target){
+  if(target === 'dashboard') renderDashboard();
+  else if(target === 'leads') renderLeads();
+  else if(target === 'pipeline') renderPipeline();
+  else if(target === 'callcenter') renderCallCenter();
+  else if(target === 'reactivation') renderReactivation();
+  else if(target === 'properties') renderProperties();
+  else if(target === 'calendar') renderCalendar();
+  else if(target === 'reports') renderReports();
+  else if(target === 'settings') renderSettings();
+  updateBadges();
+}
+
+function updateBadges(){
+  const hotCount = STATE.leads.filter(l=>l.priority==='HOT' && l.status==='Active').length;
+  document.getElementById('leadsBadge').textContent = hotCount;
+  document.getElementById('leadsBadge').style.display = hotCount ? 'inline-flex' : 'none';
+  const todayCalls = STATE.calls.filter(c=>{
+    const d = new Date(c.initiated_at);
+    const now = new Date();
+    return d.toDateString() === now.toDateString();
+  }).length;
+  document.getElementById('callsBadge').textContent = STATE.calls.length;
+}
+
+// ============================================================================
+// DASHBOARD
+// ============================================================================
+function renderDashboard(){
+  const el = document.getElementById('section-dashboard');
+  const leads = STATE.leads;
+  const deals = STATE.deals;
+  const calls = STATE.calls;
+
+  const totalLeads = leads.length;
+  const hotLeads = leads.filter(l=>l.priority==='HOT').length;
+  const activeDealsValue = deals.filter(d=> d.stage!=='won' && d.stage!=='lost').reduce((s,d)=>s+d.deal_value,0);
+  const wonDeals = deals.filter(d=>d.stage==='won');
+  const wonValue = wonDeals.reduce((s,d)=>s+d.deal_value,0);
+  const interestedCalls = calls.filter(c=>c.outcome==='interested').length;
+  const conversionRate = calls.length ? Math.round((interestedCalls/calls.length)*100) : 0;
+
+  el.innerHTML = `
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Leads</span>
+          <div class="kpi-icon" style="background:var(--blue-dim);color:var(--blue)">${ICONS.inbox}</div>
+        </div>
+        <div class="kpi-value">${totalLeads}</div>
+        <div class="kpi-delta up">${ICONS.trend} 12% vs last week</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Hot Leads</span>
+          <div class="kpi-icon" style="background:var(--red-dim);color:var(--red)">${ICONS.fire}</div>
+        </div>
+        <div class="kpi-value">${hotLeads}</div>
+        <div class="kpi-delta up">${ICONS.trend} 4 new today</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Active Pipeline Value</span>
+          <div class="kpi-icon" style="background:var(--gold-dim);color:var(--gold)">${ICONS.money}</div>
+        </div>
+        <div class="kpi-value">${fmtMoney(activeDealsValue)}</div>
+        <div class="kpi-delta up">${ICONS.trend} across ${deals.filter(d=>d.stage!=='won'&&d.stage!=='lost').length} deals</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Won This Month</span>
+          <div class="kpi-icon" style="background:var(--green-dim);color:var(--green)">${ICONS.target}</div>
+        </div>
+        <div class="kpi-value">${fmtMoney(wonValue)}</div>
+        <div class="kpi-delta up">${ICONS.trend} ${wonDeals.length} deals closed</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Call Conversion</span>
+          <div class="kpi-icon" style="background:var(--blue-dim);color:var(--blue)">${ICONS.phone}</div>
+        </div>
+        <div class="kpi-value">${conversionRate}%</div>
+        <div class="kpi-delta ${conversionRate>=30?'up':'down'}">${conversionRate>=30?ICONS.trend:ICONS.trendDown} ${calls.length} calls made</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start;">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Recent Leads</div>
+            <div class="panel-title-sub">Latest activity across all sources</div>
+          </div>
+          <button class="btn-secondary" onclick="navigateTo('leads')">View all</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Lead</th><th>Source</th><th>Score</th><th>Stage</th><th>Received</th></tr></thead>
+            <tbody>
+              ${leads.slice().sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)).slice(0,6).map(l=>`
+                <tr onclick="navigateTo('leads')">
+                  <td>
+                    <div class="cell-name">
+                      <div class="avatar-sm" style="background:${avatarColor(l.full_name)}">${initials(l.full_name)}</div>
+                      <div class="cell-name-text"><span class="cell-name-main">${l.full_name}</span><span class="cell-name-sub">${l.property_interest}</span></div>
+                    </div>
+                  </td>
+                  <td><span class="source-tag">${sourceIcon(l.source)}${l.source}</span></td>
+                  <td><span class="score-pill score-${l.priority.toLowerCase()}">${l.score}</span></td>
+                  <td><span class="badge neutral"><span class="badge-dot" style="background:var(--ink-faint)"></span>${l.stage}</span></td>
+                  <td style="color:var(--ink-faint);font-size:12px">${timeAgo(l.created_at)}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel" style="padding:18px;">
+        <div class="panel-title" style="margin-bottom:14px;">Lead Sources</div>
+        ${SOURCES.map(s=>{
+          const count = leads.filter(l=>l.source===s).length;
+          const pct = totalLeads ? Math.round((count/totalLeads)*100) : 0;
+          const colorMap = {WhatsApp:'#2F6B4F',Instagram:'#B84A3E',Website:'#2A5C8A','Meta Ads':'#B8934D',Manual:'#6B4E9E'};
+          return `
+          <div class="funnel-row">
+            <span class="funnel-label" style="display:flex;align-items:center;gap:6px;width:90px">${sourceIcon(s)}${s}</span>
+            <div class="funnel-bar-track">
+              <div class="funnel-bar-fill" style="width:${Math.max(pct,8)}%;background:${colorMap[s]}"><span>${count}</span></div>
+            </div>
+          </div>`;
+        }).join('')}
+
+        <div class="panel-title" style="margin:20px 0 12px;">Today's Callbacks</div>
+        ${STATE.calendarEvents.filter(e=> e.date === new Date().toISOString().slice(0,10)).slice(0,3).map(e=>`
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:12.5px;">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--${e.colorTag==='gold'?'gold':e.colorTag==='green'?'green':'blue'});flex-shrink:0;"></span>
+            <span>${e.title}</span>
+          </div>
+        `).join('') || '<div style="font-size:12.5px;color:var(--ink-faint);padding:8px 0;">No callbacks scheduled today.</div>'}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// LEADS
+// ============================================================================
+let leadFilterPriority = 'all';
+let leadFilterSource = 'all';
+let leadSearchTerm = '';
+
+function renderLeads(){
+  const el = document.getElementById('section-leads');
+  el.innerHTML = `
+    <div class="filter-bar">
+      <div class="tab-pills" id="priorityPills">
+        <div class="tab-pill ${leadFilterPriority==='all'?'active':''}" data-p="all">All</div>
+        <div class="tab-pill ${leadFilterPriority==='HOT'?'active':''}" data-p="HOT">Hot</div>
+        <div class="tab-pill ${leadFilterPriority==='WARM'?'active':''}" data-p="WARM">Warm</div>
+        <div class="tab-pill ${leadFilterPriority==='COLD'?'active':''}" data-p="COLD">Cold</div>
+      </div>
+      <select class="chip-select" id="sourceFilter">
+        <option value="all">All sources</option>
+        ${SOURCES.map(s=>`<option value="${s}" ${leadFilterSource===s?'selected':''}>${s}</option>`).join('')}
+      </select>
+      <span style="margin-left:auto;font-size:12px;color:var(--ink-faint)" id="leadCountLabel"></span>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Lead</th><th>Source</th><th>Property Interest</th><th>Budget</th><th>Score</th><th>Priority</th><th>Stage</th><th>Received</th><th style="text-align:right">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="leadsTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('#priorityPills .tab-pill').forEach(p=>{
+    p.addEventListener('click', ()=>{ leadFilterPriority = p.dataset.p; renderLeads(); });
+  });
+  document.getElementById('sourceFilter').addEventListener('change', (e)=>{
+    leadFilterSource = e.target.value; renderLeadsTable();
+  });
+
+  renderLeadsTable();
+}
+
+function renderLeadsTable(){
+  const tbody = document.getElementById('leadsTableBody');
+  let filtered = STATE.leads.slice();
+  if(leadFilterPriority !== 'all') filtered = filtered.filter(l=>l.priority===leadFilterPriority);
+  if(leadFilterSource !== 'all') filtered = filtered.filter(l=>l.source===leadFilterSource);
+  filtered.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+
+  document.getElementById('leadCountLabel').textContent = filtered.length + ' leads';
+
+  if(!filtered.length){
+    tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">${ICONS.inbox}<div class="empty-state-title">No leads match this filter</div><div class="empty-state-sub">Try a different priority or source combination.</div></div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(l=>`
+    <tr>
+      <td>
+        <div class="cell-name">
+          <div class="avatar-sm" style="background:${avatarColor(l.full_name)}">${initials(l.full_name)}</div>
+          <div class="cell-name-text"><span class="cell-name-main">${l.full_name}</span><span class="cell-name-sub">${l.phone}</span></div>
+        </div>
+      </td>
+      <td><span class="source-tag">${sourceIcon(l.source)}${l.source}</span></td>
+      <td>${l.property_interest}<div style="font-size:11px;color:var(--ink-faint)">${l.location_preference}</div></td>
+      <td>${l.budget_estimate}</td>
+      <td><span class="score-pill score-${l.priority.toLowerCase()}">${l.score}</span></td>
+      <td><span class="badge ${l.priority.toLowerCase()}"><span class="badge-dot"></span>${l.priority}</span></td>
+      <td><span class="badge neutral"><span class="badge-dot" style="background:var(--ink-faint)"></span>${l.stage}</span></td>
+      <td style="color:var(--ink-faint);font-size:12px">${timeAgo(l.created_at)}</td>
+      <td>
+        <div class="row-actions">
+          <button class="row-action-btn" title="View details" onclick="event.stopPropagation();viewLeadDetail('${l.id}')">${ICONS.eye}</button>
+          <button class="row-action-btn" title="Schedule follow-up" onclick="event.stopPropagation();openScheduleModal('${l.id}')">${ICONS.calendarPlus}</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function viewLeadDetail(leadId){
+  const lead = STATE.leads.find(l=>l.id===leadId);
+  if(!lead) return;
+  toast(lead.full_name + ' — ' + lead.qualification_notes);
+}
+
+// ============================================================================
+// DEAL PIPELINE (KANBAN)
+// ============================================================================
+const STAGE_ORDER = ['new','meeting','proposal','negotiation','won','lost'];
+const STAGE_LABELS = {new:'New', meeting:'Meeting', proposal:'Proposal', negotiation:'Negotiation', won:'Won', lost:'Lost'};
+const STAGE_COLORS = {new:'#2A5C8A', meeting:'#B8934D', proposal:'#8A5A2A', negotiation:'#B07A2A', won:'#2F6B4F', lost:'#B84A3E'};
+let draggedDealId = null;
+
+function renderPipeline(){
+  const el = document.getElementById('section-pipeline');
+  el.innerHTML = `<div class="kanban-wrap" id="kanbanWrap"></div>`;
+  renderKanbanColumns();
+}
+
+function renderKanbanColumns(){
+  const wrap = document.getElementById('kanbanWrap');
+  wrap.innerHTML = STAGE_ORDER.map(stage=>{
+    const dealsInStage = STATE.deals.filter(d=>d.stage===stage);
+    const totalValue = dealsInStage.reduce((s,d)=>s+d.deal_value,0);
+    return `
+    <div class="kanban-col" data-stage="${stage}">
+      <div class="kanban-col-head" style="border-bottom-color:${STAGE_COLORS[stage]}">
+        <span class="kanban-col-title">${STAGE_LABELS[stage]}</span>
+        <span class="kanban-col-count">${dealsInStage.length}</span>
+      </div>
+      <div class="kanban-col-total">${fmtMoney(totalValue)} total</div>
+      <div class="kanban-cards" data-stage="${stage}">
+        ${dealsInStage.length ? dealsInStage.map(d=>dealCardHTML(d)).join('') : `<div class="kanban-col-empty">No deals here</div>`}
+      </div>
+    </div>`;
+  }).join('');
+
+  // drag and drop wiring
+  wrap.querySelectorAll('.deal-card').forEach(card=>{
+    card.addEventListener('dragstart', (e)=>{
+      draggedDealId = card.dataset.dealId;
+      card.classList.add('dragging');
+    });
+    card.addEventListener('dragend', ()=>{
+      card.classList.remove('dragging');
+      wrap.querySelectorAll('.kanban-cards').forEach(c=>c.classList.remove('kanban-col-drop'));
+    });
+  });
+  wrap.querySelectorAll('.kanban-cards').forEach(col=>{
+    col.addEventListener('dragover', (e)=>{ e.preventDefault(); col.classList.add('kanban-col-drop'); });
+    col.addEventListener('dragleave', ()=> col.classList.remove('kanban-col-drop'));
+    col.addEventListener('drop', (e)=>{
+      e.preventDefault();
+      col.classList.remove('kanban-col-drop');
+      if(draggedDealId){
+        moveDealToStage(draggedDealId, col.dataset.stage);
+        draggedDealId = null;
+      }
+    });
+  });
+}
+
+function dealCardHTML(d){
+  return `
+  <div class="deal-card" draggable="true" data-deal-id="${d.id}">
+    <div class="deal-card-top">
+      <span class="deal-card-name">${d.full_name}</span>
+      <span class="deal-card-value">${fmtMoney(d.deal_value)}</span>
+    </div>
+    <div class="deal-card-prop">${d.property_interest} · ${d.location_preference}</div>
+    <div class="deal-card-foot">
+      <span class="deal-card-meta">${ICONS.clock}${timeAgo(d.updated_at)}</span>
+      <div class="deal-card-move">
+        <button class="move-btn" title="Move backward" onclick="event.stopPropagation();shiftDealStage('${d.id}',-1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="move-btn" title="Move forward" onclick="event.stopPropagation();shiftDealStage('${d.id}',1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <button class="move-btn" title="Open details" onclick="event.stopPropagation();openDealModal('${d.id}')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function shiftDealStage(dealId, direction){
+  const deal = STATE.deals.find(d=>d.id===dealId);
+  if(!deal) return;
+  const idx = STAGE_ORDER.indexOf(deal.stage);
+  const newIdx = Math.min(STAGE_ORDER.length-1, Math.max(0, idx+direction));
+  if(newIdx === idx) return;
+  moveDealToStage(dealId, STAGE_ORDER[newIdx]);
+}
+
+function moveDealToStage(dealId, newStage){
+  const deal = STATE.deals.find(d=>d.id===dealId);
+  if(!deal) return;
+  const oldStage = deal.stage;
+  if(oldStage === newStage) return;
+  deal.stage = newStage;
+  deal.updated_at = new Date().toISOString();
+
+  // sync lead stage/status
+  const lead = STATE.leads.find(l=>l.id===deal.lead_id);
+  if(lead){
+    if(newStage === 'won'){ lead.status = 'Won'; lead.stage = 'Won'; }
+    else if(newStage === 'lost'){
+      lead.status = 'Lost'; lead.stage = 'Lost';
+      // queue for reactivation
+      if(!STATE.reactivation.find(r=>r.lead_id===lead.id)){
+        STATE.reactivation.push({
+          id: uid('REACT'), lead_id: lead.id, full_name: lead.full_name, dedupe_key: lead.dedupe_key,
+          lost_reason: deal.notes || 'Deal marked lost', queued_at: new Date().toISOString(),
+          reactivate_after: daysFromNowISO(90), reactivated: 'No'
+        });
+      }
+    } else {
+      lead.stage = STAGE_LABELS[newStage];
+    }
+  }
+
+  saveState(STATE);
+  renderKanbanColumns();
+  toast(deal.full_name + ' moved to ' + STAGE_LABELS[newStage]);
+  if(newStage === 'won'){ toast('Onboarding email queued for ' + deal.full_name); }
+  if(newStage === 'lost'){ toast(deal.full_name + ' added to 90-day reactivation queue'); }
+}
+
+function openDealModal(dealId){
+  const deal = STATE.deals.find(d=>d.id===dealId);
+  if(!deal) return;
+  currentDealId = dealId;
+  document.getElementById('dealName').value = deal.full_name + ' — ' + deal.property_interest;
+  document.getElementById('dealNewStage').value = deal.stage;
+  document.getElementById('dealValue').value = deal.deal_value;
+  document.getElementById('dealNotes').value = deal.notes || '';
+  document.getElementById('dealModalOverlay').classList.add('open');
+}
+document.getElementById('dealModalClose').addEventListener('click', closeDealModal);
+document.getElementById('dealModalCancel').addEventListener('click', closeDealModal);
+function closeDealModal(){ document.getElementById('dealModalOverlay').classList.remove('open'); currentDealId = null; }
+document.getElementById('dealModalSave').addEventListener('click', ()=>{
+  if(!currentDealId) return;
+  const deal = STATE.deals.find(d=>d.id===currentDealId);
+  const newStage = document.getElementById('dealNewStage').value;
+  const newValue = parseFloat(document.getElementById('dealValue').value) || deal.deal_value;
+  deal.notes = document.getElementById('dealNotes').value;
+  deal.deal_value = newValue;
+  moveDealToStage(currentDealId, newStage);
+  closeDealModal();
+});
+
+// ============================================================================
+// CALL CENTER
+// ============================================================================
+function renderCallCenter(){
+  const el = document.getElementById('section-callcenter');
+  el.innerHTML = `
+    <div class="call-layout">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">Voice Agent Call Log</div>
+            <div class="panel-title-sub">${STATE.calls.length} outbound calls</div>
+          </div>
+          <select class="chip-select" id="callOutcomeFilter">
+            <option value="all">All outcomes</option>
+            <option value="interested">Interested</option>
+            <option value="callback_later">Callback later</option>
+            <option value="not_interested">Not interested</option>
+          </select>
+        </div>
+        <div class="call-list" id="callList"></div>
+      </div>
+      <div class="call-detail-panel" id="callDetailPanel"></div>
+    </div>
+  `;
+  document.getElementById('callOutcomeFilter').addEventListener('change', renderCallList);
+  renderCallList();
+  renderCallDetail(null);
+}
+
+function outcomeMeta(outcome){
+  if(outcome==='interested') return {label:'Interested', color:'var(--green)', bg:'var(--green-dim)'};
+  if(outcome==='callback_later') return {label:'Callback Later', color:'var(--amber)', bg:'var(--amber-dim)'};
+  return {label:'Not Interested', color:'var(--red)', bg:'var(--red-dim)'};
+}
+
+function renderCallList(){
+  const filter = document.getElementById('callOutcomeFilter') ? document.getElementById('callOutcomeFilter').value : 'all';
+  const list = document.getElementById('callList');
+  let calls = STATE.calls.slice().sort((a,b)=>new Date(b.initiated_at)-new Date(a.initiated_at));
+  if(filter !== 'all') calls = calls.filter(c=>c.outcome===filter);
+
+  if(!calls.length){
+    list.innerHTML = `<div class="empty-state">${ICONS.micRec}<div class="empty-state-title">No calls found</div><div class="empty-state-sub">Try a different outcome filter.</div></div>`;
+    return;
+  }
+
+  list.innerHTML = calls.map(c=>{
+    const om = outcomeMeta(c.outcome);
+    return `
+    <div class="call-row ${currentCallId===c.id?'selected':''}" onclick="selectCall('${c.id}')">
+      <div class="call-row-icon" style="background:${avatarColor(c.full_name)}22;color:${avatarColor(c.full_name)}">${ICONS.phone}</div>
+      <div class="call-row-body">
+        <div class="call-row-name">${c.full_name}</div>
+        <div class="call-row-sub">${c.priority} lead · ${fmtDuration(c.duration_sec)}</div>
+      </div>
+      <div class="call-row-meta">
+        <span class="badge" style="background:${om.bg};color:${om.color}"><span class="badge-dot" style="background:${om.color}"></span>${om.label}</span>
+        <span class="call-row-time">${timeAgo(c.initiated_at)}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function selectCall(callId){
+  currentCallId = callId;
+  audioPlaying = false;
+  audioProgress = 0;
+  clearInterval(audioTimer);
+  renderCallList();
+  renderCallDetail(callId);
+}
+
+function renderCallDetail(callId){
+  const panel = document.getElementById('callDetailPanel');
+  if(!callId){
+    panel.innerHTML = `<div class="call-detail-empty">${ICONS.micRec}<div>Select a call to view the recording and transcript</div></div>`;
+    return;
+  }
+  const c = STATE.calls.find(x=>x.id===callId);
+  if(!c) return;
+  const om = outcomeMeta(c.outcome);
+
+  // deterministic waveform pattern seeded by call id
+  const bars = 46;
+  let seed = 0;
+  for(let i=0;i<c.id.length;i++) seed += c.id.charCodeAt(i);
+  const heights = Array.from({length:bars}, (_,i)=>{
+    const v = Math.abs(Math.sin(seed + i*1.7)) * 26 + 6;
+    return Math.round(v);
+  });
+
+  panel.innerHTML = `
+    <div class="call-detail-header">
+      <div class="call-detail-avatar" style="background:${avatarColor(c.full_name)}">${initials(c.full_name)}</div>
+      <div>
+        <div class="call-detail-name">${c.full_name}</div>
+        <div class="call-detail-phone">${c.phone}</div>
+      </div>
+    </div>
+
+    <div class="player">
+      <div class="player-top">
+        <button class="player-btn" id="playBtn">${audioPlaying ? ICONS.pause : ICONS.play}</button>
+        <div class="waveform" id="waveform">
+          ${heights.map((h,i)=>`<div class="wave-bar" data-idx="${i}" style="height:${h}px"></div>`).join('')}
+        </div>
+      </div>
+      <div class="player-times">
+        <span id="playerCurrentTime">0:00</span>
+        <span>${fmtDuration(c.duration_sec)}</span>
+      </div>
+    </div>
+
+    <div class="outcome-block">
+      <div class="outcome-row"><span class="outcome-row-label">Outcome</span><span class="outcome-row-value" style="color:${om.color}">${om.label}</span></div>
+      <div class="outcome-row"><span class="outcome-row-label">Duration</span><span class="outcome-row-value">${fmtDuration(c.duration_sec)}</span></div>
+      <div class="outcome-row"><span class="outcome-row-label">Called</span><span class="outcome-row-value">${fmtDate(c.initiated_at)}</span></div>
+      <div class="outcome-row"><span class="outcome-row-label">Agent notes</span></div>
+      <div style="font-size:12.5px;color:var(--ink-dim);margin-top:4px;line-height:1.5;">${c.outcome_notes}</div>
+    </div>
+
+    <div class="transcript-block">
+      <div class="transcript-label">Transcript</div>
+      ${c.transcript.map(t=>`
+        <div class="transcript-line">
+          <span class="transcript-speaker ${t.speaker}">${t.speaker==='agent'?'Agent':c.full_name.split(' ')[0]}</span>
+          <span class="transcript-text">${t.text}</span>
+        </div>
+      `).join('')}
+    </div>
+
+    ${c.outcome==='callback_later' ? `<button class="btn-primary" style="width:100%;justify-content:center" onclick="openScheduleModal('${c.lead_id}')">${ICONS.calendarPlus} Schedule Callback</button>` : ''}
+    ${c.outcome==='interested' ? `<button class="btn-primary" style="width:100%;justify-content:center" onclick="navigateTo('pipeline');toast('Jump to pipeline to advance this deal')">${ICONS.target} Advance in Pipeline</button>` : ''}
+  `;
+
+  document.getElementById('playBtn').addEventListener('click', ()=> toggleAudioPlayback(c.duration_sec));
+  document.getElementById('waveform').addEventListener('click', (e)=>{
+    const rect = e.currentTarget.getBoundingClientRect();
+    const pct = (e.clientX - rect.left) / rect.width;
+    audioProgress = Math.max(0, Math.min(1, pct));
+    updateWaveformProgress();
+    updatePlayerTime(c.duration_sec);
+  });
+}
+
+function toggleAudioPlayback(durationSec){
+  audioPlaying = !audioPlaying;
+  const btn = document.getElementById('playBtn');
+  btn.innerHTML = audioPlaying ? ICONS.pause : ICONS.play;
+  clearInterval(audioTimer);
+  if(audioPlaying){
+    audioTimer = setInterval(()=>{
+      audioProgress += (1/durationSec) * 0.5;
+      if(audioProgress >= 1){
+        audioProgress = 1;
+        audioPlaying = false;
+        clearInterval(audioTimer);
+        btn.innerHTML = ICONS.play;
+      }
+      updateWaveformProgress();
+      updatePlayerTime(durationSec);
+    }, 500);
+  }
+}
+function updateWaveformProgress(){
+  const bars = document.querySelectorAll('#waveform .wave-bar');
+  const playedCount = Math.floor(bars.length * audioProgress);
+  bars.forEach((b,i)=> b.classList.toggle('played', i <= playedCount));
+}
+function updatePlayerTime(durationSec){
+  const el = document.getElementById('playerCurrentTime');
+  if(!el) return;
+  el.textContent = fmtDuration(Math.floor(durationSec * audioProgress));
+}
+
+// ============================================================================
+// REACTIVATION QUEUE
+// ============================================================================
+function renderReactivation(){
+  const el = document.getElementById('section-reactivation');
+  const now = new Date();
+  const due = STATE.reactivation.filter(r=> new Date(r.reactivate_after) <= now && r.reactivated==='No');
+  const upcoming = STATE.reactivation.filter(r=> new Date(r.reactivate_after) > now && r.reactivated==='No');
+  const done = STATE.reactivation.filter(r=> r.reactivated==='Yes');
+
+  el.innerHTML = `
+    <div class="reactivation-note">
+      ${ICONS.clock}
+      <span>Lost leads sit here for a 90-day cooldown before automated WhatsApp nurture resumes. ${due.length} lead${due.length===1?'':'s'} ${due.length===1?'is':'are'} eligible right now.</span>
+    </div>
+
+    <div class="panel" style="margin-bottom:16px;">
+      <div class="panel-head"><div class="panel-title">Eligible Now (${due.length})</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lead</th><th>Lost Reason</th><th>Queued</th><th>Eligible Since</th><th style="text-align:right">Action</th></tr></thead>
+          <tbody>
+            ${due.length ? due.map(r=>`
+              <tr>
+                <td><div class="cell-name"><div class="avatar-sm" style="background:${avatarColor(r.full_name)}">${initials(r.full_name)}</div><span class="cell-name-main">${r.full_name}</span></div></td>
+                <td style="color:var(--ink-dim)">${r.lost_reason}</td>
+                <td style="font-size:12px;color:var(--ink-faint)">${fmtDate(r.queued_at)}</td>
+                <td style="font-size:12px;color:var(--green)">${fmtDate(r.reactivate_after)}</td>
+                <td><div class="row-actions"><button class="btn-secondary" style="padding:6px 12px;font-size:12px" onclick="reactivateLead('${r.id}')">Reactivate</button></div></td>
+              </tr>
+            `).join('') : `<tr><td colspan="5"><div class="empty-state">${ICONS.check}<div class="empty-state-title">Nothing due today</div><div class="empty-state-sub">All caught up — check back tomorrow.</div></div></td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><div class="panel-title">Upcoming (${upcoming.length})</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Lead</th><th>Lost Reason</th><th>Queued</th><th>Eligible From</th></tr></thead>
+          <tbody>
+            ${upcoming.map(r=>`
+              <tr>
+                <td><div class="cell-name"><div class="avatar-sm" style="background:${avatarColor(r.full_name)}">${initials(r.full_name)}</div><span class="cell-name-main">${r.full_name}</span></div></td>
+                <td style="color:var(--ink-dim)">${r.lost_reason}</td>
+                <td style="font-size:12px;color:var(--ink-faint)">${fmtDate(r.queued_at)}</td>
+                <td style="font-size:12px;color:var(--ink-faint)">${fmtDate(r.reactivate_after)}</td>
+              </tr>
+            `).join('') || `<tr><td colspan="4"><div class="empty-state" style="padding:30px"><div class="empty-state-sub">No leads waiting in cooldown.</div></div></td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function reactivateLead(reactId){
+  const r = STATE.reactivation.find(x=>x.id===reactId);
+  if(!r) return;
+  r.reactivated = 'Yes';
+  const lead = STATE.leads.find(l=>l.id===r.lead_id);
+  if(lead){ lead.status='Active'; lead.stage='Nurture'; lead.priority='WARM'; }
+  saveState(STATE);
+  renderReactivation();
+  toast(r.full_name + ' moved back into active nurture');
+}
+
+// ============================================================================
+// PROPERTIES
+// ============================================================================
+function renderProperties(){
+  const el = document.getElementById('section-properties');
+  el.innerHTML = `
+    <div class="filter-bar">
+      <div class="tab-pills" id="propStatusPills">
+        <div class="tab-pill active" data-s="all">All</div>
+        <div class="tab-pill" data-s="Available">Available</div>
+        <div class="tab-pill" data-s="Under Offer">Under Offer</div>
+        <div class="tab-pill" data-s="Sold">Sold</div>
+      </div>
+      <span style="margin-left:auto;font-size:12px;color:var(--ink-faint)">${STATE.properties.length} listings</span>
+    </div>
+    <div class="property-grid" id="propertyGrid"></div>
+  `;
+  document.querySelectorAll('#propStatusPills .tab-pill').forEach(p=>{
+    p.addEventListener('click', ()=>{
+      document.querySelectorAll('#propStatusPills .tab-pill').forEach(x=>x.classList.remove('active'));
+      p.classList.add('active');
+      renderPropertyGrid(p.dataset.s);
+    });
+  });
+  renderPropertyGrid('all');
+}
+
+function renderPropertyGrid(statusFilter){
+  const grid = document.getElementById('propertyGrid');
+  let props = STATE.properties;
+  if(statusFilter !== 'all') props = props.filter(p=>p.status===statusFilter);
+  const statusColor = {Available:'var(--green)', 'Under Offer':'var(--amber)', Sold:'var(--red)'};
+
+  grid.innerHTML = props.map(p=>`
+    <div class="property-card">
+      <div class="property-image" style="background:linear-gradient(135deg, ${avatarColor(p.colorSeed)}22, ${avatarColor(p.colorSeed)}44)">
+        ${ICONS.building.replace('currentColor', avatarColor(p.colorSeed))}
+        <span class="property-status" style="background:${statusColor[p.status]}">${p.status}</span>
+      </div>
+      <div class="property-body">
+        <div class="property-price">${fmtMoney(p.price)}</div>
+        <div class="property-title">${p.title}</div>
+        <div class="property-specs">
+          <span class="property-spec">${ICONS.bed}${p.beds} bed</span>
+          <span class="property-spec">${ICONS.bath}${p.baths} bath</span>
+          <span class="property-spec">${p.sqft} sqft</span>
+        </div>
+      </div>
+    </div>
+  `).join('') || `<div class="empty-state" style="grid-column:1/-1">${ICONS.building}<div class="empty-state-title">No properties in this status</div></div>`;
+}
+
+// ============================================================================
+// CALENDAR
+// ============================================================================
+function renderCalendar(){
+  const el = document.getElementById('section-calendar');
+  const now = new Date();
+  const year = now.getFullYear(), month = now.getMonth();
+  const firstDay = new Date(year, month, 1);
+  const startOffset = firstDay.getDay();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const monthName = now.toLocaleDateString('en-IN', {month:'long', year:'numeric'});
+
+  const eventsByDate = {};
+  STATE.calendarEvents.forEach(e=>{
+    eventsByDate[e.date] = eventsByDate[e.date] || [];
+    eventsByDate[e.date].push(e);
+  });
+
+  let cells = '';
+  for(let i=0;i<startOffset;i++){
+    const d = new Date(year, month, 1-startOffset+i);
+    cells += `<div class="cal-day other-month"><div class="cal-day-num">${d.getDate()}</div></div>`;
+  }
+  for(let d=1; d<=daysInMonth; d++){
+    const dateStr = new Date(year, month, d).toISOString().slice(0,10);
+    const isToday = dateStr === now.toISOString().slice(0,10);
+    const dayEvents = eventsByDate[dateStr] || [];
+    cells += `<div class="cal-day ${isToday?'today':''}">
+      <div class="cal-day-num">${d}</div>
+      ${dayEvents.map(e=>{
+        const colorMap = {blue:['var(--blue-dim)','var(--blue)'], gold:['var(--gold-dim)','#7A5E28'], green:['var(--green-dim)','var(--green)']};
+        const [bg,fg] = colorMap[e.colorTag];
+        return `<div class="cal-event" style="background:${bg};color:${fg}">${e.title}</div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  el.innerHTML = `
+    <div class="panel" style="padding:18px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
+        <div class="panel-title">${monthName}</div>
+        <button class="btn-primary" onclick="openScheduleModal(null)">${ICONS.calendarPlus} New Follow-up</button>
+      </div>
+      <div class="cal-grid">
+        <div class="cal-dow">Sun</div><div class="cal-dow">Mon</div><div class="cal-dow">Tue</div><div class="cal-dow">Wed</div><div class="cal-dow">Thu</div><div class="cal-dow">Fri</div><div class="cal-dow">Sat</div>
+        ${cells}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// REPORTS
+// ============================================================================
+function renderReports(){
+  const el = document.getElementById('section-reports');
+  const leads = STATE.leads;
+  const deals = STATE.deals;
+  const calls = STATE.calls;
+
+  const funnelStages = [
+    {label:'Total Leads', count: leads.length, color:'var(--blue)'},
+    {label:'Qualified', count: leads.filter(l=>l.priority!=='COLD').length, color:'var(--amber)'},
+    {label:'Called', count: calls.length, color:'var(--gold)'},
+    {label:'Meeting+', count: deals.filter(d=>['meeting','proposal','negotiation','won'].includes(d.stage)).length, color:'#8A5A2A'},
+    {label:'Won', count: deals.filter(d=>d.stage==='won').length, color:'var(--green)'},
+  ];
+  const maxCount = Math.max(...funnelStages.map(f=>f.count), 1);
+
+  const outcomeCounts = {
+    interested: calls.filter(c=>c.outcome==='interested').length,
+    callback_later: calls.filter(c=>c.outcome==='callback_later').length,
+    not_interested: calls.filter(c=>c.outcome==='not_interested').length,
+  };
+  const totalCalls = calls.length || 1;
+
+  el.innerHTML = `
+    <div class="report-grid">
+      <div class="chart-panel">
+        <div class="panel-title" style="margin-bottom:16px;">Conversion Funnel</div>
+        ${funnelStages.map(f=>`
+          <div class="funnel-row">
+            <span class="funnel-label">${f.label}</span>
+            <div class="funnel-bar-track">
+              <div class="funnel-bar-fill" style="width:${Math.max((f.count/maxCount)*100,6)}%;background:${f.color}"><span>${f.count}</span></div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="chart-panel">
+        <div class="panel-title" style="margin-bottom:16px;">Call Outcomes</div>
+        <div class="funnel-row"><span class="funnel-label">Interested</span><div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:${(outcomeCounts.interested/totalCalls)*100}%;background:var(--green)"><span>${outcomeCounts.interested}</span></div></div></div>
+        <div class="funnel-row"><span class="funnel-label">Callback later</span><div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:${(outcomeCounts.callback_later/totalCalls)*100}%;background:var(--amber)"><span>${outcomeCounts.callback_later}</span></div></div></div>
+        <div class="funnel-row"><span class="funnel-label">Not interested</span><div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:${(outcomeCounts.not_interested/totalCalls)*100}%;background:var(--red)"><span>${outcomeCounts.not_interested}</span></div></div></div>
+
+        <div class="panel-title" style="margin:22px 0 12px;">Lead Priority Split</div>
+        ${['HOT','WARM','COLD'].map(p=>{
+          const count = leads.filter(l=>l.priority===p).length;
+          const colorMap = {HOT:'var(--red)',WARM:'var(--amber)',COLD:'var(--blue)'};
+          return `<div class="funnel-row"><span class="funnel-label">${p}</span><div class="funnel-bar-track"><div class="funnel-bar-fill" style="width:${Math.max((count/leads.length)*100,6)}%;background:${colorMap[p]}"><span>${count}</span></div></div></div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:16px;">
+      <div class="panel-head"><div class="panel-title">Deal Value by Stage</div></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Stage</th><th>Deals</th><th>Total Value</th><th>Avg Value</th></tr></thead>
+          <tbody>
+            ${STAGE_ORDER.map(s=>{
+              const stageDeals = deals.filter(d=>d.stage===s);
+              const total = stageDeals.reduce((sum,d)=>sum+d.deal_value,0);
+              const avg = stageDeals.length ? total/stageDeals.length : 0;
+              return `<tr>
+                <td><span class="badge neutral"><span class="badge-dot" style="background:${STAGE_COLORS[s]}"></span>${STAGE_LABELS[s]}</span></td>
+                <td>${stageDeals.length}</td>
+                <td style="font-family:var(--font-mono)">${fmtMoney(total)}</td>
+                <td style="font-family:var(--font-mono);color:var(--ink-faint)">${fmtMoney(avg)}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================================
+// SETTINGS
+// ============================================================================
+function renderSettings(){
+  const el = document.getElementById('section-settings');
+  const s = STATE.settings;
+  el.innerHTML = `
+    <div class="panel">
+      <div class="settings-grid">
+        <div class="settings-nav">
+          <div class="settings-nav-item active" data-pane="automation">Automation</div>
+          <div class="settings-nav-item" data-pane="team">Team</div>
+          <div class="settings-nav-item" data-pane="scoring">Lead Scoring</div>
+          <div class="settings-nav-item" data-pane="integrations">Integrations</div>
+        </div>
+        <div class="settings-pane">
+          <div class="settings-pane-body active" data-pane="automation">
+            <div class="setting-row">
+              <div><div class="setting-row-label">Hot lead alerts</div><div class="setting-row-sub">Notify sales team instantly when a lead scores 70+</div></div>
+              <button class="toggle ${s.hotAlerts?'on':''}" data-key="hotAlerts"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-row-label">Auto-call hot &amp; warm leads</div><div class="setting-row-sub">Trigger voice agent automatically after qualification</div></div>
+              <button class="toggle ${s.autoCall?'on':''}" data-key="autoCall"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-row-label">Cold lead nurture drip</div><div class="setting-row-sub">Send scheduled WhatsApp nurture messages to cold leads</div></div>
+              <button class="toggle ${s.nurtureDrip?'on':''}" data-key="nurtureDrip"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-row-label">Spam filtering</div><div class="setting-row-sub">Automatically discard leads flagged as spam by AI qualification</div></div>
+              <button class="toggle ${s.spamFilter?'on':''}" data-key="spamFilter"><span class="toggle-knob"></span></button>
+            </div>
+            <div class="setting-row">
+              <div><div class="setting-row-label">Daily digest email</div><div class="setting-row-sub">Receive a summary of pipeline activity every morning</div></div>
+              <button class="toggle ${s.dailyDigest?'on':''}" data-key="dailyDigest"><span class="toggle-knob"></span></button>
+            </div>
+          </div>
+          <div class="settings-pane-body" data-pane="team">
+            <div class="setting-row"><div><div class="setting-row-label">Dev Dabi</div><div class="setting-row-sub">Sales Admin · dev@meridianestates.com</div></div><span class="badge won">Active</span></div>
+            <div class="setting-row"><div><div class="setting-row-label">Priya Kapoor</div><div class="setting-row-sub">Sales Executive · priya@meridianestates.com</div></div><span class="badge won">Active</span></div>
+            <div class="setting-row"><div><div class="setting-row-label">Rohan Mehta</div><div class="setting-row-sub">Sales Executive · rohan@meridianestates.com</div></div><span class="badge won">Active</span></div>
+          </div>
+          <div class="settings-pane-body" data-pane="scoring">
+            <div class="setting-row"><div><div class="setting-row-label">Urgency weight</div><div class="setting-row-sub">Immediate = 40 pts, 1-3mo = 28, 3-6mo = 15, exploring = 5</div></div><span style="font-family:var(--font-mono);font-weight:700;color:var(--ink-dim)">40%</span></div>
+            <div class="setting-row"><div><div class="setting-row-label">Intent clarity weight</div><div class="setting-row-sub">Buy/Invest = 25 pts, Sell = 20, Rent = 15, Unclear = 3</div></div><span style="font-family:var(--font-mono);font-weight:700;color:var(--ink-dim)">25%</span></div>
+            <div class="setting-row"><div><div class="setting-row-label">Budget presence weight</div><div class="setting-row-sub">20 pts if budget mentioned, 5 pts if not</div></div><span style="font-family:var(--font-mono);font-weight:700;color:var(--ink-dim)">20%</span></div>
+            <div class="setting-row"><div><div class="setting-row-label">Source quality weight</div><div class="setting-row-sub">Manual/Referral highest, Instagram lowest</div></div><span style="font-family:var(--font-mono);font-weight:700;color:var(--ink-dim)">15%</span></div>
+          </div>
+          <div class="settings-pane-body" data-pane="integrations">
+            <div class="setting-row"><div><div class="setting-row-label">WhatsApp Business</div><div class="setting-row-sub">Connected — receiving lead messages</div></div><span class="badge won">Connected</span></div>
+            <div class="setting-row"><div><div class="setting-row-label">Instagram</div><div class="setting-row-sub">Connected — DMs and comments syncing</div></div><span class="badge won">Connected</span></div>
+            <div class="setting-row"><div><div class="setting-row-label">Meta Ads</div><div class="setting-row-sub">Connected — instant form leads syncing</div></div><span class="badge won">Connected</span></div>
+            <div class="setting-row"><div><div class="setting-row-label">Voice Calling Agent</div><div class="setting-row-sub">Connected — outbound qualification calls active</div></div><span class="badge won">Connected</span></div>
+            <div class="setting-row"><div><div class="setting-row-label">Calendar Sync</div><div class="setting-row-sub">Connected — site visits and callbacks sync automatically</div></div><span class="badge won">Connected</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.querySelectorAll('.settings-nav-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      document.querySelectorAll('.settings-nav-item').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.settings-pane-body').forEach(x=>x.classList.remove('active'));
+      item.classList.add('active');
+      document.querySelector(`.settings-pane-body[data-pane="${item.dataset.pane}"]`).classList.add('active');
+    });
+  });
+  document.querySelectorAll('.toggle').forEach(t=>{
+    t.addEventListener('click', ()=>{
+      const key = t.dataset.key;
+      STATE.settings[key] = !STATE.settings[key];
+      t.classList.toggle('on', STATE.settings[key]);
+      saveState(STATE);
+      toast('Setting updated');
+    });
+  });
+}
+
+// ============================================================================
+// ADD LEAD MODAL
+// ============================================================================
+document.getElementById('addLeadBtn').addEventListener('click', ()=>{
+  document.getElementById('fFullName').value = '';
+  document.getElementById('fPhone').value = '';
+  document.getElementById('fEmail').value = '';
+  document.getElementById('fSource').value = 'Manual';
+  document.getElementById('fPropertyInterest').value = '';
+  document.getElementById('fBudget').value = '';
+  document.getElementById('fNotes').value = '';
+  document.getElementById('leadModalOverlay').classList.add('open');
+});
+document.getElementById('leadModalClose').addEventListener('click', closeLeadModal);
+document.getElementById('leadModalCancel').addEventListener('click', closeLeadModal);
+function closeLeadModal(){ document.getElementById('leadModalOverlay').classList.remove('open'); }
+
+document.getElementById('leadModalSave').addEventListener('click', ()=>{
+  const name = document.getElementById('fFullName').value.trim();
+  if(!name){ toast('Full name is required'); return; }
+  const source = document.getElementById('fSource').value;
+  const urgency = ['immediate','1-3 months','3-6 months','exploring'][Math.floor(Math.random()*4)];
+  const intent = ['buy','rent','sell','invest'][Math.floor(Math.random()*4)];
+  const budget = document.getElementById('fBudget').value.trim();
+
+  const urgencyMap = {'immediate':40,'1-3 months':28,'3-6 months':15,'exploring':5};
+  const intentMap = {'buy':25,'invest':25,'sell':20,'rent':15};
+  const sourceMap = {'Manual':15,'WhatsApp':13,'Website':10,'Meta Ads':8,'Instagram':7};
+  let score = urgencyMap[urgency] + intentMap[intent] + (budget ? 20 : 5) + sourceMap[source];
+  score = Math.min(100, score);
+  let priority = 'COLD';
+  if(score>=70) priority='HOT'; else if(score>=40) priority='WARM';
+
+  const newLead = {
+    id: uid('LEAD'),
+    dedupe_key: Date.now().toString(),
+    full_name: name,
+    phone: document.getElementById('fPhone').value.trim() || '+91 90000 00000',
+    email: document.getElementById('fEmail').value.trim(),
+    source: source,
+    property_interest: document.getElementById('fPropertyInterest').value.trim() || 'Not specified',
+    location_preference: 'Not specified',
+    budget_estimate: budget || 'Not disclosed',
+    intent: intent,
+    urgency: urgency,
+    qualification_notes: document.getElementById('fNotes').value.trim() || 'Manually added lead, pending AI qualification.',
+    score: score,
+    priority: priority,
+    stage: 'New',
+    status: 'Active',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString()
+  };
+  STATE.leads.unshift(newLead);
+  saveState(STATE);
+  closeLeadModal();
+  toast(name + ' added as a ' + priority + ' lead (score ' + score + ')');
+  navigateTo('leads');
+});
+
+// ============================================================================
+// SCHEDULE MODAL
+// ============================================================================
+function openScheduleModal(leadId){
+  currentScheduleLeadId = leadId;
+  const lead = leadId ? STATE.leads.find(l=>l.id===leadId) : null;
+  document.getElementById('scheduleLeadName').value = lead ? lead.full_name : 'General follow-up';
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate()+1);
+  document.getElementById('scheduleDate').value = tomorrow.toISOString().slice(0,10);
+  document.getElementById('scheduleTime').value = '11:00';
+  document.getElementById('scheduleNotes').value = '';
+  document.getElementById('scheduleModalOverlay').classList.add('open');
+}
+document.getElementById('scheduleModalClose').addEventListener('click', closeScheduleModal);
+document.getElementById('scheduleModalCancel').addEventListener('click', closeScheduleModal);
+function closeScheduleModal(){ document.getElementById('scheduleModalOverlay').classList.remove('open'); }
+document.getElementById('scheduleModalSave').addEventListener('click', ()=>{
+  const date = document.getElementById('scheduleDate').value;
+  const lead = currentScheduleLeadId ? STATE.leads.find(l=>l.id===currentScheduleLeadId) : null;
+  STATE.calendarEvents.push({
+    id: uid('EVT'),
+    title: 'Callback: ' + (lead ? lead.full_name : 'Follow-up'),
+    date: date,
+    colorTag: 'gold'
+  });
+  if(lead){ lead.stage = 'Callback Scheduled'; }
+  saveState(STATE);
+  closeScheduleModal();
+  toast('Follow-up scheduled for ' + fmtDate(date));
+});
+
+// ============================================================================
+// GLOBAL SEARCH
+// ============================================================================
+document.getElementById('globalSearch').addEventListener('input', (e)=>{
+  const term = e.target.value.trim().toLowerCase();
+  if(!term) return;
+  const activeSection = document.querySelector('.nav-item.active').dataset.target;
+  if(activeSection === 'leads'){
+    leadFilterPriority = 'all'; leadFilterSource = 'all';
+    renderLeadsTable();
+    const tbody = document.getElementById('leadsTableBody');
+    const filtered = STATE.leads.filter(l=> l.full_name.toLowerCase().includes(term) || l.phone.includes(term) || l.property_interest.toLowerCase().includes(term));
+    if(filtered.length !== STATE.leads.length){
+      document.getElementById('leadCountLabel').textContent = filtered.length + ' leads';
+      tbody.innerHTML = filtered.map(l=>`
+        <tr>
+          <td><div class="cell-name"><div class="avatar-sm" style="background:${avatarColor(l.full_name)}">${initials(l.full_name)}</div><div class="cell-name-text"><span class="cell-name-main">${l.full_name}</span><span class="cell-name-sub">${l.phone}</span></div></div></td>
+          <td><span class="source-tag">${sourceIcon(l.source)}${l.source}</span></td>
+          <td>${l.property_interest}</td>
+          <td>${l.budget_estimate}</td>
+          <td><span class="score-pill score-${l.priority.toLowerCase()}">${l.score}</span></td>
+          <td><span class="badge ${l.priority.toLowerCase()}"><span class="badge-dot"></span>${l.priority}</span></td>
+          <td><span class="badge neutral"><span class="badge-dot" style="background:var(--ink-faint)"></span>${l.stage}</span></td>
+          <td style="color:var(--ink-faint);font-size:12px">${timeAgo(l.created_at)}</td>
+          <td><div class="row-actions"><button class="row-action-btn" onclick="event.stopPropagation();viewLeadDetail('${l.id}')">${ICONS.eye}</button></div></td>
+        </tr>
+      `).join('') || `<tr><td colspan="9"><div class="empty-state">${ICONS.inbox}<div class="empty-state-title">No matches for "${term}"</div></div></td></tr>`;
+    }
+  }
+});
+
+// ============================================================================
+// INIT
+// ============================================================================
+renderDashboard();
+updateBadges();
+
+</script>
+</body>
+</html>

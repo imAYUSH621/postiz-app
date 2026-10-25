@@ -1,0 +1,3 @@
+@echo off
+echo Launching Titan Freight Logistics & Fleet Staff Operations Suite...
+start index.html

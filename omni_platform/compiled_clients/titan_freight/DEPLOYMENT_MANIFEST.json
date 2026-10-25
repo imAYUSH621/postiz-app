@@ -1,0 +1,23 @@
+{
+  "client_id": "titan_freight",
+  "business_name": "Titan Freight Logistics & Fleet",
+  "industry": "logistics_supply_chain",
+  "domain": "titanfreight.com",
+  "generated_at": "2026-10-20T03:30:39.644461Z",
+  "mrr_tier": "growth_999",
+  "compiled_workflows_count": 1,
+  "workflows": [
+    "logistics_01_automated_freight_rate_rfq_dispatcher.json"
+  ],
+  "endpoints": {
+    "staff_admin_os_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\titan_freight\\index.html",
+    "client_portal_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\titan_freight\\client_portal.html",
+    "primary_webhook_url": "https://n8n.omnistu.com/webhook/titan_freight-intake",
+    "webhook_signature_secret": "sec_titan_freight_88"
+  },
+  "role_based_portals": {
+    "staff_admin": "index.html",
+    "client_customer": "client_portal.html"
+  },
+  "sla_tier": "4-Hour Response SLA with 24/7 Automated Dead-Letter Queue"
+}

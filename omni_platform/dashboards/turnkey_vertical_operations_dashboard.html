@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniPlatform - Autonomous Vertical Operating System</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .glass-card { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border: 1px solid rgba(229, 231, 235, 0.8); }
+    .badge-glow { box-shadow: 0 0 15px rgba(16, 185, 129, 0.3); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md">
+          <i data-lucide="zap" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-lg tracking-tight text-slate-900" id="brand-name-display">OmniPlatform</span>
+            <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">Autonomous OS</span>
+          </div>
+          <p class="text-xs text-slate-500" id="brand-subtext-display">Turnkey Enterprise Product Engine</p>
+        </div>
+      </div>
+
+      <!-- INDUSTRY VERTICAL SWITCHER -->
+      <div class="flex items-center space-x-3">
+        <label class="text-xs font-semibold text-slate-500 uppercase tracking-wider hidden sm:inline">Active Solution:</label>
+        <select id="vertical-selector" onchange="switchVertical(this.value)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold rounded-lg px-3 py-2 border border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all cursor-pointer">
+          <option value="ca_cpa">🏛️ CA & CPA Practice OS (TaxDome / Karbon Killer)</option>
+          <option value="clinics">🏥 Clinic & Healthcare OS (NexHealth / Weave Killer)</option>
+          <option value="real_estate">🏢 Real Estate Realty OS (Follow Up Boss Killer)</option>
+          <option value="logistics">🚚 Freight & Logistics OS (Turvo Killer)</option>
+          <option value="legaltech">⚖️ LegalTech & Contract OS (Ironclad / Clio Killer)</option>
+          <option value="automotive">🏎️ Automotive Dealerships OS (DealerSocket Killer)</option>
+          <option value="edtech">🎓 EdTech & Coaching OS (Kajabi / Skool Killer)</option>
+          <option value="insurance">🛡️ Insurance Brokerage & Claims OS (Applied Epic Killer)</option>
+          <option value="fitness">🥊 Fitness Studios & Gyms OS (Mindbody Killer)</option>
+          <option value="ecommerce_d2c">🛍️ E-Commerce & D2C Autopilot (Shopify / Klaviyo Killer)</option>
+          <option value="finance_legal">💳 Accounts Receivable & Dunning (QuickBooks DSO Killer)</option>
+          <option value="support_ai">🎧 Customer Support AI Helpdesk (Zendesk Killer)</option>
+          <option value="hr_recruitment">👥 HR Talent & Resume Screener (Greenhouse Killer)</option>
+          <option value="hospitality">🍽️ Hospitality & Review Booster (OpenTable Killer)</option>
+          <option value="agentic_swarms">🤖 Autonomous AI Sales & RFP Swarms (Apollo Killer)</option>
+          <option value="cybersecurity">🛡️ Cybersecurity SOC Phishing Sentinel (Splunk Killer)</option>
+          <option value="media_autopilot">🚀 OmniStu Social Media Autopilot (Postiz Integrated)</option>
+        </select>
+        <button onclick="openConfigModal()" class="px-3 py-2 rounded-lg text-sm font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 flex items-center space-x-1.5 transition">
+          <i data-lucide="sliders" class="w-4 h-4"></i>
+          <span class="hidden md:inline">White-Label Branding</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DASHBOARD CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    
+    <!-- EXECUTIVE HERO BANNER -->
+    <div class="rounded-2xl p-6 sm:p-8 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-xl relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none">
+        <i data-lucide="cpu" class="w-72 h-72"></i>
+      </div>
+      <div class="relative z-10 max-w-3xl space-y-4">
+        <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="banner-vertical-badge">CA & CPA Practice Operating System Active</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight" id="banner-title">
+          Autonomous Tax Intake, Statutory Filing Sentinel & Document OCR
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed" id="banner-desc">
+          Replaces \$1,500/month in TaxDome/Karbon user seat taxes with zero-friction WhatsApp client intake, automated GST/TDS document verification, and one-click statutory dockets.
+        </p>
+        <div class="pt-2 flex flex-wrap gap-3">
+          <button onclick="triggerSimulatedIntake()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-emerald-500 hover:bg-emerald-600 text-white shadow-lg shadow-emerald-500/25 transition flex items-center space-x-2">
+            <i data-lucide="play" class="w-4 h-4"></i>
+            <span>Simulate Client WhatsApp Intake</span>
+          </button>
+          <button onclick="launchDedicatedSuite()" class="px-4 py-2.5 rounded-xl text-sm font-bold bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 transition flex items-center space-x-2">
+            <i data-lucide="layout" class="w-4 h-4 text-emerald-400"></i>
+            <span>Launch Dedicated Industry Suite</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- REAL-TIME KPI STAT CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Autonomous Modules</span>
+          <i data-lucide="layers" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900" id="kpi-workflows-count">33 Modules</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>100% Full SaaS Parity</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Hours Reclaimed / Mo</span>
+          <i data-lucide="clock" class="w-4 h-4 text-blue-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900" id="kpi-hours-saved">142 hrs</div>
+        <p class="text-xs text-blue-600 font-medium flex items-center space-x-1">
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          <span>Equivalent to 1.8 Full-Time Staff</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Recaptured Revenue</span>
+          <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900" id="kpi-revenue-recaptured">\$28,450</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+          <span>12.4x Net Retainer ROI</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Cloud Platform Health</span>
+          <i data-lucide="shield-check" class="w-4 h-4 text-purple-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900 flex items-center space-x-2">
+          <span>99.98%</span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 badge-glow"></span>
+        </div>
+        <p class="text-xs text-purple-600 font-medium flex items-center space-x-1">
+          <i data-lucide="server" class="w-3.5 h-3.5"></i>
+          <span>Dedicated Private Infrastructure</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- TWO-COLUMN WORKSPACE: KANBAN & LIVE TOUCHPOINT -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      
+      <!-- COLUMN 1 & 2: STAFF OPERATIONS KANBAN -->
+      <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm space-y-6">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="kanban" class="w-5 h-5 text-slate-600"></i>
+              <span id="kanban-title">Client Statutory Filing & Document Pipeline</span>
+            </h2>
+            <p class="text-xs text-slate-500">Autonomous status synchronization updated in real-time by n8n webhooks</p>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Unlimited Seats</span>
+        </div>
+
+        <!-- 4-STAGE KANBAN LANES -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4" id="kanban-lanes">
+          
+          <!-- Lane 1: Ingestion & OCR -->
+          <div class="bg-slate-100/70 rounded-xl p-3 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600 uppercase tracking-wider">
+              <span>1. Ingest & OCR</span>
+              <span class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center text-xs">2</span>
+            </div>
+            <div class="space-y-2" id="lane-1-cards">
+              <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5 cursor-pointer hover:border-emerald-400 transition">
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">GSTR-3B</span>
+                <p class="text-xs font-bold text-slate-800">Apex Manufacturing</p>
+                <p class="text-[11px] text-slate-500">GSTIN: 27AABCA1234A1Z5</p>
+                <div class="text-[10px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-100">
+                  <span>Photo OCR Complete</span>
+                  <span class="text-amber-600 font-semibold">Missing 1 Doc</span>
+                </div>
+              </div>
+              <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5 cursor-pointer hover:border-emerald-400 transition">
+                <span class="text-xs font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">TDS Q3</span>
+                <p class="text-xs font-bold text-slate-800">Zenith Software Inc</p>
+                <p class="text-[11px] text-slate-500">Form 26Q Reconciliation</p>
+                <div class="text-[10px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-100">
+                  <span>Auto-Synced</span>
+                  <span class="text-emerald-600 font-semibold">Challan Verified</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lane 2: AI Verification -->
+          <div class="bg-slate-100/70 rounded-xl p-3 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600 uppercase tracking-wider">
+              <span>2. AI Verification</span>
+              <span class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center text-xs">1</span>
+            </div>
+            <div class="space-y-2" id="lane-2-cards">
+              <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5 cursor-pointer hover:border-emerald-400 transition">
+                <span class="text-xs font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded">Audit Ready</span>
+                <p class="text-xs font-bold text-slate-800">Kavya Exports LLP</p>
+                <p class="text-[11px] text-slate-500">ITC Mismatch Reconciled</p>
+                <div class="text-[10px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-100">
+                  <span>AI Sentinel Check</span>
+                  <span class="text-emerald-600 font-semibold">100% Match</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lane 3: Pending Approval -->
+          <div class="bg-slate-100/70 rounded-xl p-3 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600 uppercase tracking-wider">
+              <span>3. Review & Sign</span>
+              <span class="w-5 h-5 rounded-full bg-slate-200 flex items-center justify-center text-xs">1</span>
+            </div>
+            <div class="space-y-2" id="lane-3-cards">
+              <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm space-y-1.5 cursor-pointer hover:border-emerald-400 transition">
+                <span class="text-xs font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Signatures</span>
+                <p class="text-xs font-bold text-slate-800">Vanguard Diagnostics</p>
+                <p class="text-[11px] text-slate-500">ITR-6 Corporate Return</p>
+                <div class="text-[10px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-100">
+                  <span>CA Partner Review</span>
+                  <span class="text-purple-600 font-semibold">DSC Queued</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lane 4: Filed & Invoiced -->
+          <div class="bg-slate-100/70 rounded-xl p-3 space-y-3">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-600 uppercase tracking-wider">
+              <span>4. Filed & Paid</span>
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs font-bold">14</span>
+            </div>
+            <div class="space-y-2" id="lane-4-cards">
+              <div class="bg-white p-3 rounded-lg border border-emerald-200 bg-emerald-50/20 shadow-sm space-y-1.5">
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded">ACK Received</span>
+                <p class="text-xs font-bold text-slate-800">Om Logistics Fleet</p>
+                <p class="text-[11px] text-slate-500">Invoice #INV-9281 Paid</p>
+                <div class="text-[10px] text-slate-400 flex items-center justify-between pt-1 border-t border-slate-100">
+                  <span>₹25,000 Collected</span>
+                  <span class="text-emerald-600 font-semibold">Done</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- COLUMN 3: ZERO-PASSWORD CLIENT TOUCHPOINT SIMULATOR -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-5 flex flex-col justify-between">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
+              <i data-lucide="smartphone" class="w-4 h-4 text-emerald-600"></i>
+              <span>Client Mobile Experience</span>
+            </h3>
+            <span class="px-2 py-0.5 text-[11px] font-bold bg-emerald-100 text-emerald-800 rounded-full">Zero Login Barrier</span>
+          </div>
+          <p class="text-xs text-slate-500">
+            Clients never need to download an app or remember passwords. Everything triggers via interactive WhatsApp buttons or a 1-click magic link.
+          </p>
+
+          <!-- SIMULATED PHONE CHAT -->
+          <div class="bg-slate-900 rounded-2xl p-4 text-xs font-sans text-slate-100 space-y-3 border border-slate-800 shadow-inner">
+            <div class="flex items-center space-x-2 pb-2 border-b border-slate-800">
+              <div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+              <span class="font-bold text-[11px] text-slate-300" id="chat-sender-title">Apex Tax Sentinel (WhatsApp)</span>
+            </div>
+
+            <!-- Inbound Message -->
+            <div class="bg-slate-800 p-2.5 rounded-xl rounded-tl-none space-y-1.5 border border-slate-700/60 max-w-[90%]">
+              <p class="font-semibold text-emerald-300">⚠️ Statutory GST Deadline in 36 Hours</p>
+              <p class="text-slate-300 text-[11px]">Hi Rajesh, we are preparing your monthly GSTR-3B return. We have verified your sales, but we still need your <b>Purchase Register</b> to claim ₹1,42,000 in tax credit.</p>
+              <p class="text-[10px] text-slate-400">Tap below to snap a photo or upload PDF directly:</p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-1.5 pt-1">
+              <button onclick="simulateUploadAction()" class="w-full py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 font-bold text-white text-[11px] flex items-center justify-center space-x-1.5 shadow transition">
+                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                <span>📸 Upload Purchase Invoice / Slip</span>
+              </button>
+              <button onclick="simulateChatReply()" class="w-full py-1.5 px-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-[11px] text-center border border-slate-700 transition">
+                <span>💬 "I will upload by 5 PM"</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SIMULATION FEEDBACK -->
+        <div id="simulation-output" class="p-3 bg-slate-100 rounded-xl text-xs text-slate-600 border border-slate-200 min-h-[50px] flex items-center justify-center text-center">
+          Tap any button above to test real-time n8n event triggering.
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- CONFIGURATION MODAL (WHITE-LABEL BRANDING) -->
+  <div id="config-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 m-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-base">White-Label Client Brand Settings</h3>
+        <button onclick="closeConfigModal()" class="text-slate-400 hover:text-slate-600">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-500">
+        Rebrand this dashboard for your customer in 10 seconds. The config compiler injects these parameters into all n8n workflows automatically.
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label class="text-xs font-semibold text-slate-700">Firm / Client Name</label>
+          <input type="text" id="cfg-firm-name" value="Apex Chartered Accountants LLP" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-700">Sub-Title / Industry Specialization</label>
+          <input type="text" id="cfg-subtext" value="Enterprise Tax & Statutory Audit Hub" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-700">n8n Ingestion Webhook URL</label>
+          <input type="text" id="cfg-webhook-url" value="https://n8n.omnistu.com/webhook/ca-tax-intake" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg font-mono text-[11px] bg-slate-50 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+        </div>
+      </div>
+      <div class="pt-2 flex justify-end space-x-2">
+        <button onclick="closeConfigModal()" class="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+        <button onclick="saveBrandingConfig()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition">Save & Apply Branding</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CLIENT SCRIPTS & LOGIC -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // Vertical Content Profiles
+    const verticalData = {
+      ca_cpa: {
+        badge: "CA & CPA Practice Operating System Active",
+        title: "Autonomous Tax Intake, Statutory Filing Sentinel & Document OCR",
+        desc: "Replaces $1,500/month in TaxDome/Karbon user seat taxes with zero-friction WhatsApp client intake, automated GST/TDS document verification, and one-click statutory dockets.",
+        chatTitle: "Apex Tax Sentinel (WhatsApp)",
+        kanbanTitle: "Client Statutory Filing & Document Pipeline",
+        hoursSaved: "142 hrs",
+        revenueRecaptured: "$28,450",
+        workflows: "33 / 33"
+      },
+      clinics: {
+        badge: "Healthcare & Clinic Operating System Active",
+        title: "Interactive 2-Way WhatsApp No-Show Shield & Digital Intake",
+        desc: "Replaces $650/mo NexHealth and proprietary phone hardware with two-way WhatsApp appointment confirmations, waitlist auto-fills, and selective 5-star review gating.",
+        chatTitle: "Aura Dental Care (WhatsApp)",
+        kanbanTitle: "Patient Appointments & Waitlist Fill Pipeline",
+        hoursSaved: "95 hrs",
+        revenueRecaptured: "$14,800",
+        workflows: "33 / 33"
+      },
+      real_estate: {
+        badge: "Real Estate Brokerage Operating System Active",
+        title: "60-Second Inbound Lead Qualifier & 9-Account Social Syndicator",
+        desc: "Replaces $149/agent Follow Up Boss seat fees with deterministic 60-second WhatsApp tour qualifiers and instant property dossier syndication across 9 Postiz channels.",
+        chatTitle: "Skyline Realty Concierge (WhatsApp)",
+        kanbanTitle: "High-Ticket Inbound Buyer Tour Pipeline",
+        hoursSaved: "120 hrs",
+        revenueRecaptured: "$45,000",
+        workflows: "33 / 33"
+      },
+      logistics: {
+        badge: "Freight & Logistics Operating System Active",
+        title: "Dynamic Lane Rating & 45-Second Spot RFQ Quoter",
+        desc: "Replaces slow 2-hour manual dispatcher rate checks with real-time fuel index calculation, guaranteed 18% broker margins, and 1-click WhatsApp quote locking.",
+        chatTitle: "Nexus Freight Dispatch (WhatsApp)",
+        kanbanTitle: "Spot Lane RFQs & Carrier Booking Pipeline",
+        hoursSaved: "110 hrs",
+        revenueRecaptured: "$18,900",
+        workflows: "33 / 33"
+      },
+      legaltech: {
+        badge: "LegalTech & Contract Intelligence Operating System Active",
+        title: "Autonomous NDA & Contract Clause Risk Redline Analyzer",
+        desc: "Provides enterprise $25,000/yr Ironclad-grade clause liability analysis, mutual indemnification checks, and instant redlines to SMB law firms for $999/mo.",
+        chatTitle: "LexOps Contract Sentinel (Telegram)",
+        kanbanTitle: "Contract Intake & Clause Redline Pipeline",
+        hoursSaved: "85 hrs",
+        revenueRecaptured: "$32,000",
+        workflows: "33 / 33"
+      },
+      automotive: {
+        badge: "Automotive Dealership Operating System Active",
+        title: "Instant Trade-In Valuation & VIP Track Test-Drive Booking Engine",
+        desc: "Replaces DealerSocket/VinSolutions $1,200/mo seat costs with 45-second algorithmic trade-in equity calculation, instant equity range delivery, and Saturday VIP showroom reservations.",
+        chatTitle: "Apex Auto Concierge (WhatsApp)",
+        kanbanTitle: "VIP Buyer Appraisal & Test Drive Pipeline",
+        hoursSaved: "135 hrs",
+        revenueRecaptured: "$38,500",
+        workflows: "33 / 33"
+      },
+      edtech: {
+        badge: "EdTech & Academy Operating System Active",
+        title: "Zero-Friction WhatsApp Onboarding, 48h Churn Shield & AI Rubric Grader",
+        desc: "Replaces Kajabi/Skool with direct WhatsApp daily bite-sized lesson drips, 48-hour student drop-off recovery, and instant 60-second rubric code/essay evaluation.",
+        chatTitle: "Mastery Academy Coach (WhatsApp)",
+        kanbanTitle: "Student Cohort Milestone & Evaluation Pipeline",
+        hoursSaved: "155 hrs",
+        revenueRecaptured: "$26,800",
+        workflows: "33 / 33"
+      },
+      insurance: {
+        badge: "Insurance Brokerage & Claims Operating System Active",
+        title: "Instant Mobile FNOL Visual Damage Triage & 60-Day Renewal Re-Shopping",
+        desc: "Replaces Applied Epic/AMS360 legacy friction with 60-second WhatsApp First Notice of Loss, automated repair shop reservation, and proactive comparative carrier re-shopping.",
+        chatTitle: "BrokerShield Claims Desk (WhatsApp)",
+        kanbanTitle: "FNOL Claims & 60-Day Renewal Policy Pipeline",
+        hoursSaved: "140 hrs",
+        revenueRecaptured: "$42,000",
+        workflows: "33 / 33"
+      },
+      fitness: {
+        badge: "Fitness Studios & Gyms Operating System Active",
+        title: "45-Second Free Trial Pass Converter & Inactivity Churn Reclaimer",
+        desc: "Replaces Mindbody's 3.5% fees and marketplace poaching with automated Instagram trial pass conversions, 2h class confirmation, and 10-day inactivity coach check-ins.",
+        chatTitle: "OmniFit Head Coach (WhatsApp)",
+        kanbanTitle: "Trial Pass Leads & Member Retention Pipeline",
+        hoursSaved: "90 hrs",
+        revenueRecaptured: "$16,500",
+        workflows: "33 / 33"
+      },
+      ecommerce_d2c: {
+        badge: "E-Commerce & D2C Autopilot Active",
+        title: "45-Minute WhatsApp Abandoned Checkout & UGC Review Harvester",
+        desc: "Replaces Shopify app subscription sprawl with 98% open-rate WhatsApp recovery links, dynamic coupon generation, and automated Postiz social proof syndication.",
+        chatTitle: "Aura Brand Concierge (WhatsApp)",
+        kanbanTitle: "Abandoned Carts & VIP Review Harvest Pipeline",
+        hoursSaved: "130 hrs",
+        revenueRecaptured: "$22,400",
+        workflows: "33 / 33"
+      },
+      finance_legal: {
+        badge: "B2B Accounts Receivable Operating System Active",
+        title: "Multi-Tier Automated Receivables Dunning & Cashflow Accelerator",
+        desc: "Accelerates Days Sales Outstanding (DSO) by 14 days with progressive polite reminders, Stripe/UPI magic links, and instant financial channel notifications.",
+        chatTitle: "Apex Accounts Desk (WhatsApp)",
+        kanbanTitle: "Overdue Invoices & DSO Recovery Pipeline",
+        hoursSaved: "75 hrs",
+        revenueRecaptured: "$34,200",
+        workflows: "33 / 33"
+      },
+      support_ai: {
+        badge: "Customer Support AI Triage Operating System Active",
+        title: "Autonomous Multichannel Ticket Intent Classifier & VIP Escalation",
+        desc: "Deflects 65% of repetitive support tickets with zero hallucination guardrails, routing urgent refund disputes to human leads in under 3 seconds.",
+        chatTitle: "Nexus Support Copilot (Zendesk / Intercom)",
+        kanbanTitle: "Incoming Inquiries & Urgent Dispute Queue",
+        hoursSaved: "140 hrs",
+        revenueRecaptured: "$19,800",
+        workflows: "33 / 33"
+      },
+      hr_recruitment: {
+        badge: "HR & Talent Acquisition Operating System Active",
+        title: "Deterministic Resume Screening Scorecard & Interview Scheduler",
+        desc: "Screens hundreds of PDF resumes against strict rubric criteria in 48 hours, auto-advancing top 10% candidates to Calendly interview booking.",
+        chatTitle: "TalentOps Bot (Slack)",
+        kanbanTitle: "Applicant Submissions & Candidate Interview Pipeline",
+        hoursSaved: "80 hrs",
+        revenueRecaptured: "$14,000",
+        workflows: "33 / 33"
+      },
+      hospitality: {
+        badge: "Hospitality & Restaurant Operating System Active",
+        title: "Post-Dining Feedback Gatekeeper & Google Maps 5-Star Booster",
+        desc: "Selectively routes 5-star dining feedback to Google Maps while intercepting critical complaints for general manager resolution, boosting local search rank by 28%.",
+        chatTitle: "Bistro VIP Host (WhatsApp)",
+        kanbanTitle: "Guest Dining Experience & Google Review Pipeline",
+        hoursSaved: "60 hrs",
+        revenueRecaptured: "$12,500",
+        workflows: "33 / 33"
+      },
+      agentic_swarms: {
+        badge: "Enterprise Agentic AI Swarms Active",
+        title: "Autonomous B2B SDR Prospector, War Room & RFP Proposal Swarm",
+        desc: "Replaces $10,000/mo SDR teams with 24/7 target account intelligence, competitor counter-arguments, and full 12-page enterprise RFP proposal drafts.",
+        chatTitle: "OmniAgent War Room (Slack / Telegram)",
+        kanbanTitle: "Autonomous Outbound SDR & RFP Proposal Swarm",
+        hoursSaved: "210 hrs",
+        revenueRecaptured: "$64,000",
+        workflows: "33 / 33"
+      },
+      cybersecurity: {
+        badge: "Cybersecurity SOC Tier-1 Triage Active",
+        title: "Autonomous Phishing Incident Triage & Threat Intel Sentinel",
+        desc: "Parses email headers, queries VirusTotal/threat feeds, extracts malicious indicators of compromise (IOCs), and isolates threats in 3 seconds.",
+        chatTitle: "SOC Threat Sentinel (Telegram)",
+        kanbanTitle: "Phishing Reports & Threat Intel Triage Queue",
+        hoursSaved: "95 hrs",
+        revenueRecaptured: "$25,000",
+        workflows: "33 / 33"
+      },
+      media_autopilot: {
+        badge: "OmniStu Social Media Autopilot Active",
+        title: "Autonomous Video Ingestion & 9-Account Postiz Jitter Scheduler",
+        desc: "Replaces 4 hours daily of manual creator posting with zero-cost carousel generation, tailored hook copywriting, and 35-minute progressive channel jitter.",
+        chatTitle: "OmniStu Content Hub (Slack)",
+        kanbanTitle: "Multi-Platform Postiz Syndication Queue",
+        hoursSaved: "160 hrs",
+        revenueRecaptured: "$21,500",
+        workflows: "33 / 33"
+      }
+    };
+
+    function switchVertical(key) {
+      const data = verticalData[key];
+      if (!data) return;
+
+      document.getElementById('banner-vertical-badge').innerText = data.badge;
+      document.getElementById('banner-title').innerText = data.title;
+      document.getElementById('banner-desc').innerText = data.desc;
+      document.getElementById('chat-sender-title').innerText = data.chatTitle;
+      document.getElementById('kanban-title').innerText = data.kanbanTitle;
+      document.getElementById('kpi-hours-saved').innerText = data.hoursSaved;
+      document.getElementById('kpi-revenue-recaptured').innerText = data.revenueRecaptured;
+      document.getElementById('kpi-workflows-count').innerText = data.workflows || "33 / 33";
+      
+      const out = document.getElementById('simulation-output');
+      out.className = "p-3 bg-slate-100 rounded-xl text-xs text-slate-600 border border-slate-200 min-h-[50px] flex items-center justify-center text-center";
+      out.innerHTML = `Switched to <b>${data.badge}</b>. Ready to simulate.`;
+    }
+
+    function triggerSimulatedIntake() {
+      const out = document.getElementById('simulation-output');
+      out.className = "p-3 bg-emerald-50 rounded-xl text-xs text-emerald-800 border border-emerald-200 min-h-[50px] flex flex-col items-center justify-center text-center space-y-1";
+      out.innerHTML = `
+        <span class="font-bold flex items-center space-x-1">
+          <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>Intake Event Orchestrated in 0.8ms</span>
+        </span>
+        <span class="text-[11px] text-emerald-700">Autonomous processing verified across private cloud runtime. Client notified instantly.</span>
+      `;
+      lucide.createIcons();
+    }
+
+    function launchDedicatedSuite() {
+      const v = document.getElementById('vertical-selector').value;
+      const fileMap = {
+        ca_cpa: 'ca_cpa_practice_os.html',
+        clinics: 'healthcare_clinic_os.html',
+        edtech: 'edtech_academy_os.html',
+        insurance: 'insurance_brokerage_os.html',
+        automotive: 'automotive_dealership_os.html',
+        real_estate: 'realty_brokerage_os.html',
+        logistics: 'freight_logistics_os.html',
+        legal: 'legaltech_contract_os.html',
+        legaltech: 'legaltech_contract_os.html',
+        fitness: 'fitness_gym_os.html',
+        ecommerce: 'ecommerce_d2c_os.html',
+        ecommerce_d2c: 'ecommerce_d2c_os.html'
+      };
+      if (fileMap[v]) {
+        window.location.href = fileMap[v];
+      } else {
+        alert("Specialized module for " + v + " loaded directly in current operational workspace.");
+      }
+    }
+
+    function simulateUploadAction() {
+      const out = document.getElementById('simulation-output');
+      out.className = "p-3 bg-blue-50 rounded-xl text-xs text-blue-800 border border-blue-200 min-h-[50px] flex flex-col items-center justify-center text-center space-y-1";
+      out.innerHTML = `
+        <span class="font-bold">📸 Document Uploaded via WhatsApp Mobile Link</span>
+        <span class="text-[11px] text-blue-700">AI OCR extracted GSTIN <code>27AABCA1234A1Z5</code>. Moved job to Lane 2 (AI Verification).</span>
+      `;
+    }
+
+    function simulateChatReply() {
+      const out = document.getElementById('simulation-output');
+      out.className = "p-3 bg-purple-50 rounded-xl text-xs text-purple-800 border border-purple-200 min-h-[50px] flex flex-col items-center justify-center text-center space-y-1";
+      out.innerHTML = `
+        <span class="font-bold">💬 Two-Way WhatsApp Response Recorded</span>
+        <span class="text-[11px] text-purple-700">Client promised upload by 5 PM. Automated SLA timer reset to 5:30 PM.</span>
+      `;
+    }
+
+    function openConfigModal() {
+      document.getElementById('config-modal').classList.remove('hidden');
+    }
+
+    function closeConfigModal() {
+      document.getElementById('config-modal').classList.add('hidden');
+    }
+
+    function saveBrandingConfig() {
+      const firm = document.getElementById('cfg-firm-name').value;
+      const sub = document.getElementById('cfg-subtext').value;
+      document.getElementById('brand-name-display').innerText = firm;
+      document.getElementById('brand-subtext-display').innerText = sub;
+      closeConfigModal();
+    }
+  </script>
+</body>
+</html>

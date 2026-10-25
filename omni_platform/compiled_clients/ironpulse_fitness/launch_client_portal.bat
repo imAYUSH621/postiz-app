@@ -1,0 +1,3 @@
+@echo off
+echo Launching IronPulse Boutique Studios End-Client Portal...
+start client_portal.html

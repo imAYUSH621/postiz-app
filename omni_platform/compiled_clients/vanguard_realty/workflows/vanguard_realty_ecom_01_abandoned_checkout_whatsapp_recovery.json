@@ -1,0 +1,203 @@
+{
+  "name": "[Vanguard Luxury Realty Group] E-Commerce - Abandoned Checkout WhatsApp Recovery Engine",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "vanguard_realty-ecom-abandoned-checkout",
+        "responseMode": "onReceived",
+        "options": {},
+        "authentication": "headerAuth",
+        "headerAuth": {
+          "name": "X-Omni-Signature",
+          "value": "Bearer sec_vanguard_realty_99"
+        }
+      },
+      "id": "node-ecom-checkout-webhook",
+      "name": "Shopify / WooCommerce Checkout Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{$json.body.completed_at ? true : false}}",
+              "value2": false
+            }
+          ],
+          "number": [
+            {
+              "value1": "={{$json.body.total_price || 0}}",
+              "operation": "larger",
+              "value2": 0
+            }
+          ]
+        }
+      },
+      "id": "node-filter-uncompleted",
+      "name": "Filter Uncompleted Checkouts",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 45,
+        "unit": "minutes"
+      },
+      "id": "node-delay-45m",
+      "name": "Wait 45 Minutes",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        680,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Prepare personalized WhatsApp recovery payload with dynamic 10% coupon\nconst body = $input.first().json.body || {};\nconst customer = body.customer || {};\nconst firstName = customer.first_name || 'Valued Shopper';\nconst phone = customer.phone || body.phone || '';\nconst cartUrl = body.abandoned_checkout_url || 'https://' + ($env.STORE_DOMAIN || 'vanguardrealty.com') + '/cart';\nconst items = (body.line_items || []).map(i => i.title).slice(0, 3).join(', ') || 'your selected items';\nconst recoveryDiscountCode = 'RECOVER10_' + Math.random().toString(36).substring(2, 7).toUpperCase();\n\nreturn [{\n  json: {\n    phone: phone.replace(/[^0-9]/g, ''),\n    recipient_name: firstName,\n    cart_summary: items,\n    discount_code: recoveryDiscountCode,\n    checkout_url: cartUrl + '?discount=' + recoveryDiscountCode,\n    abandoned_value: body.total_price || '0.00',\n    currency: body.currency || 'USD'\n  }\n}];"
+      },
+      "id": "node-prepare-recovery-payload",
+      "name": "Format Recovery Message & Coupon",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v19.0/{{$env.WHATSAPP_PHONE_NUMBER_ID}}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.WHATSAPP_API_TOKEN}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messaging_product\": \"whatsapp\",\n  \"to\": \"{{$json.phone}}\",\n  \"type\": \"template\",\n  \"template\": {\n    \"name\": \"abandoned_checkout_reminder\",\n    \"language\": { \"code\": \"en\" },\n    \"components\": [\n      {\n        \"type\": \"body\",\n        \"parameters\": [\n          { \"type\": \"text\", \"text\": \"{{$json.recipient_name}}\" },\n          { \"type\": \"text\", \"text\": \"{{$json.cart_summary}}\" },\n          { \"type\": \"text\", \"text\": \"{{$json.discount_code}}\" }\n        ]\n      },\n      {\n        \"type\": \"button\",\n        \"sub_type\": \"url\",\n        \"index\": \"0\",\n        \"parameters\": [\n          { \"type\": \"text\", \"text\": \"{{$json.discount_code}}\" }\n        ]\n      }\n    ]\n  }\n}"
+      },
+      "id": "node-dispatch-whatsapp-api",
+      "name": "Dispatch WhatsApp Cloud API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        280
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"+15125550199\",\n  \"text\": \"\ud83d\uded2 [RECOVERY DISPATCHED] Order value: {{$json.currency}} {{$json.abandoned_value}} for {{$json.recipient_name}} ({{$json.phone}}). Discount: {{$json.discount_code}}\"\n}"
+      },
+      "id": "node-notify-operator",
+      "name": "Notify Store Operator (Telegram)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1340,
+        280
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Shopify / WooCommerce Checkout Webhook": {
+      "main": [
+        [
+          {
+            "node": "Filter Uncompleted Checkouts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Uncompleted Checkouts": {
+      "main": [
+        [
+          {
+            "node": "Wait 45 Minutes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 45 Minutes": {
+      "main": [
+        [
+          {
+            "node": "Format Recovery Message & Coupon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Recovery Message & Coupon": {
+      "main": [
+        [
+          {
+            "node": "Dispatch WhatsApp Cloud API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch WhatsApp Cloud API": {
+      "main": [
+        [
+          {
+            "node": "Notify Store Operator (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "ecommerce_d2c",
+    "mrr_tier": "growth_999",
+    "setup_time_mins": 15,
+    "roi_multiplier": "12x GMV Recovery",
+    "core_pain_point": "70% of online shoppers abandon carts; email recovery has 12% open rates while WhatsApp achieves 98% open rates and 22% direct checkout conversion.",
+    "compiled_for_client": "vanguard_realty",
+    "compiled_at": "2026-10-17T17:24:50.504203Z"
+  }
+}

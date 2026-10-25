@@ -1,0 +1,3 @@
+@echo off
+echo Launching Vanguard Luxury Realty Group Staff Operations Suite...
+start index.html

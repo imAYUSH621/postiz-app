@@ -1,0 +1,3 @@
+@echo off
+echo Launching Aura Luxe Apparel D2C Staff Operations Suite...
+start index.html

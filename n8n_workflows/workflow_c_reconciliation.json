@@ -1,0 +1,118 @@
+{
+  "name": "OmniStu - Workflow C (Publishing Status Reconciliation & Bounded Retry)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 30
+            }
+          ]
+        }
+      },
+      "id": "node-schedule-cron",
+      "name": "Cron - Every 30 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://localhost:4007/api/posts?status=FAILED",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
+            }
+          ]
+        }
+      },
+      "id": "node-fetch-failed-posts",
+      "name": "Postiz - Fetch Failed Posts",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Inspect error codes and implement bounded exponential backoff\nconst posts = $input.first().json.data || [];\nconst results = [];\n\nfor (const post of posts) {\n  const retries = post.retry_count || 0;\n  const errorMsg = (post.error || '').toLowerCase();\n  \n  if (retries >= 3) {\n    results.push({ json: { ...post, category: 'FATAL', reason: 'EXCEEDED_MAX_RETRIES (3)' } });\n  } else if (errorMsg.includes('token expired') || errorMsg.includes('unauthorized') || errorMsg.includes('invalid oauth')) {\n    results.push({ json: { ...post, category: 'FATAL', reason: 'AUTH_TOKEN_EXPIRED - Requires Manual Reconnect' } });\n  } else if (errorMsg.includes('rate limit') || errorMsg.includes('429') || errorMsg.includes('503') || errorMsg.includes('timeout')) {\n    const backoffDelay = Math.pow(2, retries) * 15;\n    results.push({ json: { ...post, category: 'RETRYABLE', next_retry_delay_mins: backoffDelay, new_retry_count: retries + 1 } });\n  } else {\n    results.push({ json: { ...post, category: 'FATAL', reason: 'UNHANDLED_CLIENT_ERROR' } });\n  }\n}\n\nreturn results;"
+      },
+      "id": "node-triage-errors",
+      "name": "Triage & Bounded Backoff Logic",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.category}}",
+              "value2": "FATAL"
+            }
+          ]
+        }
+      },
+      "id": "node-if-fatal",
+      "name": "Is Fatal Error?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [950, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{$env.TELEGRAM_ADMIN_CHAT_ID}}",
+        "text": "=⚠️ OmniStu Fatal Publishing Alert!\\nChannel: {{$json.integration_name}}\\nPost ID: {{$json.id}}\\nReason: {{$json.reason}}\\nPlease reconnect channel via Postiz Dashboard at auto.omnistu.com",
+        "additionalFields": {}
+      },
+      "id": "node-telegram-fatal-alert",
+      "name": "Telegram - Fatal Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [1200, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://localhost:4007/api/posts/{{$json.id}}/reschedule",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
+            }
+          ]
+        }
+      },
+      "id": "node-retry-post",
+      "name": "Postiz - Reschedule Transient Post",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1200, 420]
+    }
+  ],
+  "connections": {
+    "Cron - Every 30 Minutes": {
+      "main": [[{"node": "Postiz - Fetch Failed Posts", "type": "main", "index": 0}]]
+    },
+    "Postiz - Fetch Failed Posts": {
+      "main": [[{"node": "Triage & Bounded Backoff Logic", "type": "main", "index": 0}]]
+    },
+    "Triage & Bounded Backoff Logic": {
+      "main": [[{"node": "Is Fatal Error?", "type": "main", "index": 0}]]
+    },
+    "Is Fatal Error?": {
+      "main": [
+        [{"node": "Telegram - Fatal Alert", "type": "main", "index": 0}],
+        [{"node": "Postiz - Reschedule Transient Post", "type": "main", "index": 0}]
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+@echo off
+echo Launching Vanguard Luxury Realty Group End-Client Portal...
+start client_portal.html

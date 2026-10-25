@@ -1,0 +1,142 @@
+{
+  "name": "[Test Corp real_estate_leads] Real Estate - Automated Property Listing Multi-Channel Syndication",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "test_real_estate_leads-new-property-listing",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-property-intake-webhook",
+      "name": "Property CMS Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const prop = $input.first().json.body || {};\nconst title = prop.title || 'Exclusive Residence Showcase';\nconst location = prop.location || 'Prime Downtown';\nconst price = prop.price_formatted || '$1,250,000';\nconst features = (prop.amenities || ['Private Infinity Pool', 'Panoramic Views', 'Smart Home Automation']).join(' \u2022 ');\nconst brokerContact = prop.broker_phone || '+1 (555) 019-2831';\n\nconst instagramCaption = `\u2728 NEW LUXURY EXCLUSIVE \u2728\\n\\n\ud83d\udccd ${location}\\n\ud83d\udcb0 ${price}\\n\\nKey Features:\\n\u2022 ${features}\\n\\nPrivate viewings now booking for qualified investors. Direct message us or tap the bio link to receive the full private dossier.\\n\\n#LuxuryRealEstate #PenthouseLiving #PropertyInvestment #OmniStuRealty`;\n\nconst linkedInPost = `[Market Intelligence] New prime commercial / luxury residential listing added to our investment portfolio in ${location}. Priced at ${price}. Featuring ${features}. Contact our acquisition team directly for the NDA & confidential investor memorandum.`;\n\nreturn [{\n  json: {\n    property_id: prop.id || 'PROP-01',\n    ig_caption: instagramCaption,\n    li_post: linkedInPost,\n    media_url: prop.hero_image_url || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9'\n  }\n}];"
+      },
+      "id": "node-format-channel-variants",
+      "name": "Format Channel Specific Copy",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4007/api/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"post\",\n  \"content\": \"{{$json.ig_caption}}\",\n  \"scheduleDate\": \"{{$now.plus({ minutes: 15 }).toISO()}}\"\n}"
+      },
+      "id": "node-schedule-postiz-ig",
+      "name": "Schedule Instagram Carousel in Postiz",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        240
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4007/api/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"post\",\n  \"content\": \"{{$json.li_post}}\",\n  \"scheduleDate\": \"{{$now.plus({ minutes: 55 }).toISO()}}\"\n}"
+      },
+      "id": "node-schedule-postiz-li",
+      "name": "Schedule LinkedIn Post in Postiz (Jittered)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        680,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Property CMS Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Channel Specific Copy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Channel Specific Copy": {
+      "main": [
+        [
+          {
+            "node": "Schedule Instagram Carousel in Postiz",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Schedule LinkedIn Post in Postiz (Jittered)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "real_estate_leads",
+    "mrr_tier": "growth_999",
+    "setup_time_mins": 15,
+    "roi_multiplier": "15 Hours Saved per Agent Weekly",
+    "core_pain_point": "Realtors spend 4-6 hours manually copying new listings across social networks; this workflow ingests 1 listing payload and syndicates calibrated posts across 9 accounts via Postiz automatically.",
+    "compiled_for_client": "test_real_estate_leads",
+    "compiled_at": "2026-10-18T08:58:09.498352Z"
+  }
+}

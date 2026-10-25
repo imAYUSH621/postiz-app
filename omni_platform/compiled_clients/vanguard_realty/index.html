@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Realty OS — High-Ticket Brokerage & Speed-to-Lead Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tab-active { border-bottom: 2px solid #059669; color: #047857; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-500/20">
+          <i data-lucide="building" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg">Vanguard Luxury Realty Group Brokerage OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">High-Ticket Real Estate</span>
+          </div>
+          <p class="text-xs text-slate-500">Autonomous Speed-to-Lead (<60s) • VIP Showing Lock • Seller Net-Sheet Engine</p>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+        <button onclick="switchTab('pipeline')" id="tab-pipeline" class="tab-active pb-4 pt-4 transition">Escrow & Showing Pipeline</button>
+        <button onclick="switchTab('leads-radar')" id="tab-leads-radar" class="pb-4 pt-4 hover:text-slate-900 transition">Speed-to-Lead Inbound Radar</button>
+        <button onclick="switchTab('cma-studio')" id="tab-cma-studio" class="pb-4 pt-4 hover:text-slate-900 transition">Seller Net-Sheet Studio</button>
+        <button onclick="switchTab('brokerage-ledger')" id="tab-brokerage-ledger" class="pb-4 pt-4 hover:text-slate-900 transition">GCI Commission Ledger</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Zillow/MLS Live Sync</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI STATS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Median Lead Response Time</span>
+          <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">42 Seconds</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
+          <span>Industry average: 45 minutes</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Active Escrow Volume</span>
+          <i data-lucide="home" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">$14.8M</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>11 Active Transactions</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Projected GCI Pipeline</span>
+          <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-emerald-600">$444,000</div>
+        <p class="text-xs text-slate-500 font-medium flex items-center space-x-1">
+          <i data-lucide="award" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span>Avg 3.0% Commission Side</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Showing Conversion Rate</span>
+          <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">48.2%</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+          <span>+31% vs. Follow Up Boss</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- TAB 1: ESCROW & SHOWING PIPELINE -->
+    <div id="content-pipeline" class="space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Active Property Showing & Escrow Kanban</h2>
+          <p class="text-xs text-slate-500">Autonomous lead nurturing from initial portal click to closed escrow</p>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-semibold hover:bg-emerald-700 transition flex items-center space-x-1.5 shadow-sm shadow-emerald-600/20">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>Add Buyer / Listing</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- KANBAN BOARD -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <!-- Stage 1 -->
+        <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between font-bold text-xs text-slate-700 uppercase tracking-wider pb-1 border-b border-slate-200">
+            <span class="flex items-center space-x-1.5">
+              <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+              <span>1. Inbound Ingest (<60s)</span>
+            </span>
+            <span class="bg-blue-100 text-blue-800 text-[10px] px-2 py-0.5 rounded-full font-bold">3 Leads</span>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Marcus Vance</h4>
+                <p class="text-[11px] text-slate-500">Source: Zillow Premier (42s ago)</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Pre-Qual $1.4M</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 space-y-1">
+              <div class="font-medium text-slate-800">Listing: 742 Evergreen Terr, Austin</div>
+              <div class="text-[11px] text-slate-500">Criteria: 4 Bed, Pool, Eanes ISD</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-emerald-600 font-semibold flex items-center space-x-1">
+                <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
+                <span>SMS Dispatched</span>
+              </span>
+              <button onclick="simulateShowing('Marcus Vance', '742 Evergreen Terr', '$1.4M')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">Preview 2-Way &rarr;</button>
+            </div>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Elena Rostova</h4>
+                <p class="text-[11px] text-slate-500">Source: Realtor.com (3m ago)</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">All-Cash Buyer</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 space-y-1">
+              <div class="font-medium text-slate-800">Listing: 1204 Lakeview Penthouse</div>
+              <div class="text-[11px] text-slate-500">Budget: $2,800,000 Liquid Proof</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-emerald-600 font-semibold flex items-center space-x-1">
+                <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
+                <span>Auto-Qualified</span>
+              </span>
+              <button onclick="simulateShowing('Elena Rostova', '1204 Lakeview Penthouse', '$2.8M')" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">Preview 2-Way &rarr;</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between font-bold text-xs text-slate-700 uppercase tracking-wider pb-1 border-b border-slate-200">
+            <span class="flex items-center space-x-1.5">
+              <span class="w-2 h-2 rounded-full bg-purple-500"></span>
+              <span>2. VIP Showing Locked</span>
+            </span>
+            <span class="bg-purple-100 text-purple-800 text-[10px] px-2 py-0.5 rounded-full font-bold">4 Scheduled</span>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">David & Sarah Kim</h4>
+                <p class="text-[11px] text-purple-600 font-semibold">Saturday 2:00 PM CST</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800">Private Tour</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 space-y-1">
+              <div class="font-medium text-slate-800">4802 Barton Creek Blvd</div>
+              <div class="text-[11px] text-slate-500">Lender Letter: Chase Premier Bank</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-slate-500">Agent: Sarah Sterling</span>
+              <span class="text-emerald-600 font-bold">Listing $2.1M</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between font-bold text-xs text-slate-700 uppercase tracking-wider pb-1 border-b border-slate-200">
+            <span class="flex items-center space-x-1.5">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              <span>3. Offer & Negotiations</span>
+            </span>
+            <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-bold">2 Active</span>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Harrison Global Trust</h4>
+                <p class="text-[11px] text-slate-500">Offer Submitted: $3,250,000</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">Counter In Review</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 space-y-1">
+              <div class="font-medium text-slate-800">910 Stratford Mountain Rd</div>
+              <div class="text-[11px] text-slate-500">Earnest: $100k • 21-Day Close</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-amber-600 font-semibold">Net Sheet Attached</span>
+              <span class="font-bold text-slate-900">GCI: $97,500</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="bg-slate-100/70 p-4 rounded-2xl border border-slate-200/80 space-y-3">
+          <div class="flex items-center justify-between font-bold text-xs text-slate-700 uppercase tracking-wider pb-1 border-b border-slate-200">
+            <span class="flex items-center space-x-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>4. Closed & In Escrow</span>
+            </span>
+            <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded-full font-bold">5 Funded</span>
+          </div>
+
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between">
+              <div>
+                <h4 class="font-bold text-slate-900 text-sm">Robert & Jennifer Hall</h4>
+                <p class="text-[11px] text-emerald-600 font-semibold">Title Clear • Closing Oct 28</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Closing Confirmed</span>
+            </div>
+            <div class="text-xs text-slate-600 bg-slate-50 p-2 rounded-lg border border-slate-100 space-y-1">
+              <div class="font-medium text-slate-800">3308 River Oaks Manor</div>
+              <div class="text-[11px] text-slate-500">Final Price: $1,850,000</div>
+            </div>
+            <div class="flex items-center justify-between pt-1 text-[11px]">
+              <span class="text-emerald-700 font-bold">Earnest Wire Received</span>
+              <span class="text-emerald-700 font-bold">GCI: $55,500</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SPEED-TO-LEAD RADAR -->
+    <div id="content-leads-radar" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Sub-60s Inbound Speed-to-Lead Radar</h3>
+            <p class="text-xs text-slate-500">Instant multi-channel buyer pre-qualification with automated MLS listing match</p>
+          </div>
+          <div class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+            Average Speed: 38s
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-semibold">
+                <th class="py-3 px-4">Inbound Time</th>
+                <th class="py-3 px-4">Buyer Lead</th>
+                <th class="py-3 px-4">Channel</th>
+                <th class="py-3 px-4">Target Property</th>
+                <th class="py-3 px-4">Budget / Pre-Approval</th>
+                <th class="py-3 px-4">AI Verification</th>
+                <th class="py-3 px-4 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-mono text-slate-500">10:42:15 AM</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Marcus Vance</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 font-medium">Zillow</span></td>
+                <td class="py-3.5 px-4 text-slate-700">742 Evergreen Terr ($1.4M)</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-600">$1,400,000 (Pre-Approved)</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Tier 1 Qualified</span></td>
+                <td class="py-3.5 px-4 text-right">
+                  <button onclick="simulateShowing('Marcus Vance', '742 Evergreen Terr', '$1.4M')" class="px-2.5 py-1 bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700">Launch Chat</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-mono text-slate-500">10:39:02 AM</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Elena Rostova</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 border border-purple-200 font-medium">Realtor.com</span></td>
+                <td class="py-3.5 px-4 text-slate-700">1204 Lakeview Penthouse ($2.8M)</td>
+                <td class="py-3.5 px-4 font-semibold text-emerald-600">$2,800,000 (Liquid Cash)</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold">VIP All-Cash</span></td>
+                <td class="py-3.5 px-4 text-right">
+                  <button onclick="simulateShowing('Elena Rostova', '1204 Lakeview Penthouse', '$2.8M')" class="px-2.5 py-1 bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700">Launch Chat</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3.5 px-4 font-mono text-slate-500">10:15:44 AM</td>
+                <td class="py-3.5 px-4 font-bold text-slate-900">Gregory Scott</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium">Meta Ads</span></td>
+                <td class="py-3.5 px-4 text-slate-700">550 Timberline Dr ($920k)</td>
+                <td class="py-3.5 px-4 font-semibold text-slate-600">$950,000 (FHA Pre-Qual)</td>
+                <td class="py-3.5 px-4"><span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Tier 1 Qualified</span></td>
+                <td class="py-3.5 px-4 text-right">
+                  <button onclick="simulateShowing('Gregory Scott', '550 Timberline Dr', '$920k')" class="px-2.5 py-1 bg-emerald-600 text-white rounded font-medium hover:bg-emerald-700">Launch Chat</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: SELLER NET-SHEET STUDIO -->
+    <div id="content-cma-studio" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Interactive Net-Sheet Calculator -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Instant Seller Net-Sheet & CMA Engine</h3>
+              <p class="text-xs text-slate-500">Generates instant closing breakdown and estimated seller net cash in <45s</p>
+            </div>
+            <span class="px-2.5 py-1 rounded bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold">Autonomous CMA</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Target Property Address</label>
+              <input type="text" id="propAddress" value="4802 Barton Creek Blvd, Austin, TX" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Listing Sale Price ($)</label>
+              <input type="number" id="salePrice" value="2100000" oninput="calculateNetSheet()" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500 font-bold">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Existing Mortgage Payoff ($)</label>
+              <input type="number" id="mortgagePayoff" value="840000" oninput="calculateNetSheet()" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500 font-medium">
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">Total Brokerage Commission (%)</label>
+              <input type="number" id="commRate" value="5.5" step="0.1" oninput="calculateNetSheet()" class="w-full px-3 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-emerald-500 font-medium">
+            </div>
+          </div>
+
+          <!-- Dynamic Results Box -->
+          <div class="bg-gradient-to-r from-emerald-50 to-teal-50 p-4 rounded-xl border border-emerald-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-emerald-900 uppercase tracking-wider">Estimated Seller Net Proceeds</span>
+              <span id="sellerNetProceeds" class="text-2xl font-black text-emerald-700">$1,104,500</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-[11px] text-slate-700 pt-2 border-t border-emerald-200/60">
+              <div>Gross Commission: <strong id="grossCommDisp" class="text-slate-900 font-bold">$115,500</strong></div>
+              <div>Estimated Title & Escrow: <strong class="text-slate-900 font-bold">$18,500</strong></div>
+              <div>Transfer Taxes & Recording: <strong class="text-slate-900 font-bold">$21,500</strong></div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-end space-x-3 pt-2">
+            <button onclick="alert('Instant Seller Net-Sheet PDF generated and dispatched via WhatsApp to listing client in 1.4 seconds!')" class="px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition flex items-center space-x-1.5 shadow-sm">
+              <i data-lucide="file-text" class="w-4 h-4"></i>
+              <span>Generate Client Net-Sheet PDF & Send</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Comparable Recent Sales Widget -->
+        <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+          <h4 class="text-sm font-bold text-slate-900 flex items-center space-x-2">
+            <i data-lucide="compass" class="w-4 h-4 text-teal-600"></i>
+            <span>MLS Micro-Comps (0.5 Mile)</span>
+          </h4>
+          <div class="space-y-3 text-xs">
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
+              <div class="flex justify-between font-bold text-slate-800">
+                <span>4710 Barton Creek Blvd</span>
+                <span class="text-emerald-700">$2,150,000</span>
+              </div>
+              <div class="text-[11px] text-slate-500">Sold: 14 Days Ago • $512 / sqft • 4 Bed / 4.5 Bath</div>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 space-y-1">
+              <div class="flex justify-between font-bold text-slate-800">
+                <span>4905 Wimberley Way</span>
+                <span class="text-emerald-700">$2,080,000</span>
+              </div>
+              <div class="text-[11px] text-slate-500">Sold: 28 Days Ago • $498 / sqft • Pool & View</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: GCI COMMISSION LEDGER -->
+    <div id="content-brokerage-ledger" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Brokerage Production & Commission Ledger</h3>
+            <p class="text-xs text-slate-500">Live transaction volume, agent splits, and firm GCI tracking</p>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-full">
+            YTD Firm GCI: $1,420,000
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase tracking-wider font-semibold">
+                <th class="py-3 px-4">Closing Date</th>
+                <th class="py-3 px-4">Property</th>
+                <th class="py-3 px-4">Client</th>
+                <th class="py-3 px-4">Sale Price</th>
+                <th class="py-3 px-4">Side</th>
+                <th class="py-3 px-4">Gross Comm</th>
+                <th class="py-3 px-4">Agent Split</th>
+                <th class="py-3 px-4 text-right">Firm Net</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3 px-4 font-mono text-slate-500">2026-10-14</td>
+                <td class="py-3 px-4 font-bold text-slate-900">3308 River Oaks Manor</td>
+                <td class="py-3 px-4">Robert Hall</td>
+                <td class="py-3 px-4 font-bold text-slate-900">$1,850,000</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 font-semibold">Buyer</span></td>
+                <td class="py-3 px-4 font-semibold text-emerald-600">$55,500</td>
+                <td class="py-3 px-4 text-slate-600">70% ($38,850)</td>
+                <td class="py-3 px-4 text-right font-bold text-emerald-700">$16,650</td>
+              </tr>
+              <tr class="hover:bg-slate-50/80 transition">
+                <td class="py-3 px-4 font-mono text-slate-500">2026-10-10</td>
+                <td class="py-3 px-4 font-bold text-slate-900">1420 Westlake Dr</td>
+                <td class="py-3 px-4">Westlake Trust</td>
+                <td class="py-3 px-4 font-bold text-slate-900">$3,400,000</td>
+                <td class="py-3 px-4"><span class="px-2 py-0.5 rounded bg-teal-50 text-teal-800 font-semibold">Listing</span></td>
+                <td class="py-3 px-4 font-semibold text-emerald-600">$102,000</td>
+                <td class="py-3 px-4 text-slate-600">80% ($81,600)</td>
+                <td class="py-3 px-4 text-right font-bold text-emerald-700">$20,400</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOUCHPOINT SIMULATOR MODAL (FIXED FLOATING) -->
+    <div id="chatModal" class="fixed bottom-6 right-6 w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-50 transition-all duration-300">
+      <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-3 flex items-center justify-between text-white">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="message-square" class="w-4 h-4"></i>
+          <div>
+            <h5 class="text-xs font-bold leading-tight">Vanguard Luxury Realty Group Showing Desk</h5>
+            <p class="text-[10px] text-emerald-100">Live 2-Way Speed-to-Lead Simulator</p>
+          </div>
+        </div>
+        <button onclick="document.getElementById('chatModal').classList.toggle('hidden')" class="text-white/80 hover:text-white text-xs">✕</button>
+      </div>
+
+      <div id="chatMessages" class="p-4 space-y-3 h-72 overflow-y-auto bg-slate-50 text-xs">
+        <div class="flex items-start space-x-2">
+          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">AI</div>
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-800 shadow-sm max-w-[80%]">
+            Hi Marcus! Saw your inquiry on <strong>742 Evergreen Terr ($1.4M)</strong>. Would you like a private tour this Saturday at 11:00 AM or Sunday at 2:00 PM?
+          </div>
+        </div>
+
+        <div class="flex items-start justify-end space-x-2">
+          <div class="bg-emerald-600 text-white p-2.5 rounded-xl shadow-sm max-w-[80%]">
+            Saturday at 11:00 AM works perfectly. Is the seller open to 30-day close?
+          </div>
+        </div>
+
+        <div class="flex items-start space-x-2">
+          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">AI</div>
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-800 shadow-sm max-w-[80%]">
+            Locked! Reserved Saturday 11:00 AM. Added to agent Sarah Sterling's calendar with VIP gate code sent to your phone. Yes, seller welcomes a 30-day close!
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 bg-white border-t border-slate-200 flex items-center space-x-2">
+        <input type="text" id="simInput" placeholder="Simulate buyer response..." class="flex-1 px-3 py-1.5 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-emerald-500">
+        <button onclick="sendSimMessage()" class="px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700">Send</button>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['pipeline', 'leads-radar', 'cma-studio', 'brokerage-ledger'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`content-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          content.classList.remove('hidden');
+          btn.classList.add('tab-active');
+        } else {
+          content.classList.add('hidden');
+          btn.classList.remove('tab-active');
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function calculateNetSheet() {
+      const sale = parseFloat(document.getElementById('salePrice').value) || 0;
+      const payoff = parseFloat(document.getElementById('mortgagePayoff').value) || 0;
+      const commPct = parseFloat(document.getElementById('commRate').value) || 0;
+
+      const grossComm = sale * (commPct / 100);
+      const titleEscrow = 18500;
+      const taxes = 21500;
+      const net = sale - payoff - grossComm - titleEscrow - taxes;
+
+      document.getElementById('sellerNetProceeds').textContent = '$' + Math.max(0, net).toLocaleString();
+      document.getElementById('grossCommDisp').textContent = '$' + grossComm.toLocaleString();
+    }
+
+    function simulateShowing(leadName, prop, budget) {
+      const modal = document.getElementById('chatModal');
+      modal.classList.remove('hidden');
+      const box = document.getElementById('chatMessages');
+      box.innerHTML = `
+        <div class="flex items-start space-x-2">
+          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">AI</div>
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-800 shadow-sm max-w-[80%]">
+            Hi ${leadName}! Saw your interest in <strong>${prop}</strong> (${budget}). I can lock a private VIP showing this Saturday at 11 AM or 2 PM. Which works best?
+          </div>
+        </div>
+      `;
+    }
+
+    function sendSimMessage() {
+      const inp = document.getElementById('simInput');
+      if (!inp.value.trim()) return;
+      const box = document.getElementById('chatMessages');
+      box.innerHTML += `
+        <div class="flex items-start justify-end space-x-2">
+          <div class="bg-emerald-600 text-white p-2.5 rounded-xl shadow-sm max-w-[80%]">
+            ${inp.value}
+          </div>
+        </div>
+        <div class="flex items-start space-x-2">
+          <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">AI</div>
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-slate-800 shadow-sm max-w-[80%]">
+            Confirmed! Calendar invite & directions dispatched. Agent Sarah notified via instant push notification.
+          </div>
+        </div>
+      `;
+      inp.value = '';
+      box.scrollTop = box.scrollHeight;
+    }
+  </script>
+</body>
+</html>

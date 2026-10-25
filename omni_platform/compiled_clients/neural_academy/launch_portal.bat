@@ -1,0 +1,3 @@
+@echo off
+echo Launching Neural Mastermind Academy Operations Dashboard...
+start index.html

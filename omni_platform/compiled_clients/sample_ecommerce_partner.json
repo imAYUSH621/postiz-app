@@ -1,0 +1,14 @@
+{
+  "client_id": "aura_luxe_apparel",
+  "business_name": "Aura Luxe Apparel D2C",
+  "industry": "ecommerce_d2c",
+  "domain": "auraluxe.store",
+  "contact_email": "ops@auraluxe.store",
+  "notification_channel": {
+    "type": "whatsapp",
+    "target": "+12125550144"
+  },
+  "custom_variables": {
+    "webhook_secret": "sec_aura_luxe_44"
+  }
+}

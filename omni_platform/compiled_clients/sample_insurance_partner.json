@@ -1,0 +1,14 @@
+{
+  "client_id": "summit_brokerage",
+  "business_name": "Summit Risk & Insurance Brokers",
+  "industry": "insurance_brokerage_claims",
+  "domain": "summitrisk.com",
+  "contact_email": "claims@summitrisk.com",
+  "notification_channel": {
+    "type": "telegram",
+    "target": "-1003847562"
+  },
+  "custom_variables": {
+    "webhook_secret": "whsec_summit_1928374"
+  }
+}

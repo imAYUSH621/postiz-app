@@ -1,0 +1,97 @@
+{
+  "name": "OmniStu - Workflow B (Product Marketplace to Auto-Carousel Postiz)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "omnistu-product-trigger",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-product-webhook",
+      "name": "OmniStu Product Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "command": "python omnistu_carousel_generator.py --input /tmp/product_payload.json --output /tmp/carousels_{{$json.product_id}}"
+      },
+      "id": "node-run-carousel",
+      "name": "Execute Local Carousel Engine",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4007/api/upload",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "file",
+              "parameterType": "formBinaryData",
+              "inputDataFieldName": "carousel_pdf"
+            }
+          ]
+        }
+      },
+      "id": "node-upload-postiz",
+      "name": "Upload to Postiz Storage",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:4007/api/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"carousel\",\n  \"content\": \"{{$json.generated_caption}}\",\n  \"media\": {{$json.uploaded_image_urls}},\n  \"scheduledAt\": \"{{$json.staggered_time}}\",\n  \"integrations\": [\"ig_omnistu_sellers\", \"li_omnistu_company\"]\n}"
+      },
+      "id": "node-schedule-carousel",
+      "name": "Postiz - Schedule Carousel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 300]
+    }
+  ],
+  "connections": {
+    "OmniStu Product Trigger": {
+      "main": [[{"node": "Execute Local Carousel Engine", "type": "main", "index": 0}]]
+    },
+    "Execute Local Carousel Engine": {
+      "main": [[{"node": "Upload to Postiz Storage", "type": "main", "index": 0}]]
+    },
+    "Upload to Postiz Storage": {
+      "main": [[{"node": "Postiz - Schedule Carousel", "type": "main", "index": 0}]]
+    }
+  }
+}

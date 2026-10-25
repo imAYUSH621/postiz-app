@@ -1,0 +1,3 @@
+@echo off
+echo Launching Summit Risk & Insurance Brokers Operations Dashboard...
+start index.html

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Secure Self-Service Portal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-slate-900 to-slate-700 flex items-center justify-center text-white shadow-sm">
+          <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400"></i>
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 tracking-tight text-base" id="clientOrgName">Vanguard Luxury Realty Group Client Secure Vault</span>
+          <p class="text-[11px] text-slate-500">256-Bit Encrypted Client Self-Service Portal</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-2 text-xs text-slate-600 bg-slate-100 px-3 py-1.5 rounded-full border border-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="font-medium">Welcome, <strong>Marcus Vance</strong></span>
+        </div>
+        <button onclick="alert('Session securely locked.')" class="text-xs text-slate-500 hover:text-slate-800 font-semibold">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- ACTIVE STATUS MILESTONE TRACKER -->
+    <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Active File Status</span>
+          <h2 class="text-lg font-black text-slate-900">FY 2025-26 Comprehensive Statutory Filing & Audit</h2>
+        </div>
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center space-x-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>In Partner Review</span>
+        </span>
+      </div>
+
+      <!-- 4-STEP VISUAL PROGRESS -->
+      <div class="grid grid-cols-4 gap-2 text-center text-xs">
+        <div class="space-y-1.5">
+          <div class="h-2 rounded-full bg-emerald-500"></div>
+          <span class="font-bold text-slate-800">1. Documents Ingested</span>
+          <p class="text-[10px] text-slate-400">14 Slips Verified</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="h-2 rounded-full bg-emerald-500"></div>
+          <span class="font-bold text-slate-800">2. Tax Computation</span>
+          <p class="text-[10px] text-slate-400">ITC Reconciled</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+          <span class="font-bold text-emerald-700">3. Partner Sign-Off</span>
+          <p class="text-[10px] text-slate-500">Final Verification</p>
+        </div>
+        <div class="space-y-1.5">
+          <div class="h-2 rounded-full bg-slate-200"></div>
+          <span class="font-medium text-slate-400">4. Filed to Portal</span>
+          <p class="text-[10px] text-slate-400">Estimated: Tomorrow</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-COLUMN ACTION HUB -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- UPLOAD VAULT -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="upload-cloud" class="w-5 h-5 text-indigo-600"></i>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Secure Document Upload</h3>
+            <p class="text-xs text-slate-500">Upload bank statements, invoices, GST receipts, or contracts</p>
+          </div>
+        </div>
+
+        <div class="border-2 border-dashed border-slate-300 rounded-xl p-6 text-center space-y-2 bg-slate-50/50 hover:bg-slate-50 transition cursor-pointer" onclick="document.getElementById('docInput').click()">
+          <i data-lucide="file-plus" class="w-8 h-8 text-slate-400 mx-auto"></i>
+          <p class="text-xs font-semibold text-slate-700">Tap to upload files or take a photo</p>
+          <p class="text-[10px] text-slate-400">PNG, JPG, PDF up to 25MB (Encrypted on upload)</p>
+          <input type="file" id="docInput" class="hidden" onchange="handleFileUpload(this)">
+        </div>
+
+        <div id="uploadSuccess" class="hidden p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-medium">
+          ✓ Document securely uploaded and indexed into your account docket!
+        </div>
+      </div>
+
+      <!-- INVOICES & INSTANT PAYMENT -->
+      <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+        <div class="flex items-center space-x-2">
+          <i data-lucide="credit-card" class="w-5 h-5 text-emerald-600"></i>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Active Invoices & Retainers</h3>
+            <p class="text-xs text-slate-500">Direct 1-click contactless payment without invoice paperwork</p>
+          </div>
+        </div>
+
+        <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-xs">
+          <div class="flex justify-between items-start">
+            <div>
+              <div class="font-bold text-slate-900">Invoice #INV-2026-104</div>
+              <div class="text-[11px] text-slate-500">October Advisory & GST Compliance Retainer</div>
+            </div>
+            <span class="text-base font-black text-slate-900">$1,500.00</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+            <span class="text-slate-500 text-[11px]">Due in 5 days</span>
+            <button onclick="alert('Redirecting to 1-click Apple Pay / Card checkout...')" class="px-3.5 py-1.5 bg-emerald-600 text-white rounded-lg font-bold hover:bg-emerald-700 transition shadow-sm">
+              Pay $1,500 Now &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RECENT DOCUMENTS & CERTIFICATES -->
+    <div class="glass-card rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900">My Downloadable Tax Dockets & Filings</h3>
+          <p class="text-xs text-slate-500">Cryptographically signed filings with Government Acknowledgement Numbers</p>
+        </div>
+        <button onclick="alert('Downloading complete archive zip...')" class="text-xs font-semibold text-indigo-600 hover:text-indigo-700">Download All (.ZIP)</button>
+      </div>
+
+      <div class="divide-y divide-slate-100 text-xs">
+        <div class="py-3 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <i data-lucide="file-check" class="w-4 h-4 text-emerald-600"></i>
+            <div>
+              <div class="font-bold text-slate-900">GSTR-3B Filing Acknowledgement (Sept 2026)</div>
+              <div class="text-[11px] text-slate-500 font-mono">ARN: AA270926019284 • Verified</div>
+            </div>
+          </div>
+          <button onclick="alert('Downloading official GSTR-3B PDF docket...')" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded hover:bg-slate-200 font-medium">Download PDF</button>
+        </div>
+
+        <div class="py-3 flex items-center justify-between">
+          <div class="flex items-center space-x-3">
+            <i data-lucide="file-check" class="w-4 h-4 text-emerald-600"></i>
+            <div>
+              <div class="font-bold text-slate-900">Statutory Auditor Opinion Letter & Balance Sheet</div>
+              <div class="text-[11px] text-slate-500 font-mono">UDIN: 26049281BGHK1829 • Signed</div>
+            </div>
+          </div>
+          <button onclick="alert('Downloading Auditor Opinion PDF...')" class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded hover:bg-slate-200 font-medium">Download PDF</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function handleFileUpload(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('uploadSuccess').classList.remove('hidden');
+      }
+    }
+  </script>
+</body>
+</html>

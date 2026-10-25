@@ -1,0 +1,14 @@
+{
+  "client_id": "neural_academy",
+  "business_name": "Neural Mastermind Academy",
+  "industry": "edtech_coaching_academies",
+  "domain": "neuralacademy.io",
+  "contact_email": "director@neuralacademy.io",
+  "notification_channel": {
+    "type": "telegram",
+    "target": "-1002938475"
+  },
+  "custom_variables": {
+    "webhook_secret": "whsec_neural_8829102"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "name": "[Audit Corp Global] OmniStu - Creator Video Intake & Postiz Multi-Channel Autopilot",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "audit_client-omnistu-video-intake",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-video-intake-webhook",
+      "name": "Telegram / Intake Storage Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json.body || {};\nconst rawVideoUrl = input.video_url || 'https://storage.googleapis.com/omnistu-assets/sample_pitch.mp4';\nconst topic = input.title || 'OmniStu Flagship Launch';\nconst rawCaption = input.notes || 'Autonomous Commerce Platform';\n\nconst baseJitterMins = 35;\nconst accounts = [\n  { id: 'acc_ig_primary', platform: 'instagram', stagger: 0 },\n  { id: 'acc_ig_deals', platform: 'instagram', stagger: baseJitterMins * 1 },\n  { id: 'acc_ig_creators', platform: 'instagram', stagger: baseJitterMins * 2 },\n  { id: 'acc_li_company', platform: 'linkedin', stagger: baseJitterMins * 3 },\n  { id: 'acc_yt_shorts', platform: 'youtube', stagger: baseJitterMins * 4 }\n];\n\nconst now = Date.now();\nconst dispatches = accounts.map(acc => {\n  const scheduledTime = new Date(now + acc.stagger * 60000).toISOString();\n  let copy = '';\n  if (acc.platform === 'instagram') {\n    copy = `\ud83d\ude80 ${topic}\\n\\n${rawCaption}\\n\\nTap the link in bio to explore exclusive products on OmniStu.\\n\\n#OmniStu #Startups #ECommerce #Innovation`;\n  } else if (acc.platform === 'linkedin') {\n    copy = `Excited to showcase our latest milestone: ${topic}.\\n\\n${rawCaption}\\n\\nJoin the network of verified vendors and creators scaling their revenue on OmniStu.`;\n  } else {\n    copy = `${topic} #Shorts #OmniStu`;\n  }\n  return {\n    account_id: acc.id,\n    platform: acc.platform,\n    video_url: rawVideoUrl,\n    caption: copy,\n    schedule_date: scheduledTime\n  };\n});\n\nreturn dispatches.map(d => ({ json: d }));"
+      },
+      "id": "node-generate-channel-variants",
+      "name": "Generate Channel Tailored Variants & Stagger Jitter",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4007/api/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"post\",\n  \"content\": \"{{$json.caption}}\",\n  \"scheduleDate\": \"{{$json.schedule_date}}\",\n  \"media\": [\"{{$json.video_url}}\"]\n}"
+      },
+      "id": "node-dispatch-postiz",
+      "name": "Dispatch to Postiz Production API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"-1009988776\",\n  \"text\": \"\ud83c\udfa5 [POSTIZ SCHEDULED] Successfully staged variant for {{$json.platform}} (Account: {{$json.account_id}}) at {{$json.schedule_date}}\"\n}"
+      },
+      "id": "node-notify-telegram",
+      "name": "Notify Telegram Broadcast",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        940,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Telegram / Intake Storage Webhook": {
+      "main": [
+        [
+          {
+            "node": "Generate Channel Tailored Variants & Stagger Jitter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Channel Tailored Variants & Stagger Jitter": {
+      "main": [
+        [
+          {
+            "node": "Dispatch to Postiz Production API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dispatch to Postiz Production API": {
+      "main": [
+        [
+          {
+            "node": "Notify Telegram Broadcast",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "content_marketing_postiz",
+    "mrr_tier": "enterprise_2499",
+    "setup_time_mins": 15,
+    "roi_multiplier": "10x Organic Social Reach Without Ad Spend",
+    "core_pain_point": "Publishing across 9 accounts manually takes 4 hours/day with high risk of shadowbanning; this workflow ingests 1 raw video asset and publishes jittered, platform-native variants with zero human toil.",
+    "compiled_for_client": "audit_client",
+    "compiled_at": "2026-10-17T09:55:11.465162Z"
+  }
+}

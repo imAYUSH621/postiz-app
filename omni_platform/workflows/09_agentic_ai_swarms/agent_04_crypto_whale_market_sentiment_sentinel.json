@@ -1,0 +1,109 @@
+{
+  "name": "Agentic AI - Crypto Whale & Market Liquidity Sentinel",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 15
+            }
+          ]
+        }
+      },
+      "id": "node-15m-cron-scanner",
+      "name": "Cron - Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd&include_24hr_vol=true&include_24hr_change=true",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Accept", "value": "application/json" }
+          ]
+        }
+      },
+      "id": "node-fetch-market-liquidity",
+      "name": "Fetch Crypto Market Liquidity Feeds",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json || {};\nconst btc = data.bitcoin || {};\nconst eth = data.ethereum || {};\nconst sol = data.solana || {};\n\nconst btcChange = Number(btc.usd_24h_change || 0);\nconst ethChange = Number(eth.usd_24h_change || 0);\nconst solChange = Number(sol.usd_24h_change || 0);\n\nlet regime = 'NEUTRAL_ACCUMULATION';\nlet riskTier = 'MODERATE';\nlet hedgeRecommendation = 'Maintain baseline delta-neutral positions; no liquidation cascades detected.';\n\nif (btcChange < -4.0 || ethChange < -5.0) {\n  regime = 'BEARISH_CASCADE_RISK';\n  riskTier = 'HIGH_DANGER';\n  hedgeRecommendation = 'Tighten stop losses on leveraged long positions. Consider purchasing put options or moving 20% capital to stablecoin reserves.';\n} else if (btcChange > 5.0 && ethChange > 4.0) {\n  regime = 'BULLISH_EXPANSION';\n  riskTier = 'OPPORTUNITY';\n  hedgeRecommendation = 'Momentum breakout confirmed. Trailing stops recommended on spot holdings.';\n}\n\nreturn [{\n  json: {\n    regime: regime,\n    risk_tier: riskTier,\n    btc_price: btc.usd || 0,\n    btc_24h_change: btcChange.toFixed(2) + '%',\n    eth_price: eth.usd || 0,\n    eth_24h_change: ethChange.toFixed(2) + '%',\n    sol_price: sol.usd || 0,\n    sol_24h_change: solChange.toFixed(2) + '%',\n    recommendation: hedgeRecommendation,\n    timestamp: new Date().toISOString()\n  }\n}];"
+      },
+      "id": "node-agentic-risk-evaluator",
+      "name": "Agentic Quantitative Risk Evaluator",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"{{$env.TELEGRAM_FINANCE_CHANNEL_ID || $env.TELEGRAM_OPERATOR_CHAT_ID}}\",\n  \"text\": \"📊 [MARKET SENTINEL BRIEFING]\\nRegime: {{$json.regime}} (Risk: {{$json.risk_tier}})\\n\\nBTC: ${{$json.btc_price}} ({{$json.btc_24h_change}})\\nETH: ${{$json.eth_price}} ({{$json.eth_24h_change}})\\nSOL: ${{$json.sol_price}} ({{$json.sol_24h_change}})\\n\\nActionable Recommendation:\\n{{$json.recommendation}}\"\n}"
+      },
+      "id": "node-dispatch-sentinel-alert",
+      "name": "Dispatch Sentinel Alert (Telegram)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 300],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Cron - Every 15 Minutes": {
+      "main": [
+        [
+          { "node": "Fetch Crypto Market Liquidity Feeds", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Fetch Crypto Market Liquidity Feeds": {
+      "main": [
+        [
+          { "node": "Agentic Quantitative Risk Evaluator", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Agentic Quantitative Risk Evaluator": {
+      "main": [
+        [
+          { "node": "Dispatch Sentinel Alert (Telegram)", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "agentic_ai_swarms",
+    "mrr_tier": "enterprise_2499",
+    "setup_time_mins": 10,
+    "roi_multiplier": "Institutional Risk Capital Protection",
+    "core_pain_point": "Crypto funds and family offices lose capital during flash crashes and liquidation cascades; this 15-minute sentinel scans market regimes, computes volatility shifts, and delivers automated hedge recommendations 24/7."
+  }
+}

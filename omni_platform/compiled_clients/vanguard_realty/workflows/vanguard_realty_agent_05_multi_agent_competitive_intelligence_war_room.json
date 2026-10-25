@@ -1,0 +1,185 @@
+{
+  "name": "[Vanguard Luxury Realty Group] Agentic AI - Multi-Agent Competitive Intelligence & War Room Swarm",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8,
+              "triggerAtMinute": 0
+            }
+          ]
+        }
+      },
+      "id": "node-cron-schedule-war-room",
+      "name": "Weekly Monday Morning War Room Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const competitors = [\n  { name: 'Apex Automation Corp', domain: 'apexauto.io', recent_move: 'Launched enterprise AI agent builder with 50+ integrations' },\n  { name: 'ScaleFlow Systems', domain: 'scaleflow.com', recent_move: 'Cut pricing by 30% on starter tiers to capture SMB market' },\n  { name: 'Vanguard AI', domain: 'vanguard.ai', recent_move: 'Announced SOC-2 Type II certification and HIPAA compliance package' }\n];\n\nreturn [{\n  json: {\n    timestamp: new Date().toISOString(),\n    market_focus: 'B2B Enterprise Workflow & Automation Infrastructure',\n    competitors_harvested: competitors\n  }\n}];"
+      },
+      "id": "node-market-sensor-agent",
+      "name": "Market Sensor Agent (Alpha)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst comps = data.competitors_harvested || [];\n\nconst redTeamVulnerabilities = comps.map(c => {\n  let risk = '';\n  let threatLevel = 'MEDIUM';\n  if (c.recent_move.includes('pricing by 30%')) {\n    threatLevel = 'HIGH';\n    risk = `ScaleFlow price dumping threatens our SMB starter retention; prospects may churn if our ROI equation isn\\'t proven in under 14 days.`;\n  } else if (c.recent_move.includes('SOC-2')) {\n    threatLevel = 'HIGH';\n    risk = `Vanguard AI can now block us out of regulated Healthcare and Fintech RFPs unless we prominently highlight our isolated tenancy.`;\n  } else {\n    risk = `Apex is capturing developer mindshare with aggressive open-source template marketing.`;\n  }\n  return {\n    competitor: c.name,\n    threat_level: threatLevel,\n    strategic_vulnerability: risk\n  };\n});\n\nreturn [{\n  json: {\n    ...data,\n    red_team_analysis: redTeamVulnerabilities\n  }\n}];"
+      },
+      "id": "node-devils-advocate-agent",
+      "name": "Devil's Advocate Agent (Beta)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst threats = data.red_team_analysis || [];\n\nconst counterMoves = [\n  `1. [Offensive Move]: Double down on our 15-Minute Fast Onboarding Guarantee (neither Apex nor ScaleFlow offers zero-code SLA onboarding).`,\n  `2. [Defensive Move]: Update sales battlecards emphasizing our Multi-Agent Fail-Safe Architecture (INV-10 error handling prevents silent failure).`,\n  `3. [Commercial Move]: Offer 30-day risk-free migration guarantee targeting dissatisfied ScaleFlow customers.`\n];\n\nconst executiveSummary = `\u2694\ufe0f *WEEKLY WAR ROOM STRATEGIC INTELLIGENCE DOSSIER*\\n` +\n  `\u2022 *Active Threats Analyzed*: ${threats.length} competitor movements\\n` +\n  `\u2022 *Primary Red Flag*: ${threats[0]?.strategic_vulnerability || 'Market commoditization'}\\n\\n` +\n  `*RECOMMENDED COUNTER-MOVES*:\\n${counterMoves.join('\\n')}\\n\\n` +\n  `Action: Counter-positioning post queued to Postiz social hub across 9 platforms.`;\n\nreturn [{\n  json: {\n    ...data,\n    executive_memo: executiveSummary,\n    counter_moves: counterMoves,\n    social_counter_post: `Why cheap automation platforms end up costing 10x in downtime: A deep dive into enterprise fail-safe invariants and why deterministic error handlers beat simple scripts every single time. \ud83e\uddf5\ud83d\udc47`\n  }\n}];"
+      },
+      "id": "node-chief-strategy-agent",
+      "name": "Chief Strategy Officer Agent (Gamma)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:4007/api/posts",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"type\": \"post\",\n  \"content\": \"{{$json.social_counter_post}}\",\n  \"scheduleDate\": \"{{$now.plus({ hours: 4 }).toISO()}}\"\n}"
+      },
+      "id": "node-postiz-counter-narrative-scheduler",
+      "name": "Schedule Counter-Narrative in Postiz",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        220
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.telegram.org/bot{{$env.TELEGRAM_BOT_TOKEN}}/sendMessage",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"chat_id\": \"+15125550199\",\n  \"text\": \"{{$json.executive_memo}}\"\n}"
+      },
+      "id": "node-dispatch-executive-war-room-brief",
+      "name": "Dispatch War Room Brief to Executives (Telegram)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1200,
+        380
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000
+    }
+  ],
+  "connections": {
+    "Weekly Monday Morning War Room Trigger": {
+      "main": [
+        [
+          {
+            "node": "Market Sensor Agent (Alpha)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Market Sensor Agent (Alpha)": {
+      "main": [
+        [
+          {
+            "node": "Devil's Advocate Agent (Beta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Devil's Advocate Agent (Beta)": {
+      "main": [
+        [
+          {
+            "node": "Chief Strategy Officer Agent (Gamma)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chief Strategy Officer Agent (Gamma)": {
+      "main": [
+        [
+          {
+            "node": "Schedule Counter-Narrative in Postiz",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Dispatch War Room Brief to Executives (Telegram)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "omni_global_error_handler"
+  },
+  "meta": {
+    "industry": "agentic_ai_swarms",
+    "mrr_tier": "enterprise_2499",
+    "setup_time_mins": 25,
+    "roi_multiplier": "15x Executive Market Acumen (Replaces $12,000/mo Strategy Consultancy)",
+    "core_pain_point": "Founders and executives get blind-sided by stealth competitor launches and pricing cuts; this multi-agent war room debates competitor moves and synthesizes a Monday morning action plan with ready-to-publish social positioning.",
+    "compiled_for_client": "vanguard_realty",
+    "compiled_at": "2026-10-17T17:24:50.515963Z"
+  }
+}

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrokerShield OS — Insurance Agency Management & Claims Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tab-active { border-bottom: 2px solid #059669; color: #065f46; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP APP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-700 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-600/20">
+          <i data-lucide="shield" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg">Summit Risk & Insurance Brokers Agency OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">Unlimited Agents</span>
+          </div>
+          <p class="text-xs text-slate-500">Autonomous WhatsApp FNOL Claims & 60-Day Renewal Re-Shopping</p>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+        <button onclick="switchTab('fnol-claims')" id="tab-fnol-claims" class="tab-active pb-4 pt-4 transition">FNOL Claims Center</button>
+        <button onclick="switchTab('renewal-desk')" id="tab-renewal-desk" class="pb-4 pt-4 hover:text-slate-900 transition">60-Day Renewal Desk</button>
+        <button onclick="switchTab('damage-studio')" id="tab-damage-studio" class="pb-4 pt-4 hover:text-slate-900 transition">AI Damage Triage</button>
+        <button onclick="switchTab('book-ledger')" id="tab-book-ledger" class="pb-4 pt-4 hover:text-slate-900 transition">Book & Commissions</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Zero-Paper Claims Live</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI STRIP -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Active Book Under Management</span>
+          <i data-lucide="briefcase" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">\$4.2M Premium</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>1,240 Commercial & Personal Policies</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>FNOL Intake Speed</span>
+          <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-emerald-600">60 Seconds</div>
+        <p class="text-xs text-emerald-700 font-medium flex items-center space-x-1">
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+          <span>Replaces 45-Min Adjuster Phone Lag</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Renewal Retention Rate</span>
+          <i data-lucide="repeat" class="w-4 h-4 text-blue-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">96.4%</div>
+        <p class="text-xs text-blue-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+          <span>Comparative Re-Shopping Auto-Saved \$16.5k</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>SaaS System Cost Savings</span>
+          <i data-lucide="coins" class="w-4 h-4 text-purple-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">\$24,000 / yr</div>
+        <p class="text-xs text-purple-600 font-medium flex items-center space-x-1">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Replaces Applied Epic User Seat Taxes</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- MODULE 1: FNOL CLAIMS CENTER -->
+    <div id="view-fnol-claims" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- CLAIMS QUEUE -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-500"></i>
+                <span>First Notice of Loss (FNOL) Claims Queue</span>
+              </h2>
+              <p class="text-xs text-slate-500">Filed via WhatsApp in <60 seconds with damage photos and carrier dockets compiled</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Active Claims</span>
+          </div>
+
+          <div class="divide-y divide-slate-100">
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div>
+                <p class="font-bold text-xs text-slate-900">Robert Henderson (POL-AUT-982109)</p>
+                <p class="text-[11px] text-slate-500">2023 Toyota RAV4 Prime — Front Bumper Collision</p>
+                <div class="text-[10px] text-emerald-700 font-semibold pt-0.5">Est. Damage: \$2,100 - \$3,200 (Deductible \$500)</div>
+              </div>
+              <div class="text-right space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Preferred Shop Reserved</span>
+                <p class="text-[10px] text-slate-400">Carrier Docket Dispatched</p>
+              </div>
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div>
+                <p class="font-bold text-xs text-slate-900">Apex Freight Logistics (POL-COM-441029)</p>
+                <p class="text-[11px] text-slate-500">Freightliner Cascadia — Windshield Hail Damage</p>
+                <div class="text-[10px] text-emerald-700 font-semibold pt-0.5">Est. Damage: \$650 (Deductible \$250)</div>
+              </div>
+              <div class="text-right space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">Instant Payout Approved</span>
+                <p class="text-[10px] text-slate-400">Safelite AutoGlass Booked</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WHATSAPP CLAIM INTAKE PHONE VIEW -->
+        <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="font-bold text-slate-900 text-sm">Policyholder WhatsApp View</span>
+            <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-mono font-bold">Zero Paper</span>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-xl border-4 border-slate-800 space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 rounded-full bg-emerald-600 flex items-center justify-center font-bold text-[10px]">BS</div>
+                <div>
+                  <p class="font-bold text-[11px]">Summit Risk & Insurance Brokers Claims Desk</p>
+                  <p class="text-[9px] text-emerald-400">24/7 Accident Response</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-400">Just Now</span>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <div class="bg-slate-800 p-3 rounded-xl rounded-tl-none space-y-1.5 border border-slate-700/60">
+                <p class="font-semibold text-emerald-300">🛡️ Claim Docket #CLM-928102 Created</p>
+                <p class="text-slate-300 text-[11px] leading-relaxed">
+                  Hi Robert, we received your photo of the front bumper damage. Estimated repair: <b>\$2,600</b> (Coverage: \$2,100 after \$500 deductible).
+                </p>
+                <p class="text-[10px] text-slate-400">Tap below to confirm priority drop-off with rental car:</p>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                <button onclick="simulateClaimConfirm()" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-white text-xs flex items-center justify-center space-x-2 shadow transition">
+                  <i data-lucide="calendar" class="w-4 h-4"></i>
+                  <span>Schedule Drop-Off & Rental</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="claim-sim-feedback" class="p-3 bg-slate-100 rounded-xl text-xs text-slate-600 border border-slate-200 text-center">
+            Tap the button above to simulate carrier docket completion.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODULE 2: 60-DAY RENEWAL AUTO-RE-SHOPPING DESK -->
+    <div id="view-renewal-desk" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <i data-lucide="repeat" class="w-5 h-5 text-emerald-600"></i>
+            <span>60-Day Renewal Auto-Re-Shopping & Retention Desk</span>
+          </h2>
+          <p class="text-xs text-slate-500">Audits carrier rate spikes (+15%) and pre-shops 4 comparative carriers before clients shop elsewhere</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 bg-emerald-50 rounded-xl border border-emerald-200 space-y-2">
+            <span class="text-xs font-bold text-emerald-800">Hartford Rate Spike Countered (+15.3%)</span>
+            <p class="text-xs text-emerald-700">Client: Danielle Cooper (Commercial BOP). Hartford proposed \$3,980/yr (+\$530). Re-shopped with Travelers for \$3,280/yr (saves \$700/yr). 1-click WhatsApp bind sent.</p>
+          </div>
+          <div class="p-4 bg-blue-50 rounded-xl border border-blue-200 space-y-2">
+            <span class="text-xs font-bold text-blue-800">Auto-Renewal Binding Velocity</span>
+            <p class="text-xs text-blue-700">88% of policyholders bind the re-shopped quote in <48 hours via digital signature magic link without speaking to competing agents.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3: DAMAGE STUDIO -->
+    <div id="view-damage-studio" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-bold text-slate-900">AI Visual Damage Triage & Estimate Matrix</h2>
+        <p class="text-xs text-slate-600">Calculates parts, labor, and deductible impact in 1.2 seconds from WhatsApp photo uploads.</p>
+      </div>
+    </div>
+
+    <!-- MODULE 4: BOOK & COMMISSIONS -->
+    <div id="view-book-ledger" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-bold text-slate-900">Agency Commission Ledger & Renewal Health</h2>
+        <p class="text-xs text-slate-600">Zero policy attrition. \$42,000 in monthly agency commissions protected by automated re-shopping.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['fnol-claims', 'renewal-desk', 'damage-studio', 'book-ledger'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          view.classList.remove('hidden');
+          btn.className = "tab-active pb-4 pt-4 transition";
+        } else {
+          view.classList.add('hidden');
+          btn.className = "pb-4 pt-4 hover:text-slate-900 transition";
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function simulateClaimConfirm() {
+      const out = document.getElementById('claim-sim-feedback');
+      out.className = "p-3 bg-emerald-50 rounded-xl text-xs text-emerald-800 border border-emerald-200";
+      out.innerHTML = `<b>✅ Certified Collision Shop Reserved!</b><br>Rental car reserved with Enterprise. ACORD loss notice delivered to carrier adjuster.`;
+    }
+  </script>
+</body>
+</html>

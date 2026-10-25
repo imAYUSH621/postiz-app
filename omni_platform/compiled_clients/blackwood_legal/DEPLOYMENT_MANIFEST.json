@@ -1,0 +1,23 @@
+{
+  "client_id": "blackwood_legal",
+  "business_name": "Blackwood & Sterling LLP",
+  "industry": "legaltech_contracts",
+  "domain": "blackwoodlegal.com",
+  "generated_at": "2026-10-20T03:30:39.651201Z",
+  "mrr_tier": "growth_999",
+  "compiled_workflows_count": 1,
+  "workflows": [
+    "legal_01_autonomous_contract_nda_risk_analyzer.json"
+  ],
+  "endpoints": {
+    "staff_admin_os_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\blackwood_legal\\index.html",
+    "client_portal_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\blackwood_legal\\client_portal.html",
+    "primary_webhook_url": "https://n8n.omnistu.com/webhook/blackwood_legal-intake",
+    "webhook_signature_secret": "sec_blackwood_legal_77"
+  },
+  "role_based_portals": {
+    "staff_admin": "index.html",
+    "client_customer": "client_portal.html"
+  },
+  "sla_tier": "4-Hour Response SLA with 24/7 Automated Dead-Letter Queue"
+}

@@ -1,0 +1,25 @@
+{
+  "client_id": "apex_ca_advisors",
+  "business_name": "Apex CA & Tax Partners LLP",
+  "industry": "chartered_accountancy_cpa",
+  "domain": "apexca.in",
+  "generated_at": "2026-10-20T03:30:39.631525Z",
+  "mrr_tier": "growth_999",
+  "compiled_workflows_count": 3,
+  "workflows": [
+    "ca_01_autonomous_tax_intake_gst_filing_sentinel.json",
+    "ca_02_statutory_billing_retainer_reconciliation.json",
+    "ca_03_tax_notice_scrutiny_appeal_drafting_agent.json"
+  ],
+  "endpoints": {
+    "staff_admin_os_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\apex_ca_advisors\\index.html",
+    "client_portal_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\apex_ca_advisors\\client_portal.html",
+    "primary_webhook_url": "https://n8n.omnistu.com/webhook/apex_ca_advisors-intake",
+    "webhook_signature_secret": "whsec_apex_92817384"
+  },
+  "role_based_portals": {
+    "staff_admin": "index.html",
+    "client_customer": "client_portal.html"
+  },
+  "sla_tier": "4-Hour Response SLA with 24/7 Automated Dead-Letter Queue"
+}

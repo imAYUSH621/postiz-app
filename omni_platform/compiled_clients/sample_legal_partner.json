@@ -1,0 +1,14 @@
+{
+  "client_id": "blackwood_legal",
+  "business_name": "Blackwood & Sterling LLP",
+  "industry": "legaltech_contracts",
+  "domain": "blackwoodlegal.com",
+  "contact_email": "partners@blackwoodlegal.com",
+  "notification_channel": {
+    "type": "email",
+    "target": "partners@blackwoodlegal.com"
+  },
+  "custom_variables": {
+    "webhook_secret": "sec_blackwood_legal_77"
+  }
+}

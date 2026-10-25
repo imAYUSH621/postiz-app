@@ -1,0 +1,25 @@
+{
+  "client_id": "aura_luxe_apparel",
+  "business_name": "Aura Luxe Apparel D2C",
+  "industry": "ecommerce_d2c",
+  "domain": "auraluxe.store",
+  "generated_at": "2026-10-20T03:30:39.670680Z",
+  "mrr_tier": "growth_999",
+  "compiled_workflows_count": 3,
+  "workflows": [
+    "ecom_01_abandoned_checkout_whatsapp_recovery.json",
+    "ecom_02_post_purchase_upsell_review_harvester.json",
+    "ecom_03_inventory_restock_supplier_po_generator.json"
+  ],
+  "endpoints": {
+    "staff_admin_os_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\aura_luxe_apparel\\index.html",
+    "client_portal_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\aura_luxe_apparel\\client_portal.html",
+    "primary_webhook_url": "https://n8n.omnistu.com/webhook/aura_luxe_apparel-intake",
+    "webhook_signature_secret": "sec_aura_luxe_44"
+  },
+  "role_based_portals": {
+    "staff_admin": "index.html",
+    "client_customer": "client_portal.html"
+  },
+  "sla_tier": "4-Hour Response SLA with 24/7 Automated Dead-Letter Queue"
+}

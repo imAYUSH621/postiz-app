@@ -1,0 +1,3 @@
+@echo off
+echo Launching Aura Luxe Apparel D2C End-Client Portal...
+start client_portal.html

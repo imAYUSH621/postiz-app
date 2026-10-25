@@ -1,0 +1,24 @@
+{
+  "client_id": "ironpulse_fitness",
+  "business_name": "IronPulse Boutique Studios",
+  "industry": "fitness_studios_gyms",
+  "domain": "ironpulse.fit",
+  "generated_at": "2026-10-20T03:30:39.660053Z",
+  "mrr_tier": "growth_999",
+  "compiled_workflows_count": 2,
+  "workflows": [
+    "fit_01_trial_pass_lead_conversion_and_no_show_shield.json",
+    "fit_02_member_inactivity_and_freeze_churn_reclaimer.json"
+  ],
+  "endpoints": {
+    "staff_admin_os_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\ironpulse_fitness\\index.html",
+    "client_portal_path": "C:\\Users\\ANANTMADHAV\\STARTUPS\\postiz-app\\omni_platform\\compiled_clients\\ironpulse_fitness\\client_portal.html",
+    "primary_webhook_url": "https://n8n.omnistu.com/webhook/ironpulse_fitness-intake",
+    "webhook_signature_secret": "sec_ironpulse_fit_33"
+  },
+  "role_based_portals": {
+    "staff_admin": "index.html",
+    "client_customer": "client_portal.html"
+  },
+  "sla_tier": "4-Hour Response SLA with 24/7 Automated Dead-Letter Queue"
+}

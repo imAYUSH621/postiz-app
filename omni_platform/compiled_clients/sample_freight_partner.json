@@ -1,0 +1,14 @@
+{
+  "client_id": "titan_freight",
+  "business_name": "Titan Freight Logistics & Fleet",
+  "industry": "logistics_supply_chain",
+  "domain": "titanfreight.com",
+  "contact_email": "dispatch@titanfreight.com",
+  "notification_channel": {
+    "type": "whatsapp",
+    "target": "+13125550188"
+  },
+  "custom_variables": {
+    "webhook_secret": "sec_titan_freight_88"
+  }
+}

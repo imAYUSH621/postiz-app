@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apex Auto Concierge OS — Dealership Sales & Trade-In Suite</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .tab-active { border-bottom: 2px solid #ea580c; color: #c2410c; font-weight: 700; }
+  </style>
+</head>
+<body class="min-h-full flex flex-col text-slate-800">
+
+  <!-- TOP APP NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-4">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-orange-600 to-amber-500 flex items-center justify-center text-white shadow-md shadow-orange-500/20">
+          <i data-lucide="car" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="font-extrabold text-slate-900 tracking-tight text-lg">Apex Auto Concierge OS</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-orange-100 text-orange-800 border border-orange-200">Unlimited Sales Desks</span>
+          </div>
+          <p class="text-xs text-slate-500">Autonomous 45s Trade-In Valuation & VIP Test Drive Qualifier</p>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <nav class="hidden md:flex space-x-6 text-sm font-medium text-slate-600">
+        <button onclick="switchTab('test-drives')" id="tab-test-drives" class="tab-active pb-4 pt-4 transition">Test Drive Pipeline</button>
+        <button onclick="switchTab('tradein-calc')" id="tab-tradein-calc" class="pb-4 pt-4 hover:text-slate-900 transition">Trade-In Equity Calculator</button>
+        <button onclick="switchTab('showroom-roi')" id="tab-showroom-roi" class="pb-4 pt-4 hover:text-slate-900 transition">Showroom Gross Margins</button>
+      </nav>
+
+      <div class="flex items-center space-x-3">
+        <div class="flex items-center space-x-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-800 text-xs font-semibold">
+          <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+          <span>45s Lead Qualifier Live</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI STRIP -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Active Test Drives Booked</span>
+          <i data-lucide="calendar" class="w-4 h-4 text-orange-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">38 VIP Drives</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          <span>Saturday Track Slots 100% Reserved</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Lead Response Speed</span>
+          <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-emerald-600">45 Seconds</div>
+        <p class="text-xs text-emerald-700 font-medium flex items-center space-x-1">
+          <i data-lucide="arrow-down-right" class="w-3.5 h-3.5"></i>
+          <span>Industry Average is 4 Hours</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Trade-In Appraisals</span>
+          <i data-lucide="dollar-sign" class="w-4 h-4 text-emerald-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">\$920,000</div>
+        <p class="text-xs text-emerald-600 font-medium flex items-center space-x-1">
+          <i data-lucide="trending-up" class="w-3.5 h-3.5"></i>
+          <span>34 Used Vehicles Sourced Directly</span>
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5 shadow-sm space-y-2">
+        <div class="flex items-center justify-between text-slate-500 text-xs font-semibold uppercase tracking-wider">
+          <span>Software Fee Savings</span>
+          <i data-lucide="coins" class="w-4 h-4 text-purple-600"></i>
+        </div>
+        <div class="text-3xl font-black text-slate-900">\$14,400 / yr</div>
+        <p class="text-xs text-purple-600 font-medium flex items-center space-x-1">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Zero DealerSocket User Seat Taxes</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- MODULE 1: TEST DRIVE & TRADE-IN PIPELINE -->
+    <div id="view-test-drives" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- PIPELINE -->
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6 shadow-sm space-y-6">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+                <i data-lucide="gauge" class="w-5 h-5 text-orange-600"></i>
+                <span>VIP Test Drive & Inbound Buyer Pipeline</span>
+              </h2>
+              <p class="text-xs text-slate-500">Autonomous qualification delivers instant trade-in equity ranges in 45 seconds</p>
+            </div>
+            <span class="text-xs font-bold px-3 py-1 rounded-lg bg-orange-50 text-orange-700 border border-orange-200">Showroom Live</span>
+          </div>
+
+          <div class="divide-y divide-slate-100">
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div>
+                <p class="font-bold text-xs text-slate-900">Vikram Malhotra (+91 98201 92831)</p>
+                <p class="text-[11px] text-slate-500">Target Upgrade: <b>Porsche Macan GTS</b></p>
+                <div class="text-[10px] text-emerald-700 font-semibold pt-0.5">Trade-In: 2022 BMW 330i (Est. Equity: \$24,000 - \$26,600)</div>
+              </div>
+              <div class="text-right space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold">Saturday 11:30 AM Confirmed</span>
+                <p class="text-[10px] text-slate-400">VIP Vehicle Staged</p>
+              </div>
+            </div>
+
+            <div class="py-3.5 flex items-center justify-between hover:bg-slate-50 px-2 rounded-xl transition">
+              <div>
+                <p class="font-bold text-xs text-slate-900">Sarah Jenkins (+1 555 492 1092)</p>
+                <p class="text-[11px] text-slate-500">Target Upgrade: <b>Audi Q8 e-tron</b></p>
+                <div class="text-[10px] text-emerald-700 font-semibold pt-0.5">Trade-In: 2021 Tesla Model Y (Est. Equity: \$29,500 - \$32,000)</div>
+              </div>
+              <div class="text-right space-y-1">
+                <span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold">Saturday 02:00 PM Confirmed</span>
+                <p class="text-[10px] text-slate-400">Appraisal Bay Reserved</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WHATSAPP MOBILE BUYER VIEW -->
+        <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+            <span class="font-bold text-slate-900 text-sm">Buyer WhatsApp Concierge</span>
+            <span class="text-[10px] bg-orange-50 text-orange-700 px-2 py-0.5 rounded font-mono font-bold">45s Speed</span>
+          </div>
+
+          <div class="bg-slate-900 text-white rounded-3xl p-4 shadow-xl border-4 border-slate-800 space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+              <div class="flex items-center space-x-2">
+                <div class="w-7 h-7 rounded-full bg-orange-600 flex items-center justify-center font-bold text-[10px]">AA</div>
+                <div>
+                  <p class="font-bold text-[11px]">Apex VIP Concierge</p>
+                  <p class="text-[9px] text-orange-400">Official Showroom Line</p>
+                </div>
+              </div>
+              <span class="text-[10px] text-slate-400">10:45 AM</span>
+            </div>
+
+            <div class="space-y-2.5 pt-1">
+              <div class="bg-slate-800 p-3 rounded-xl rounded-tl-none space-y-1.5 border border-slate-700/60">
+                <p class="font-semibold text-orange-300">🏎️ Trade-In Appraisal & VIP Drive</p>
+                <p class="text-slate-300 text-[11px] leading-relaxed">
+                  Hi Vikram, preliminary appraisal on your <b>2022 BMW 330i</b> is <b>\$24,000 - \$26,600 USD</b> towards the <b>Porsche Macan GTS</b>.
+                </p>
+                <p class="text-[10px] text-slate-400">Tap below to select your private Saturday track slot:</p>
+              </div>
+
+              <div class="space-y-2 pt-1">
+                <button onclick="simulateDriveConfirm()" class="w-full py-2 px-3 rounded-xl bg-orange-600 hover:bg-orange-500 font-bold text-white text-xs flex items-center justify-center space-x-2 shadow transition">
+                  <i data-lucide="check" class="w-4 h-4"></i>
+                  <span>Lock Saturday VIP Test Drive</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="drive-sim-feedback" class="p-3 bg-slate-100 rounded-xl text-xs text-slate-600 border border-slate-200 text-center">
+            Tap the button above to simulate buyer test drive confirmation.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- MODULE 2: TRADE-IN CALCULATOR STUDIO -->
+    <div id="view-tradein-calc" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center space-x-2">
+            <i data-lucide="calculator" class="w-5 h-5 text-orange-600"></i>
+            <span>Algorithmic Trade-In Equity Valuation Matrix</span>
+          </h2>
+          <p class="text-xs text-slate-500">Calculates accurate equity valuation ranges based on vehicle age, mileage, and depreciation curve</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Vehicle Year & Make</label>
+            <input type="text" value="2022 BMW 330i M-Sport" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Odometer Mileage</label>
+            <input type="text" value="28,500 miles" class="w-full mt-1 text-xs px-3 py-2 border border-slate-300 rounded-lg">
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-700">Estimated Equity Range</label>
+            <div class="w-full mt-1 text-xs px-3 py-2 bg-emerald-50 text-emerald-800 font-bold rounded-lg border border-emerald-200">
+              \$24,097 - \$26,633 USD
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODULE 3: SHOWROOM ROI -->
+    <div id="view-showroom-roi" class="hidden space-y-6">
+      <div class="glass-card rounded-2xl p-6 shadow-sm space-y-4">
+        <h2 class="text-lg font-bold text-slate-900">Showroom Footfall & Gross Profit Analytics</h2>
+        <p class="text-xs text-slate-600">45-second WhatsApp response increased showroom appointment attendance by 38%.</p>
+        <div class="text-2xl font-black text-slate-900">+\$38,500 In Additional Monthly Gross Profit (15.4x Net ROI)</div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function switchTab(tabId) {
+      const tabs = ['test-drives', 'tradein-calc', 'showroom-roi'];
+      tabs.forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabId) {
+          view.classList.remove('hidden');
+          btn.className = "tab-active pb-4 pt-4 transition";
+        } else {
+          view.classList.add('hidden');
+          btn.className = "pb-4 pt-4 hover:text-slate-900 transition";
+        }
+      });
+      lucide.createIcons();
+    }
+
+    function simulateDriveConfirm() {
+      const out = document.getElementById('drive-sim-feedback');
+      out.className = "p-3 bg-emerald-50 rounded-xl text-xs text-emerald-800 border border-emerald-200";
+      out.innerHTML = `<b>🏎️ Saturday 11:30 AM Locked!</b><br>Porsche Macan GTS pre-inspection assigned. Sales floor alerted in 0.8s.`;
+    }
+  </script>
+</body>
+</html>

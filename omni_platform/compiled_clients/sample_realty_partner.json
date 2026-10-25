@@ -1,0 +1,14 @@
+{
+  "client_id": "vanguard_realty",
+  "business_name": "Vanguard Luxury Realty Group",
+  "industry": "real_estate_high_ticket_leads",
+  "domain": "vanguardrealty.com",
+  "contact_email": "broker@vanguardrealty.com",
+  "notification_channel": {
+    "type": "whatsapp",
+    "target": "+15125550199"
+  },
+  "custom_variables": {
+    "webhook_secret": "sec_vanguard_realty_99"
+  }
+}

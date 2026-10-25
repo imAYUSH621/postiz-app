@@ -1,0 +1,3 @@
+@echo off
+echo Launching Blackwood & Sterling LLP End-Client Portal...
+start client_portal.html
