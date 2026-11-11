@@ -195,27 +195,24 @@ class TestOmniStuInvariants(unittest.TestCase):
             self.assertGreater(os.path.getsize(f), 1000)
 
     # ----------------------------------------------------
-    # AC-7: Channel Matrix & Jitter Verification
+    # AC-7: Proposed Channel Matrix & Deterministic Schedule Hints
     # ----------------------------------------------------
-    def test_ac7_channel_matrix_jitter_and_differentiation(self):
-        """Verify that all 9 Instagram accounts have minimum 30-minute staggered spacing."""
+    def test_ac7_channel_matrix_is_proposed_disabled_and_deterministic(self):
+        """Verify logical channel labels are disabled and planned offsets are stable."""
         matrix_path = os.path.join(ROOT_DIR, "omnistu_channel_matrix.json")
         self.assertTrue(os.path.exists(matrix_path))
         with open(matrix_path, "r", encoding="utf-8") as mf:
             matrix = json.load(mf)
 
+        self.assertEqual(matrix["status"], "proposed_unverified")
+        self.assertIn("editorial hints", matrix["routing_note"])
         ig_channels = [c for c in matrix["channels"] if c["platform"] == "instagram"]
-        self.assertEqual(len(ig_channels), 9, "Must configure exactly 9 Instagram accounts")
-
-        # Check jitter offsets are ascending and spaced by >= 30 mins
-        offsets = [c["jitter_offset_mins"] for c in ig_channels]
-        for i in range(1, len(offsets)):
-            spacing = offsets[i] - offsets[i - 1]
-            self.assertGreaterEqual(
-                spacing,
-                matrix["anti_spam_jitter_minutes_min"],
-                f"Spacing between IG {i} and {i-1} is {spacing}m, must be >= {matrix['anti_spam_jitter_minutes_min']}m"
-            )
+        self.assertEqual(len(ig_channels), 9, "Expected nine proposed Instagram labels")
+        offsets = [c["schedule_offset_mins"] for c in ig_channels]
+        self.assertEqual(offsets, sorted(offsets))
+        self.assertEqual(len(offsets), len(set(offsets)))
+        self.assertTrue(all(c["enabled"] is False for c in matrix["channels"]))
+        self.assertTrue(all(c["postiz_integration_id"] is None for c in matrix["channels"]))
 
 if __name__ == "__main__":
     unittest.main()

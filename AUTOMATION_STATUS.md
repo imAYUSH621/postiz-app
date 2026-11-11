@@ -2,7 +2,7 @@
 
 > **Current state (2026-11-11):** DEVELOPMENT / LIVE DISTRIBUTION UNVERIFIED. Historical test and deployment claims below are not current production evidence.
 > **DNS probe from the current workstation:** `auto.omnistu.com` and `n8n.omnistu.com` did not resolve; no live API or publishing check could be completed.
-> **Current verification:** the distribution workflow contract suite passed 5/5 on 2026-11-11. These tests do not prove remote deployment, OAuth, channel connectivity, or successful posts.
+> **Current verification:** the Postiz local invariant suite passed 8/8 and distribution workflow contract suite passed 5/5 on 2026-11-11. These tests do not prove remote deployment, OAuth, channel connectivity, or successful posts.
 > **OAuth/channel setup:** still requires the account owner to connect and verify each destination.
 > **Costs and VM status:** not verified in this audit. Do not rely on older zero-cost / stopped-VM figures without a fresh cloud check.
 
@@ -48,7 +48,7 @@ flowchart TD
         Postiz --> Storage[("Local / MinIO / S3\n(Media Assets)")]
     end
 
-    subgraph Channels["4. Destination Channels (Staggered Jitter Matrix)"]
+    subgraph Channels["4. Proposed Channels (deterministic editorial schedule hints)"]
         Postiz -->|Offset +0m| IG1["IG: @omnistu.main (Flagship)"]
         Postiz -->|Offset +35m| IG2["IG: @omnistu.tech (Tech/AI)"]
         Postiz -->|Offset +70m| IG3["IG: @omnistu.fashion (Lifestyle)"]
@@ -75,18 +75,18 @@ In accordance with **AGY Rule 1 (Traceable Evidence)**, every component is class
 
 | Component | Repository Path / Service | Classification | Operational Status | Evidence & Verification Notes |
 |:---|:---|:---:|:---:|:---|
-| **Postiz Core Stack** | `ghcr.io/gitroomhq/postiz-app:latest` | `VERIFIED` | Production Active (Port 4007) | Latest upstream commit `08b1e6b4` (v2.25.1+), Docker CE 29.9.1, Compose 5.6.0. PM2 `frontend`, `backend`, `orchestrator` online (0 restarts). |
-| **Temporal Workflow Stack** | `temporalio/auto-setup:1.28.1` | `VERIFIED` | Production Active (Port 7233 / UI: 8080) | Temporal Server, Postgres 16 persistence, Elasticsearch visibility, and Temporal UI running. Active task queues registered for all social networks. |
-| **GCP Cloud VM** | `postiz-prod-vm` (`asia-south1-a`) | `VERIFIED` | Running & Verified | Upgraded to `e2-standard-2` (2 vCPUs, 8 GB RAM). All 8 containers healthy and responding. |
-| **n8n Orchestrator** | `docker.n8n.io/n8nio/n8n:latest` | `VERIFIED` | Production Active (Port 5678) | Hosted on VM alongside Postiz, accessible via IAP tunnel. |
-| **Carousel Generator** | [`omnistu_carousel_generator.py`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/omnistu_carousel_generator.py) | `VERIFIED` | Active / 100% Pass | Generates high-res 1080x1350 PNG slides & PDF carousels locally via Pillow with zero external API calls. |
-| **Intake Watcher** | [`omnistu_intake_watcher.py`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/omnistu_intake_watcher.py) | `VERIFIED` | Active / 100% Pass | SHA256 checksumming, duplicate detection, file stability check, and atomic campaign staging. |
-| **Channel Matrix** | [`omnistu_channel_matrix.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/omnistu_channel_matrix.json) | `VERIFIED` | Active / 100% Pass | 9 Instagram channels differentiated by niche and tone, staggered by 35-minute jitter offsets (+0m to +280m). |
+| **Postiz Core Stack** | Postiz source repository and API client | `SOURCE AVAILABLE` | Runtime unverified | Configured host DNS did not resolve from this workstation; no current service, OAuth, or posting check succeeded. |
+| **Temporal Workflow Stack** | Historical deployment notes | `UNVERIFIED` | Runtime unverified | No current service telemetry or deployment check is available in this audit. |
+| **GCP Cloud VM** | Historical `postiz-prod-vm` notes | `UNVERIFIED` | Cloud state unverified | Prior running/stopped claims are historical; no current cloud API check was performed. |
+| **n8n Orchestrator** | n8n workflow drafts | `SOURCE AVAILABLE` | Runtime unverified | Configured n8n host DNS did not resolve; workflows remain inactive drafts. |
+| **Carousel Generator** | Local carousel generator | `LOCAL IMPLEMENTATION` | Local invariant test passed | Current 8/8 invariant run generated and checked local PNG/PDF output; no remote service claim. |
+| **Intake Watcher** | Local intake watcher | `LOCAL IMPLEMENTATION` | Local invariant test passed | Current test covered file stability, SHA256 deduplication, staging, and duplicate rejection; webhook delivery is unverified. |
+| **Channel Matrix** | `omnistu_channel_matrix.json` | `PROPOSED` | Disabled; integration IDs missing | 12 logical labels only. Every entry has `enabled=false` and `postiz_integration_id=null`; influencer channels are not mapped here. |
 | **Workflow A (Video package intake)** | [`n8n_workflows/workflow_a_video_intake.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/n8n_workflows/workflow_a_video_intake.json) | `DRAFT` | Not activated | Validated package intake and Postiz payload construction; expects pre-uploaded media and refuses all destinations until real integration IDs are allowlisted. |
 | **Workflow B (Carousel package intake)** | [`n8n_workflows/workflow_b_product_carousel.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/n8n_workflows/workflow_b_product_carousel.json) | `DRAFT` | Not activated | Same guarded Postiz path for prepared carousel packages; media generation/upload must happen upstream. |
 | **Workflow C (Read-only monitor)** | [`n8n_workflows/workflow_c_reconciliation.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/n8n_workflows/workflow_c_reconciliation.json) | `DRAFT` | Not activated | Queries recent posts and reports API-reported failures; never resubmits a post. |
-| **Invariant Test Suite** | [`tests/test_postiz_invariants.py`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/tests/test_postiz_invariants.py) | `VERIFIED` | 8/8 Tests Pass | Formally tests SSRF prevention, constant-time auth, retry limits, PII masking, and file deduplication. |
-| **Sandbox & Test Strategy** | [`SANDBOX_AND_TEST_KEYS.md`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/SANDBOX_AND_TEST_KEYS.md) | `VERIFIED` | Complete Playbook | Clarifies sandbox isolation, eliminates key-borrowing risks, and details 3-minute official test key setups. |
+| **Invariant Test Suite** | `tests/test_postiz_invariants.py` | `LOCAL TESTED` | 8/8 pass on 2026-11-11 | Covers local input handling, the disabled logical channel matrix, and code-level invariants; it does not verify remote production. |
+| **Sandbox & Test Strategy** | `SANDBOX_AND_TEST_KEYS.md` | `DOCUMENTATION` | Runbook present | Instructions are not evidence of a deployed sandbox or connected accounts. |
 
 ---
 

@@ -2,8 +2,8 @@
   "system": "OmniStu Multi-Channel Matrix",
   "version": "1.0.0",
   "default_timezone": "Asia/Kolkata",
-  "anti_spam_jitter_minutes_min": 30,
-  "anti_spam_jitter_minutes_max": 75,
+  "status": "proposed_unverified",
+  "routing_note": "Logical labels only; keep disabled until ownership and actual Postiz integration IDs are verified. Schedule offsets are editorial hints, not anti-abuse controls.",
   "channels": [
     {
       "id": "ig_omnistu_main",
@@ -15,7 +15,9 @@
       "tone": "Authoritative, modern, inspiring",
       "preferred_formats": ["reel", "carousel_4x5"],
       "posting_window": "11:00-13:00",
-      "jitter_offset_mins": 0
+      "schedule_offset_mins": 0,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "ig_omnistu_sellers",
@@ -27,7 +29,9 @@
       "tone": "Practical, growth-oriented, ROI-focused",
       "preferred_formats": ["carousel_4x5", "reel"],
       "posting_window": "14:00-16:00",
-      "jitter_offset_mins": 35
+      "schedule_offset_mins": 35,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "ig_omnistu_tech",
@@ -39,7 +43,9 @@
       "tone": "Tech-savvy, analytical, actionable",
       "preferred_formats": ["reel", "single_infographic"],
       "posting_window": "16:30-18:00",
-      "jitter_offset_mins": 70
+      "schedule_offset_mins": 70,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "ig_omnistu_deals",
@@ -51,7 +57,9 @@
       "tone": "Urgent, exciting, consumer-friendly",
       "preferred_formats": ["story", "reel", "carousel_4x5"],
       "posting_window": "19:00-21:00",
-      "jitter_offset_mins": 105
+      "schedule_offset_mins": 105,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "ig_omnistu_creatives",
@@ -63,7 +71,9 @@
       "tone": "Aesthetic, creative, inspiring",
       "preferred_formats": ["carousel_4x5", "reel"],
       "posting_window": "12:00-14:00",
-      "jitter_offset_mins": 140
+      "schedule_offset_mins": 140,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "ig_omnistu_services",
@@ -75,7 +85,9 @@
       "tone": "Professional, credible, structured",
       "preferred_formats": ["carousel_4x5", "reel"],
       "posting_window": "15:00-17:00",
-      "jitter_offset_mins": 175
+      "schedule_offset_mins": 175,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "ig_omnistu_founders",
@@ -87,7 +99,9 @@
       "tone": "Raw, candid, motivational",
       "preferred_formats": ["reel", "carousel_4x5"],
       "posting_window": "08:30-10:30",
-      "jitter_offset_mins": 210
+      "schedule_offset_mins": 210,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "ig_omnistu_campus",
@@ -99,7 +113,9 @@
       "tone": "Relatable, energetic, youthful",
       "preferred_formats": ["reel", "meme_infographic"],
       "posting_window": "17:00-19:00",
-      "jitter_offset_mins": 245
+      "schedule_offset_mins": 245,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "ig_omnistu_global",
@@ -111,7 +127,9 @@
       "tone": "International, regulatory, business-focused",
       "preferred_formats": ["carousel_4x5", "reel"],
       "posting_window": "21:30-23:00",
-      "jitter_offset_mins": 280
+      "schedule_offset_mins": 280,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "li_omnistu_company",
@@ -123,7 +141,9 @@
       "tone": "Thought leadership, executive, industry benchmark",
       "preferred_formats": ["document_pdf_carousel", "single_image_article"],
       "posting_window": "09:00-11:00",
-      "jitter_offset_mins": 15
+      "schedule_offset_mins": 15,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "yt_omnistu_shorts",
@@ -135,7 +155,9 @@
       "tone": "Punchy, educational, high-retention",
       "preferred_formats": ["vertical_short", "horizontal_video"],
       "posting_window": "18:00-20:00",
-      "jitter_offset_mins": 45
+      "schedule_offset_mins": 45,
+      "enabled": false,
+      "postiz_integration_id": null
     },
     {
       "id": "tg_omnistu_announcements",
@@ -147,7 +169,9 @@
       "tone": "Direct, actionable, clean markdown with inline link",
       "preferred_formats": ["text_with_photo", "short_clip"],
       "posting_window": "Anytime",
-      "jitter_offset_mins": 0
+      "schedule_offset_mins": 0,
+      "enabled": false,
+      "postiz_integration_id": null
     }
   ]
 }

@@ -21,7 +21,7 @@
 | **TC-07** | **Simulation Mode Isolation** | Mock mode intercepts external webhooks without mutation | `test_inv3_simulation_mode_never_triggers_live_mutation` | **PASS** |
 | **TC-08** | **Bounded Retry Cascade** | Halts at max 3 retries with exponential backoff on 429/503 | `test_inv4_bounded_retry_cascade` | **PASS** |
 | **TC-09** | **PII & Secret Redaction** | Recursively masks tokens, secrets, and phone numbers | `test_inv5_secret_and_pii_redaction` | **PASS** |
-| **TC-10** | **9-Channel Staggered Jitter** | Verifies ≥30 min offsets across 9 Instagram accounts | `test_ac7_channel_matrix_jitter_and_differentiation` | **PASS** |
+| **TC-10** | **Historical Channel Schedule Shape** | Historical test checked ≥30-minute offsets in logical Instagram labels; it did not verify accounts or Postiz integrations | `test_ac7_channel_matrix_jitter_and_differentiation` (historical) | **HISTORICAL PASS ONLY** |
 | **TC-11** | **Workflow A (Video) Graph** | Verifies JSON schema, node linkages, and prompt hooks | `json.load(open('workflow_a_video_intake.json'))` | **PASS** |
 | **TC-12** | **Workflow B (Carousel) Graph**| Verifies webhook trigger, Python execution, and dispatch | `json.load(open('workflow_b_product_carousel.json'))` | **PASS** |
 | **TC-13** | **Workflow C (Reconcile) Graph**| Verifies empty-array guard, triage rules, and alerts | `json.load(open('workflow_c_reconciliation.json'))` | **PASS** |

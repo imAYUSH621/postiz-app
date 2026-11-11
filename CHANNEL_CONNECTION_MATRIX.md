@@ -2,25 +2,25 @@
 
 > **Status (2026-11-11):** Proposed logical routing matrix only. Account ownership, OAuth, Postiz integration IDs, posting capabilities, and schedule windows have not been verified. Values such as `ig_omnistu_main` are labels and must be mapped to real Postiz integration IDs before use.
 
-> **Anti-Spam Directive:** Invariant AC-7 (Minimum 30-minute staggered jitter between channel dispatches)
-> **Total Active Destinations:** 12 Channels (9 Instagram Niches + LinkedIn + YouTube + Telegram)
-> **Last Verified:** 2026-10-16
+> **Status:** 12 proposed logical labels only (9 Instagram + LinkedIn + YouTube + Telegram). No live Postiz integration IDs or OAuth connections are verified; all entries remain disabled.
+> **Scheduling:** Matrix offsets are deterministic editorial planning hints. They are not an anti-spam guarantee or a way to bypass platform rate limits. Respect each platform's published limits and the channel's own cadence policy.
+> **Influencer channels:** Not mapped in this company matrix; each persona needs its own verified channel ownership and Postiz integration IDs.
 
 ---
 
 ## 1. Multi-Channel Distribution Strategy
 
-OmniStu's audience spans vendors, university students, high-tech enthusiasts, fashion shoppers, and creators. Rather than broadcasting generic duplicate messages across all accounts—which triggers social platform shadowbans and engagement collapse—OmniStu employs **Niche Persona Differentiation** and **Algorithmic Staggering**:
+OmniStu's planned audience spans vendors, university students, high-tech enthusiasts, fashion shoppers, and creators. This matrix proposes channel-specific content themes and deterministic posting windows. It does not claim account ownership, active integrations, or protection from platform enforcement.
 
 1. **Persona Differentiation:** Each channel features a distinct brand identity, tailored hook, vocabulary, and call-to-action (CTA).
-2. **Algorithmic Staggering:** Dispatches are separated by **35-minute offsets** spanning 4.6 hours across the 9 Instagram accounts.
+2. **Planned schedules:** The listed offsets provide repeatable editorial sequencing where suitable. Final timestamps must also satisfy the verified channel policy, audience time zone, and the platform's current limits.
 3. **Format Optimization:** Carousels render as 1080x1350 PNG for Instagram and multi-page PDF for LinkedIn; video renders as 1080x1920 9:16 for Reels and YouTube Shorts.
 
 ---
 
-## 2. Instagram 9-Channel Niche Matrix
+## 2. Proposed Instagram Channel Labels
 
-| Channel Key | Instagram Handle | Niche Focus | Tone & Persona | Post Format | Staggered Offset | Content Rules |
+| Channel Key | Proposed Instagram Handle | Niche Focus | Tone | Post Format | Planned Offset | Content Rules |
 |:---|:---|:---|:---|:---:|:---:|:---|
 | `ig_main` | `@omnistu.main` | Flagship & Brand | Authoritative, Visionary | Carousel / Reel | **+0 min** | High-level company milestones, ecosystem announcements, hero product launches. |
 | `ig_tech` | `@omnistu.tech` | Tech, AI & Code | Analytical, Educational | Carousel / Code | **+35 min** | Architecture breakdowns, automation tutorials, dev updates, AI workflow tips. |
@@ -46,8 +46,8 @@ OmniStu's audience spans vendors, university students, high-tech enthusiasts, fa
 
 ## 4. Platform Prerequisites & Connection Procedures
 
-### 4.1 Meta / Instagram Connection (9 Accounts)
-To authenticate the 9 Instagram accounts inside Postiz:
+### 4.1 Meta / Instagram Connection (proposed 9 labels)
+To verify and connect an Instagram account in Postiz:
 1. Ensure each Instagram account is a **Professional / Business Account**.
 2. Link each Instagram account to a corresponding **Facebook Page** within Meta Business Suite.
 3. In Postiz Web UI (`http://localhost:4007`), navigate to **Integrations -> Instagram**.

@@ -32,10 +32,10 @@
   When parsed and schema-validated,
   Then they contain all required nodes, triggers, error catchers, and Postiz API dispatch blocks.
 
-- **AC-7 (Multi-Account Channel Matrix & Staggering):**
-  Given the 9 Instagram accounts, LinkedIn pages, and YouTube channels,
-  When a campaign is scheduled across the channel matrix,
-  Then each channel receives a platform-tailored caption variant and a staggered schedule timestamp (minimum 30-minute jitter).
+- **AC-7 (Persona-Owned Channel Routing & Scheduling):**
+  Given a verified persona-to-Postiz integration registry,
+  When a campaign is scheduled,
+  Then each destination must belong to the requested persona, use the matching platform, receive its approved content variant, and fit that channel's explicit cadence policy. Schedule offsets are deterministic planning values and must never be used to bypass rate limits or enforcement.
 
 - **AC-8 (Adversarial Error Handling & Bounded Retry):**
   Given simulated 429 rate limit or 503 gateway errors from Postiz or social endpoints,

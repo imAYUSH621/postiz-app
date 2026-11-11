@@ -1,4 +1,6 @@
-# EVIDENCE.md: Immutable Verification Ledger
+# EVIDENCE.md: Historical Verification Ledger
+
+> This ledger records reported checks from 2026-10-16. It is not evidence of current cloud, Postiz, n8n, OAuth, or channel availability. Current workstation verification is limited to the tests and network checks dated in `AUTOMATION_STATUS.md` and `DISTRIBUTION_READINESS_AUDIT_2026-11-11.md`.
 
 ## 1. Environment & Infrastructure Baseline
 - **Date/Time:** 2026-10-16T12:35:00+05:30
@@ -24,7 +26,7 @@
 | **AC-4** | Local Intake Watcher & Deduplication | SHA256 checksumming, atomic staging | **PASS** | `test_ac4_intake_watcher_and_deduplication` (PASS) |
 | **AC-5** | Zero-Cost Carousel & Graphic Engine | 1080x1350 PNG slides & LinkedIn PDF | **PASS** | `omnistu_carousel_generator.py` (5 files generated in `./test_carousels`) |
 | **AC-6** | n8n Workflow Graph Integrity | Blueprints for Workflows A, B, and C | **PASS** | 3 JSON workflow definitions validated in `n8n_workflows/` |
-| **AC-7** | 9-Channel Instagram & LinkedIn Matrix | 9 IG niches with >=30 min staggered jitter | **PASS** | `test_ac7_channel_matrix_jitter_and_differentiation` (PASS) |
+| **AC-7** | Proposed Channel Matrix Structure | 9 logical Instagram labels with stable, sorted schedule hints; integrations unverified | **CURRENT LOCAL CHECK** | `test_ac7_channel_matrix_is_proposed_disabled_and_deterministic` verifies disabled labels, not live channels |
 | **AC-8** | Adversarial Retries & Circuit Breaking | Bounded exponential backoff (max 3 retries) | **PASS** | `test_inv4_bounded_retry_cascade` (PASS) |
 | **AC-9** | Cost Containment & VM Shutdown | Stop VM to avoid idle billing | **PASS** | `postiz-prod-vm` verified in `TERMINATED` state |
 

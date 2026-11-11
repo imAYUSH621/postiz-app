@@ -21,9 +21,9 @@
 
 ## 2. Invariant Risk & Circuit Breaker Analysis
 
-1. **Anti-Spam Jitter Protection:**
-   - *Risk:* Broadcasting identical copy or simultaneous uploads across the 9 Instagram accounts triggers Meta shadowbans.
-   - *Defense:* The channel matrix strictly enforces **35-minute progressive jitter offsets** (+0m, +35m, +70m ... +280m) and distinct niche persona prompt hooks.
+1. **Unverified Persona-to-Channel Ownership:**
+   - *Risk:* A campaign can be routed to the wrong creator or company channel if logical labels are mistaken for live Postiz integration IDs.
+   - *Defense:* The proposed channel matrix is disabled and contains no Postiz integration IDs. Keep destinations blocked until ownership, platform, persona, and integration identity are verified. Use deterministic editorial schedules only; they do not bypass platform limits.
 2. **Exponential Backoff & Dead-Letter Routing:**
    - *Risk:* 429 Rate limits or transient 503 errors trigger infinite retry loops.
    - *Defense:* n8n Workflow C enforces bounded exponential backoff (`2^attempt * 30s`) capped at **max 3 retries**, after which jobs route to Telegram dead-letter triage.
