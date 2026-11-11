@@ -2,13 +2,15 @@
 
 > **Current state (2026-11-11):** DEVELOPMENT / LIVE DISTRIBUTION UNVERIFIED. Historical test and deployment claims below are not current production evidence.
 > **DNS probe from the current workstation:** `auto.omnistu.com` and `n8n.omnistu.com` did not resolve; no live API or publishing check could be completed.
-> **Current verification:** local invariant suite passed 8/8 on 2026-11-11. These tests do not prove remote deployment, OAuth, channel connectivity, or successful posts.
+> **Current verification:** the distribution workflow contract suite passed 5/5 on 2026-11-11. These tests do not prove remote deployment, OAuth, channel connectivity, or successful posts.
 > **OAuth/channel setup:** still requires the account owner to connect and verify each destination.
 > **Costs and VM status:** not verified in this audit. Do not rely on older zero-cost / stopped-VM figures without a fresh cloud check.
 
 ## Current audit correction — 2026-11-11
 
 The `END_TO_END_TEST_REPORT.md` records local and historical checks; it does not demonstrate that a live post has been published and reconciled through the current deployment. The three n8n workflow templates have been corrected in the audit branch for the Postiz API shape and now use credential-store authentication, but remain inactive drafts. They require the actual Postiz URL, raw API-key credential, verified integration IDs and an end-to-end pilot before activation. See `DISTRIBUTION_READINESS_AUDIT_2026-11-11.md`.
+
+The older combined workflow at `omni_platform/workflows/05_omnistu_content_autopilot/content_01_omnistu_video_intake_postiz_scheduler.json` is explicitly deprecated and inactive. Its direct internal Postiz URL, missing Postiz credential, and placeholder account IDs do not meet the current API or channel-allowlist contract. Use the audited `n8n_workflows/workflow_a_video_intake.json` draft for prepared video packages instead.
 
 ---
 

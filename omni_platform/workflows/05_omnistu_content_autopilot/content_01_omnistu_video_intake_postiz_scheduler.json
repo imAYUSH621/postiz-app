@@ -1,5 +1,6 @@
 {
-  "name": "OmniStu - Creator Video Intake & Postiz Multi-Channel Autopilot",
+  "name": "DEPRECATED - OmniStu Creator Video Intake (use n8n_workflows/workflow_a_video_intake.json)",
+  "active": false,
   "nodes": [
     {
       "parameters": {

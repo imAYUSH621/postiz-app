@@ -11,6 +11,7 @@ FILES = (
     "workflow_b_product_carousel.json",
     "workflow_c_reconciliation.json",
 )
+LEGACY_COMBINED_WORKFLOW = ROOT / "omni_platform" / "workflows" / "05_omnistu_content_autopilot" / "content_01_omnistu_video_intake_postiz_scheduler.json"
 
 
 def read_workflow(filename):
@@ -18,6 +19,13 @@ def read_workflow(filename):
 
 
 class DistributionWorkflowTests(unittest.TestCase):
+    def test_legacy_combined_flow_is_explicitly_deprecated_and_inactive(self):
+        workflow = json.loads(LEGACY_COMBINED_WORKFLOW.read_text(encoding="utf-8"))
+        self.assertFalse(workflow.get("active", True))
+        self.assertTrue(workflow["name"].startswith("DEPRECATED -"))
+        request = next(node for node in workflow["nodes"] if node.get("name") == "Dispatch to Postiz Production API")
+        self.assertFalse(request.get("credentials"))
+
     def test_all_templates_are_parseable_inactive_and_have_valid_graphs(self):
         for filename in FILES:
             with self.subTest(filename=filename):
