@@ -1,53 +1,50 @@
 {
-  "name": "OmniStu - Workflow A (Video Intake to Postiz Multi-Channel)",
+  "name": "DRAFT - Generated Video Package to Postiz (configure auth before activation)",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
         "path": "omnistu-video-intake",
         "responseMode": "onReceived",
-        "options": {}
+        "options": {},
+        "authentication": "headerAuth"
       },
       "id": "node-webhook-intake",
-      "name": "Webhook - Video Intake",
+      "name": "Webhook - Prepared Video Package",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 1.1,
-      "position": [250, 300]
-    },
-    {
-      "parameters": {
-        "jsCode": "// Validate intake payload and prepare AI prompt\nconst item = $input.first().json;\nif (!item.campaign_id || !item.staged_file) {\n  throw new Error('Invalid manifest: missing campaign_id or staged_file');\n}\n\nreturn [{\n  json: {\n    campaign_id: item.campaign_id,\n    file_path: item.staged_file,\n    media_type: item.media_type,\n    prompt: `You are the OmniStu Lead Growth Architect. Given the video title/topic: \"${item.original_filename}\", generate 3 distinct, platform-tailored post variants:\\n1. Instagram Reel: Short visual hook (under 120 chars), high energy, 5 targeted hashtags, CTA to comment 'OMNI'.\\n2. LinkedIn B2B Post: Professional value-focused breakdown, 3 key takeaways, strategic CTA with omnistu.com link.\\n3. YouTube Shorts: Clickable title under 60 chars, concise description, #Shorts #OmniStu.`\n  }\n}];"
-      },
-      "id": "node-prepare-prompt",
-      "name": "Prepare Campaign Data",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [480, 300]
-    },
-    {
-      "parameters": {
-        "model": "gpt-4o-mini",
-        "options": {
-          "temperature": 0.7
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Campaign Webhook Secret"
         }
       },
-      "id": "node-ai-variants",
-      "name": "OpenAI / Claude - Generate Variants",
-      "type": "@n8n/n8n-nodes-langchain.openAi",
-      "typeVersion": 1.3,
-      "position": [700, 300]
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const envelope = $input.first().json;\nconst campaign = envelope.body ?? envelope;\nif (!campaign.campaign_id || !campaign.scheduled_at || !Array.isArray(campaign.destinations) || campaign.destinations.length === 0) {\n  throw new Error('Expected campaign_id, scheduled_at, and non-empty destinations');\n}\nconst type = campaign.post_type || 'schedule';\nif (!['schedule', 'draft'].includes(type)) throw new Error('Only schedule and draft are allowed');\nconst date = new Date(campaign.scheduled_at);\nif (Number.isNaN(date.getTime())) throw new Error('scheduled_at must be a valid ISO timestamp');\nif (type === 'schedule' && date.getTime() <= Date.now()) throw new Error('scheduled_at must be in the future');\nconst allowedIds = []; // Add verified Postiz integration IDs here before activation.\nif (allowedIds.length === 0) throw new Error('Add verified Postiz integration IDs to allowedIds before activation');\nconst campaignMedia = campaign.media;\nconst posts = campaign.destinations.map((destination) => {\n  const integrationId = destination.integration_id;\n  const provider = destination.settings?.__type || destination.platform;\n  const content = destination.content;\n  const media = destination.media || campaignMedia;\n  if (typeof integrationId !== 'string' || !integrationId) throw new Error('Each destination needs a real Postiz integration_id');\n  if (!allowedIds.includes(integrationId)) throw new Error('Destination integration is not allowlisted');\n  if (typeof provider !== 'string' || !provider) throw new Error('Each destination needs a Postiz provider settings.__type');\n  if (typeof content !== 'string' || (!content.trim() && !Array.isArray(media))) throw new Error('Each destination needs content or media');\n  if (!Array.isArray(media) || media.length === 0 || media.some((item) => !item?.id || !item?.path)) throw new Error('Each destination needs pre-uploaded Postiz media objects with id and path');\n  return {\n    integration: { id: integrationId },\n    value: [{ content, image: media }],\n    settings: { ...(destination.settings || {}), __type: provider },\n  };\n});\nreturn [{ json: { campaign_id: campaign.campaign_id, postizPayload: { type, date: date.toISOString(), shortLink: false, tags: [], posts } } }];"
+      },
+      "id": "node-prepare-prompt",
+      "name": "Validate Video Package & Build Postiz Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "http://localhost:4007/api/posts",
+        "url": "https://YOUR-POSTIZ-HOST/api/public/v1/posts",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
-            },
             {
               "name": "Content-Type",
               "value": "application/json"
@@ -56,42 +53,51 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"type\": \"reel\",\n  \"content\": \"{{$json.ig_variant.caption}}\",\n  \"media\": [\"{{$json.uploaded_media_url}}\"],\n  \"scheduledAt\": \"{{$json.scheduled_timestamp}}\",\n  \"integrations\": [\"{{$json.target_channel_id}}\"]\n}",
+        "jsonBody": "={{$json.postizPayload}}",
         "options": {
           "timeout": 30000
-        }
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "id": "node-postiz-publish",
-      "name": "Postiz API - Dispatch Schedule",
+      "name": "Postiz Public API - Create Post",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [950, 300]
-    },
-    {
-      "parameters": {
-        "chatId": "={{$env.TELEGRAM_ADMIN_CHAT_ID}}",
-        "text": "=🚀 OmniStu Campaign {{$json.campaign_id}} Scheduled Successfully across {{$json.channels_count}} channels!\\nStatus: Verified in Postiz",
-        "additionalFields": {}
-      },
-      "id": "node-telegram-alert",
-      "name": "Telegram - Alert Admin",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [1200, 300]
+      "position": [
+        950,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Postiz Raw API Key"
+        }
+      }
     }
   ],
   "connections": {
-    "Webhook - Video Intake": {
-      "main": [[{"node": "Prepare Campaign Data", "type": "main", "index": 0}]]
+    "Webhook - Prepared Video Package": {
+      "main": [
+        [
+          {
+            "node": "Validate Video Package & Build Postiz Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
-    "Prepare Campaign Data": {
-      "main": [[{"node": "OpenAI / Claude - Generate Variants", "type": "main", "index": 0}]]
-    },
-    "OpenAI / Claude - Generate Variants": {
-      "main": [[{"node": "Postiz API - Dispatch Schedule", "type": "main", "index": 0}]]
-    },
-    "Postiz API - Dispatch Schedule": {
-      "main": [[{"node": "Telegram - Alert Admin", "type": "main", "index": 0}]]
+    "Validate Video Package & Build Postiz Payload": {
+      "main": [
+        [
+          {
+            "node": "Postiz Public API - Create Post",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   }
 }

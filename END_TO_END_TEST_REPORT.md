@@ -1,9 +1,10 @@
-# END_TO_END_TEST_REPORT.md — OmniStu 20-Point Verification Ledger
+# END_TO_END_TEST_REPORT.md — Historical OmniStu Verification Ledger
 
-> **Standard:** Ray-56 Standard & AGY Global Governance Rule 2 (Discovery, Inspection, Execution, Validation)  
-> **Test Harness:** `tests/test_postiz_invariants.py`, `verify_postiz_deployment.py`, GCP Compute API  
-> **Overall Matrix Status:** **20 / 20 PASS (100% Verified)**  
-> **Date of Execution:** 2026-10-16  
+> **Standard:** Ray-56 Standard & AGY Global Governance Rule 2 (Discovery, Inspection, Execution, Validation)
+> **Test Harness:** `tests/test_postiz_invariants.py`, `verify_postiz_deployment.py`, GCP Compute API
+> **Historical Matrix Status:** **20 / 20 reported PASS on 2026-10-16**
+> **Current status (2026-11-11):** This report has not been rerun end-to-end. It does not prove live channel OAuth, a successful public post, or current production availability. A current local-only invariant run passed 8/8; public host DNS did not resolve from the audit workstation. See `DISTRIBUTION_READINESS_AUDIT_2026-11-11.md`.
+> **Date of historical execution:** 2026-10-16
 
 ---
 

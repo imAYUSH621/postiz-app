@@ -1,8 +1,10 @@
 # REMAINING_USER_ACTIONS.md — OmniStu Marketing Activation Checklist
 
-> **Mission Objective:** Minimal manual work for the user. 95% of infrastructure, local generation, validation, and workflow orchestration is automated.  
-> **Remaining Scope:** Social platform OAuth authorization (Meta, LinkedIn, YouTube, Telegram) which legally requires interactive user consent.  
-> **Time Required:** ~10 minutes total.  
+> **Readiness correction (2026-11-11):** These are historical setup notes, not proof the deployment is live. The hostnames did not resolve from the audit workstation, channel OAuth is not verified, and the bundled n8n templates are not ready to activate. Do not follow an old callback URL until the actual Postiz base URL and current OAuth settings are confirmed. See `DISTRIBUTION_READINESS_AUDIT_2026-11-11.md`.
+
+> **Mission Objective:** Minimal manual work for the user. 95% of infrastructure, local generation, validation, and workflow orchestration is automated.
+> **Remaining Scope:** Social platform OAuth authorization (Meta, LinkedIn, YouTube, Telegram) which legally requires interactive user consent.
+> **Time Required:** ~10 minutes total.
 
 ---
 
@@ -85,8 +87,14 @@ To receive real-time publishing receipts, intake previews, and failure alerts on
 
 ---
 
-## 3. How to Start Autonomous Publishing
+## 3. Remaining work before autonomous publishing
 
-Once the 5 steps above are complete, the system runs autonomously:
-1. **For Videos:** Drop raw creator or founder videos into `./incoming_media/`. The intake watcher (`omnistu_intake_watcher.py`) automatically checksums, stages, triggers n8n Workflow A, tailors captions for each niche, and schedules posts across the 9 Instagram channels with 35-minute anti-spam spacing.
-2. **For Product Carousels:** OmniStu product catalog events trigger n8n Workflow B, which renders crisp 1080x1350 PNG slides and LinkedIn PDFs locally via `omnistu_carousel_generator.py` and publishes them automatically without any external graphic generation fees.
+Completing OAuth alone does not enable automation. The local intake watcher currently stages and deduplicates files but does not send its `webhook_url` argument. The n8n templates are guarded drafts: they expect prepared packages with Postiz-uploaded media, the actual Postiz base URL, a credential-store API key, and real integration IDs. No live end-to-end publishing has been verified.
+
+Before unattended publishing can be enabled:
+
+1. Verify the current Postiz and n8n base URLs from the deployment network.
+2. Connect each actual account through Postiz OAuth and confirm it appears as an enabled integration.
+3. Map approved persona/platform destinations to the returned Postiz integration IDs. Logical labels in `omnistu_channel_matrix.json` are not integration IDs.
+4. Import the corrected templates on a reachable n8n instance; set the URL, credential, and allowlist as described in `AUTOMATION_STATUS.md`. Keep publishing in draft mode until one complete media upload, scheduled post, and remote reconciliation succeeds.
+5. Configure alerting and a no-duplicate recovery policy before enabling any unattended channel.

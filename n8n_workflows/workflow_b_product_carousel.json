@@ -1,71 +1,50 @@
 {
-  "name": "OmniStu - Workflow B (Product Marketplace to Auto-Carousel Postiz)",
+  "name": "DRAFT - Prepared Carousel Package to Postiz (configure auth before activation)",
   "nodes": [
     {
       "parameters": {
         "httpMethod": "POST",
         "path": "omnistu-product-trigger",
         "responseMode": "onReceived",
-        "options": {}
+        "options": {},
+        "authentication": "headerAuth"
       },
       "id": "node-product-webhook",
       "name": "OmniStu Product Trigger",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 1.1,
-      "position": [250, 300]
-    },
-    {
-      "parameters": {
-        "command": "python omnistu_carousel_generator.py --input /tmp/product_payload.json --output /tmp/carousels_{{$json.product_id}}"
-      },
-      "id": "node-run-carousel",
-      "name": "Execute Local Carousel Engine",
-      "type": "n8n-nodes-base.executeCommand",
-      "typeVersion": 1,
-      "position": [480, 300]
-    },
-    {
-      "parameters": {
-        "method": "POST",
-        "url": "http://localhost:4007/api/upload",
-        "sendHeaders": true,
-        "headerParameters": {
-          "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
-            }
-          ]
-        },
-        "sendBody": true,
-        "contentType": "multipart-form-data",
-        "bodyParameters": {
-          "parameters": [
-            {
-              "name": "file",
-              "parameterType": "formBinaryData",
-              "inputDataFieldName": "carousel_pdf"
-            }
-          ]
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Campaign Webhook Secret"
         }
       },
-      "id": "node-upload-postiz",
-      "name": "Upload to Postiz Storage",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "position": [720, 300]
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const envelope = $input.first().json;\nconst campaign = envelope.body ?? envelope;\nif (!campaign.campaign_id || !campaign.scheduled_at || !Array.isArray(campaign.destinations) || campaign.destinations.length === 0) {\n  throw new Error('Expected campaign_id, scheduled_at, and non-empty destinations');\n}\nconst type = campaign.post_type || 'schedule';\nif (!['schedule', 'draft'].includes(type)) throw new Error('Only schedule and draft are allowed');\nconst date = new Date(campaign.scheduled_at);\nif (Number.isNaN(date.getTime())) throw new Error('scheduled_at must be a valid ISO timestamp');\nif (type === 'schedule' && date.getTime() <= Date.now()) throw new Error('scheduled_at must be in the future');\nconst allowedIds = []; // Add verified Postiz integration IDs here before activation.\nif (allowedIds.length === 0) throw new Error('Add verified Postiz integration IDs to allowedIds before activation');\nconst campaignMedia = campaign.media;\nconst posts = campaign.destinations.map((destination) => {\n  const integrationId = destination.integration_id;\n  const provider = destination.settings?.__type || destination.platform;\n  const content = destination.content;\n  const media = destination.media || campaignMedia;\n  if (typeof integrationId !== 'string' || !integrationId) throw new Error('Each destination needs a real Postiz integration_id');\n  if (!allowedIds.includes(integrationId)) throw new Error('Destination integration is not allowlisted');\n  if (typeof provider !== 'string' || !provider) throw new Error('Each destination needs a Postiz provider settings.__type');\n  if (typeof content !== 'string' || (!content.trim() && !Array.isArray(media))) throw new Error('Each destination needs content or media');\n  if (!Array.isArray(media) || media.length === 0 || media.some((item) => !item?.id || !item?.path)) throw new Error('Each destination needs pre-uploaded Postiz media objects with id and path');\n  return {\n    integration: { id: integrationId },\n    value: [{ content, image: media }],\n    settings: { ...(destination.settings || {}), __type: provider },\n  };\n});\nreturn [{ json: { campaign_id: campaign.campaign_id, postizPayload: { type, date: date.toISOString(), shortLink: false, tags: [], posts } } }];"
+      },
+      "id": "node-run-carousel",
+      "name": "Validate Carousel Package & Build Postiz Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "http://localhost:4007/api/posts",
+        "url": "https://YOUR-POSTIZ-HOST/api/public/v1/posts",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
-            {
-              "name": "Authorization",
-              "value": "Bearer {{$env.POSTIZ_API_KEY}}"
-            },
             {
               "name": "Content-Type",
               "value": "application/json"
@@ -74,24 +53,51 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\n  \"type\": \"carousel\",\n  \"content\": \"{{$json.generated_caption}}\",\n  \"media\": {{$json.uploaded_image_urls}},\n  \"scheduledAt\": \"{{$json.staggered_time}}\",\n  \"integrations\": [\"ig_omnistu_sellers\", \"li_omnistu_company\"]\n}"
+        "jsonBody": "={{$json.postizPayload}}",
+        "options": {
+          "timeout": 30000
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
       },
       "id": "node-schedule-carousel",
-      "name": "Postiz - Schedule Carousel",
+      "name": "Postiz Public API - Schedule Carousel",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
-      "position": [960, 300]
+      "position": [
+        960,
+        300
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "",
+          "name": "Postiz Raw API Key"
+        }
+      }
     }
   ],
   "connections": {
     "OmniStu Product Trigger": {
-      "main": [[{"node": "Execute Local Carousel Engine", "type": "main", "index": 0}]]
+      "main": [
+        [
+          {
+            "node": "Validate Carousel Package & Build Postiz Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
-    "Execute Local Carousel Engine": {
-      "main": [[{"node": "Upload to Postiz Storage", "type": "main", "index": 0}]]
-    },
-    "Upload to Postiz Storage": {
-      "main": [[{"node": "Postiz - Schedule Carousel", "type": "main", "index": 0}]]
+    "Validate Carousel Package & Build Postiz Payload": {
+      "main": [
+        [
+          {
+            "node": "Postiz Public API - Schedule Carousel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   }
 }

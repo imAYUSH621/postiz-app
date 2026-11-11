@@ -1,8 +1,10 @@
 # CHANNEL_CONNECTION_MATRIX.md — OmniStu Multi-Channel Distribution Architecture
 
-> **Anti-Spam Directive:** Invariant AC-7 (Minimum 30-minute staggered jitter between channel dispatches)  
-> **Total Active Destinations:** 12 Channels (9 Instagram Niches + LinkedIn + YouTube + Telegram)  
-> **Last Verified:** 2026-10-16  
+> **Status (2026-11-11):** Proposed logical routing matrix only. Account ownership, OAuth, Postiz integration IDs, posting capabilities, and schedule windows have not been verified. Values such as `ig_omnistu_main` are labels and must be mapped to real Postiz integration IDs before use.
+
+> **Anti-Spam Directive:** Invariant AC-7 (Minimum 30-minute staggered jitter between channel dispatches)
+> **Total Active Destinations:** 12 Channels (9 Instagram Niches + LinkedIn + YouTube + Telegram)
+> **Last Verified:** 2026-10-16
 
 ---
 

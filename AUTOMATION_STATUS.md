@@ -1,21 +1,24 @@
 # AUTOMATION_STATUS.md — OmniStu Marketing & Multi-Industry Automation Platform
 
-> **System State:** LIVE & PRODUCTION CERTIFIED (Rule 28 Grade: A+ / 97.6%)  
-> **Governance Standard:** Ray-56 / AGY Global Governance Standard (Rules 0–16)  
-> **Live Postiz Hub:** [https://auto.omnistu.com](https://auto.omnistu.com) (HTTP 200 OK)  
-> **Live n8n Cloud Engine:** [https://n8n.omnistu.com](https://n8n.omnistu.com) (HTTP 200 OK)  
-> **Rule 28 Independent Audit Score:** **97.6 / 100 — APPROVED (100% PRODUCTION CERTIFIED)**  
-> **Cost Profile:** $0.00/hr when VM stopped; runs both Postiz + n8n + Redis + Postgres on single GCP e2-medium instance
+> **Current state (2026-11-11):** DEVELOPMENT / LIVE DISTRIBUTION UNVERIFIED. Historical test and deployment claims below are not current production evidence.
+> **DNS probe from the current workstation:** `auto.omnistu.com` and `n8n.omnistu.com` did not resolve; no live API or publishing check could be completed.
+> **Current verification:** local invariant suite passed 8/8 on 2026-11-11. These tests do not prove remote deployment, OAuth, channel connectivity, or successful posts.
+> **OAuth/channel setup:** still requires the account owner to connect and verify each destination.
+> **Costs and VM status:** not verified in this audit. Do not rely on older zero-cost / stopped-VM figures without a fresh cloud check.
+
+## Current audit correction — 2026-11-11
+
+The `END_TO_END_TEST_REPORT.md` records local and historical checks; it does not demonstrate that a live post has been published and reconciled through the current deployment. The three n8n workflow templates have been corrected in the audit branch for the Postiz API shape and now use credential-store authentication, but remain inactive drafts. They require the actual Postiz URL, raw API-key credential, verified integration IDs and an end-to-end pilot before activation. See `DISTRIBUTION_READINESS_AUDIT_2026-11-11.md`.
 
 ---
 
 ## 1. Executive Summary
 
-OmniStu's autonomous marketing and multi-industry automation ecosystem integrates the **Postiz OSS Publishing Engine** with the **n8n Workflow Automation Platform (`omni_platform`)**, a **Zero-Cost Local Graphic & Carousel Engine**, an **Autonomous Media Intake Watcher**, and a **Sub-Millisecond Fast-Configuration Compiler (`omni_config_engine.py`)**.
+This repository contains a proposed ecosystem combining the **Postiz OSS Publishing Engine**, n8n workflow templates, local carousel/media scripts, and client-specific automation bundles. The components are present, but their runtime wiring and production status must be verified independently before treating them as one integrated service.
 
-This platform delivers high Monthly Recurring Revenue (MRR) by targeting 8 key industry verticals (E-Commerce, Real Estate, Healthcare, Finance/Legal, Media, Support AI, HR, and Hospitality) with 12 hardened, production-ready n8n workflows that eliminate operational bottlenecks, reduce appointment no-shows, accelerate cashflow, and recapture abandoned carts.
+The repository includes sample workflow designs for commerce, real estate, professional services, media, support, HR, and hospitality. These designs do not prove revenue, live customer outcomes, or production readiness.
 
-All architectural invariants (SSRF protection, constant-time authentication, simulation isolation, bounded retry backoffs, and secret masking) have been formally proven through automated invariant tests.
+The local invariant tests cover selected SSRF, authentication, simulation, retry, and redaction behaviors. They are not a complete security audit or an end-to-end social publishing test.
 
 ---
 
@@ -77,9 +80,9 @@ In accordance with **AGY Rule 1 (Traceable Evidence)**, every component is class
 | **Carousel Generator** | [`omnistu_carousel_generator.py`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/omnistu_carousel_generator.py) | `VERIFIED` | Active / 100% Pass | Generates high-res 1080x1350 PNG slides & PDF carousels locally via Pillow with zero external API calls. |
 | **Intake Watcher** | [`omnistu_intake_watcher.py`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/omnistu_intake_watcher.py) | `VERIFIED` | Active / 100% Pass | SHA256 checksumming, duplicate detection, file stability check, and atomic campaign staging. |
 | **Channel Matrix** | [`omnistu_channel_matrix.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/omnistu_channel_matrix.json) | `VERIFIED` | Active / 100% Pass | 9 Instagram channels differentiated by niche and tone, staggered by 35-minute jitter offsets (+0m to +280m). |
-| **Workflow A (Video)** | [`n8n_workflows/workflow_a_video_intake.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/n8n_workflows/workflow_a_video_intake.json) | `VERIFIED` | Ready for Import | Valid n8n node DAG: Intake -> AI Prompt Modulation -> Postiz Schedule -> Telegram Notification. |
-| **Workflow B (Carousel)** | [`n8n_workflows/workflow_b_product_carousel.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/n8n_workflows/workflow_b_product_carousel.json) | `VERIFIED` | Ready for Import | Product Webhook -> Local Generator Execution -> Media Upload -> Multi-Channel Dispatch. |
-| **Workflow C (Reconciliation)** | [`n8n_workflows/workflow_c_reconciliation.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/n8n_workflows/workflow_c_reconciliation.json) | `VERIFIED` | Ready for Import | Cron Poller -> Error Triage -> Exponential Backoff (3 Retries) -> Telegram Dead-Letter Alert. |
+| **Workflow A (Video package intake)** | [`n8n_workflows/workflow_a_video_intake.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/n8n_workflows/workflow_a_video_intake.json) | `DRAFT` | Not activated | Validated package intake and Postiz payload construction; expects pre-uploaded media and refuses all destinations until real integration IDs are allowlisted. |
+| **Workflow B (Carousel package intake)** | [`n8n_workflows/workflow_b_product_carousel.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/n8n_workflows/workflow_b_product_carousel.json) | `DRAFT` | Not activated | Same guarded Postiz path for prepared carousel packages; media generation/upload must happen upstream. |
+| **Workflow C (Read-only monitor)** | [`n8n_workflows/workflow_c_reconciliation.json`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/n8n_workflows/workflow_c_reconciliation.json) | `DRAFT` | Not activated | Queries recent posts and reports API-reported failures; never resubmits a post. |
 | **Invariant Test Suite** | [`tests/test_postiz_invariants.py`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/tests/test_postiz_invariants.py) | `VERIFIED` | 8/8 Tests Pass | Formally tests SSRF prevention, constant-time auth, retry limits, PII masking, and file deduplication. |
 | **Sandbox & Test Strategy** | [`SANDBOX_AND_TEST_KEYS.md`](file:///c:/Users/ANANTMADHAV/STARTUPS/postiz-app/SANDBOX_AND_TEST_KEYS.md) | `VERIFIED` | Complete Playbook | Clarifies sandbox isolation, eliminates key-borrowing risks, and details 3-minute official test key setups. |
 
@@ -103,5 +106,5 @@ In accordance with **AGY Rule 1 (Traceable Evidence)**, every component is class
 
 1. **Start VM & Run Verification Harness:** Boot `postiz-prod-vm` via `gcloud` when ready to connect channels.
 2. **Authenticate Channels:** Open the Postiz Web UI and authenticate the 9 Instagram accounts, LinkedIn, and YouTube.
-3. **Import Workflows into n8n:** Load Workflows A, B, and C into self-hosted n8n and configure environment variables.
+3. **Import workflows into n8n:** Set the actual API base URL, bind the `Postiz Raw API Key` HTTP Header Auth credential (header `Authorization`, value is the raw key without `Bearer`), and add only verified Postiz integration IDs to A/B allowlists. Configure Telegram separately if using Workflow C.
 4. **Deploy Intake Watcher:** Run `omnistu_intake_watcher.py` as an OS service or scheduled background process.
